@@ -74,7 +74,7 @@ data, labels = [], []
 for rs, lab_name in [(lab, f"lab\n(n={len(lab)})"), (nat, f"natural\n(n={len(nat)})")]:
     if rs:
         data.append([r["value"] for r in rs]); labels.append(lab_name)
-bp = c.boxplot(data, labels=labels, showfliers=False, patch_artist=True, widths=0.6, whis=(5, 95))
+bp = c.boxplot(data, tick_labels=labels, showfliers=False, patch_artist=True, widths=0.6, whis=(5, 95))
 for patch, col in zip(bp["boxes"], ["#9bb7d4", "#b7d4b9"]):
     patch.set_facecolor(col); patch.set_edgecolor("#444")
 for med_line in bp["medians"]:
