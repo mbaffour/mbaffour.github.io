@@ -190,11 +190,20 @@ def table_values(tw):
     if tab is None:
         return []
     rows = [[text(c) for c in tr if c.tag in ("td", "th")] for tr in tab.iter("tr")]
-    rows = [r for r in rows if r]
+    return rows_values(rows)
+
+
+def rows_values(rows, max_header_row=3):
+    """Values from a table (list of rows of cell strings) whose header row has a 'burst' column.
+
+    Each value keeps its row label (first cell) and the whole row as header -> cell pairs, so
+    other columns in the same row (latent period, host, phage) can be read later."""
+    rows = [[str(c).strip() if c is not None else "" for c in r] for r in rows]
+    rows = [r for r in rows if any(r)]
     if len(rows) < 2:
         return []
     out = []
-    for hi, head in enumerate(rows[:3]):
+    for hi, head in enumerate(rows[:max_header_row]):
         cols = [i for i, h in enumerate(head) if re.search(r"burst", h, re.I)
                 and not re.search(r"/\s*h(?:our)?\b|per\s+h(?:our)?\b|rate|/\s*m[lL]|time|period|min\b", h, re.I)]
         if not cols:
@@ -206,14 +215,15 @@ def table_values(tw):
                 cell = expand_powers(r[c])
                 m = re.match(r"^\s*[~≈∼]?\s*" + NUM + r"(?:" + PM + r")?\s*(?:\(.*\))?\s*[a-z*†‡§]?\s*$", cell)
                 rng = re.match(r"^\s*" + NUM + r"\s*[-–]\s*" + NUM + r"\s*$", cell)
-                label = r[0]
+                label = next((x for x in r if x), "")
+                cells = {(head[i] or f"col{i + 1}"): r[i] for i in range(len(head)) if r[i]}
                 if m:
                     out.append({"value": num(m.group(1)), "lo": None, "hi": None,
                                 "sd": num(m.group(2)) if m.group(2) else None,
-                                "match": cell, "how": "table", "label": label, "header": head[c]})
+                                "match": cell, "how": "table", "label": label, "header": head[c], "row_cells": cells})
                 elif rng:
                     out.append({"value": None, "lo": num(rng.group(1)), "hi": num(rng.group(2)), "sd": None,
-                                "match": cell, "how": "table-range", "label": label, "header": head[c]})
+                                "match": cell, "how": "table-range", "label": label, "header": head[c], "row_cells": cells})
         break
     return out
 
@@ -246,7 +256,7 @@ def main(work):
         for kind, what, el in walk(root):
             if what == "table":
                 for v in table_values(el):
-                    out.append({**v, "pmcid": p["pmcid"], "section": kind, "where": "table",
+                    out.append({**v, "pmcid": p["pmcid"], "section": kind, "where": "table", "source_file": "",
                                 "sentence": f"[table row '{v.pop('label')}', column '{v.pop('header')}'] {v['match']}",
                                 "cites": False, "model": False, "compare": False, "moi": False, **flags})
                 continue
@@ -257,7 +267,7 @@ def main(work):
                     continue
                 seen.add(s)
                 for v in values_in(s):
-                    out.append({**v, "pmcid": p["pmcid"], "section": kind, "where": what, "sentence": s,
+                    out.append({**v, "pmcid": p["pmcid"], "section": kind, "where": what, "source_file": "", "sentence": s,
                                 "cites": cites, "model": bool(FLAG_MODEL.search(s)), "compare": bool(FLAG_COMPARE.search(s)),
                                 "moi": bool(FLAG_MOI.search(s)) and not BURST.search(s), **flags})
     (work / "values_raw.json").write_text(json.dumps(out))
