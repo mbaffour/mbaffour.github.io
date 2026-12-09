@@ -156,9 +156,17 @@ def values_in(sent):
                 continue  # a rate or a concentration, not a burst size
             if re.search(r"\bby\s*(?:approximately|about|~|≈|∼)?\s*$", window[: s.start()], re.I):
                 continue  # a change ("increased the burst size by 9.9"), not a burst size
-            has_unit = bool(re.search(UNIT + "|" + PER, g, re.I))
+            if re.match(r"\s*log\b", after, re.I):
+                continue  # "~1 log lower", an order of magnitude, not a count
             pre = window[: s.start()]
+            if re.search(r"(?:MOI|multiplicit\w+ of infection)\s*(?:of|=|:|was|is|,)?\s*(?:approximately|about|~|≈|∼)?\s*$", pre, re.I):
+                continue  # the multiplicity of infection, not the burst size
+            if after[:1] == ")" and pre.count("(") <= pre.count(")"):
+                continue  # a list marker "1)" or a ratio "x:1)", not a value
+            has_unit = bool(re.search(UNIT + "|" + PER, g, re.I))
             near = NEAR.search(pre)
+            if near and near.group(0).strip()[:1] in ":=" and near.start() > 0 and pre[near.start() - 1].isalnum():
+                near = None  # "phi18:1" or "F=12.3": a name or label, not "burst size = N"
             if last_end is not None:
                 gap = window[last_end: s.start()]
                 # later numbers count only as items of the same list ("98 and 121", "15, 50 and 80")
@@ -193,37 +201,50 @@ def table_values(tw):
     return rows_values(rows)
 
 
-def rows_values(rows, max_header_row=3):
-    """Values from a table (list of rows of cell strings) whose header row has a 'burst' column.
+# a real burst-size column header, not a modelling / per-cell dump column
+BURSTCOL = re.compile(r"burst\s*[_-]?\s*size", re.I)
+BADCOL = re.compile(r"/\s*h(?:our)?\b|per\s+h(?:our)?\b|rate|/\s*m[lL]|time\b|period|min\b|bootstrap|lookup|\bML[_ ]|derived|"
+                    r"conf(?:idence|\.|_|%)|failure|index|variable|simulat|model|\bdist\b|frequency|per[_ ]hour|_CI\b|%conf", re.I)
+SKIPPED_TABLES = []  # columns skipped for exceeding the per-column cap (likely data dumps)
+
+
+def rows_values(rows, max_header_row=3, cap=400, tag=""):
+    """Values from a table (list of rows of cell strings) whose header has a 'burst size' column.
 
     Each value keeps its row label (first cell) and the whole row as header -> cell pairs, so
-    other columns in the same row (latent period, host, phage) can be read later."""
+    other columns in the same row (latent period, host, phage) can be read later. A burst-size
+    column yielding more than `cap` numeric values is treated as a data dump (single-cell or
+    modelling source data), skipped, and recorded in SKIPPED_TABLES."""
     rows = [[str(c).strip() if c is not None else "" for c in r] for r in rows]
     rows = [r for r in rows if any(r)]
     if len(rows) < 2:
         return []
     out = []
     for hi, head in enumerate(rows[:max_header_row]):
-        cols = [i for i, h in enumerate(head) if re.search(r"burst", h, re.I)
-                and not re.search(r"/\s*h(?:our)?\b|per\s+h(?:our)?\b|rate|/\s*m[lL]|time|period|min\b", h, re.I)]
+        cols = [i for i, h in enumerate(head) if BURSTCOL.search(h) and not BADCOL.search(h)]
         if not cols:
             continue
-        for r in rows[hi + 1:]:
-            if len(r) != len(head):
-                continue
-            for c in cols:
+        for c in cols:
+            colvals = []
+            for r in rows[hi + 1:]:
+                if len(r) != len(head):
+                    continue
                 cell = expand_powers(r[c])
                 m = re.match(r"^\s*[~≈∼]?\s*" + NUM + r"(?:" + PM + r")?\s*(?:\(.*\))?\s*[a-z*†‡§]?\s*$", cell)
                 rng = re.match(r"^\s*" + NUM + r"\s*[-–]\s*" + NUM + r"\s*$", cell)
                 label = next((x for x in r if x), "")
                 cells = {(head[i] or f"col{i + 1}"): r[i] for i in range(len(head)) if r[i]}
                 if m:
-                    out.append({"value": num(m.group(1)), "lo": None, "hi": None,
-                                "sd": num(m.group(2)) if m.group(2) else None,
-                                "match": cell, "how": "table", "label": label, "header": head[c], "row_cells": cells})
+                    colvals.append({"value": num(m.group(1)), "lo": None, "hi": None,
+                                    "sd": num(m.group(2)) if m.group(2) else None,
+                                    "match": cell, "how": "table", "label": label, "header": head[c], "row_cells": cells})
                 elif rng:
-                    out.append({"value": None, "lo": num(rng.group(1)), "hi": num(rng.group(2)), "sd": None,
-                                "match": cell, "how": "table-range", "label": label, "header": head[c], "row_cells": cells})
+                    colvals.append({"value": None, "lo": num(rng.group(1)), "hi": num(rng.group(2)), "sd": None,
+                                    "match": cell, "how": "table-range", "label": label, "header": head[c], "row_cells": cells})
+            if len(colvals) > cap:
+                SKIPPED_TABLES.append({"tag": tag, "header": head[c], "n_values": len(colvals)})
+                continue
+            out.extend(colvals)
         break
     return out
 
