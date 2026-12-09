@@ -147,8 +147,9 @@ def main(outdir):
     mcols = ["value", "sd", "source", "phage_name", "host_genus", "host_species", "host_family", "host_order",
              "host_class", "host_phylum", "gram_stain", "latent_period_min", "phage_family", "morphotype",
              "lifestyle", "environment", "genome_kb", "moi", "temperature_c", "medium", "country",
-             "origin", "where", "source_file", "matched_text", "pmcid", "pmid", "doi", "year", "journal", "title"]
-    sheet(wb, "Burst sizes", master, mcols, widths={"title": 55, "matched_text": 24, "source_file": 26, "journal": 28})
+             "origin", "where", "source_file", "matched_text", "pmcid", "pmid", "doi",
+             "pmc_url", "doi_url", "year", "journal", "title"]
+    sheet(wb, "Burst sizes", master, mcols, widths={"title": 55, "matched_text": 24, "source_file": 26, "journal": 28, "pmc_url": 42, "doi_url": 30})
 
     # Papers sheet
     bypaper = defaultdict(list)

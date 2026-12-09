@@ -77,8 +77,10 @@ When you cite a specific number for a specific phage, cite the original paper: e
 Each row carries the value and its SD (where reported), the data source (lab / natural / unclear), phage name,
 host genus/species, the **full host lineage** (family, order, class, phylum from NCBI Taxonomy) and Gram stain,
 latent period, phage family and morphotype, lifestyle, genome size, MOI, temperature, medium, country,
-whether it came from the **main text or a supplement**, the exact source, and the PMCID/PMID/DOI. Filter it by
-any column to get a burst size for a specific bacterial family, genus, host Gram type, or condition.
+whether it came from the **main text or a supplement**, the exact source, and the PMCID/PMID/DOI with
+**resolvable links** (`pmc_url`, `doi_url`, `pubmed_url`) — every value opens its open-access primary source in
+one click. Filter it by any column to get a burst size for a specific bacterial family, genus, host Gram type,
+or condition. [`SOURCES.md`](SOURCES.md) maps each headline claim to the primary links behind it.
 
 `data/burst_size_master.xlsx` is the same thing as a 10-sheet workbook for browsing: Read me, Summary, Burst
 sizes (the master), Papers, By host taxon, By phage, Lab vs natural, Literature anchors, Validation, and an
@@ -140,7 +142,8 @@ papers published after 2026-12-09.
 
 | File | Contents |
 |---|---|
-| `data/master_burst_sizes.csv` | the 1,853 included values, one per row, with full metadata + host taxonomy + source sentence |
+| `SOURCES.md` | every headline claim mapped to its primary-source link |
+| `data/master_burst_sizes.csv` | the 1,853 included values, one per row, with full metadata + host taxonomy + source sentence + resolvable `pmc_url`/`doi_url`/`pubmed_url` |
 | `data/burst_size_master.xlsx` | the same, as a 10-sheet browsable workbook |
 | `data/analytics.json` | every statistic quoted here, plus by source / phylum / class / order / family / genus / species / Gram / phage family / morphotype / lifestyle / year |
 | `data/analytics_by_group.csv` | the grouped statistics as a flat table |

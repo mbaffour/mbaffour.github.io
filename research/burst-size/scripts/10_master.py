@@ -144,12 +144,16 @@ def main(work, outdir):
         r["moi"] = m.get("moi", "")
         r["temperature_c"] = m.get("temperature_c", "")
         r["medium"] = m.get("medium", "")
+        # Resolvable primary-source links for every value
+        r["pmc_url"] = f"https://www.ncbi.nlm.nih.gov/pmc/articles/{r['pmcid']}/" if r.get("pmcid") else ""
+        r["pubmed_url"] = f"https://pubmed.ncbi.nlm.nih.gov/{r['pmid']}/" if r.get("pmid") else ""
+        r["doi_url"] = f"https://doi.org/{r['doi']}" if r.get("doi") else ""
 
     cols = ["value", "sd", "source", "phage_name", "host_genus", "host_species", "host_family", "host_order",
             "host_class", "host_phylum", "gram_stain", "latent_period_min", "phage_family", "morphotype",
             "lifestyle", "environment", "genome_kb", "moi", "temperature_c", "medium", "country",
             "origin", "where", "source_file", "supplement_label", "matched_text", "section",
-            "pmcid", "pmid", "doi", "year", "journal", "title", "sentence"]
+            "pmcid", "pmid", "doi", "pmc_url", "pubmed_url", "doi_url", "year", "journal", "title", "sentence"]
     with open(out / "master_burst_sizes.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
