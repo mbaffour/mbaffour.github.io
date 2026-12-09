@@ -159,6 +159,8 @@ def values_in(sent):
             if re.match(r"\s*log\b", after, re.I):
                 continue  # "~1 log lower", an order of magnitude, not a count
             pre = window[: s.start()]
+            if re.search(r"(?:\b[A-Za-z]{1,3}|\u03c7\^?2?|\u00b2|\u03b2|\u03b5|\u03b7)\s*[=:]\s*(?:approximately|about|~|\u2248|\u223c)?\s*$", pre):
+                continue  # a statistic or parameter (F =, n =, p =, chi2 =), not a burst size
             if re.search(r"(?:MOI|multiplicit\w+ of infection)\s*(?:of|=|:|was|is|,)?\s*(?:approximately|about|~|≈|∼)?\s*$", pre, re.I):
                 continue  # the multiplicity of infection, not the burst size
             if after[:1] == ")" and pre.count("(") <= pre.count(")"):
@@ -204,7 +206,8 @@ def table_values(tw):
 # a real burst-size column header, not a modelling / per-cell dump column
 BURSTCOL = re.compile(r"burst\s*[_-]?\s*size", re.I)
 BADCOL = re.compile(r"/\s*h(?:our)?\b|per\s+h(?:our)?\b|rate|/\s*m[lL]|time\b|period|min\b|bootstrap|lookup|\bML[_ ]|derived|"
-                    r"conf(?:idence|\.|_|%)|failure|index|variable|simulat|model|\bdist\b|frequency|per[_ ]hour|_CI\b|%conf", re.I)
+                    r"conf(?:idence|\.|_|%)|failure|index|variable|simulat|model|\bdist\b|frequency|per[_ ]hour|_CI\b|%conf|"
+                    r"%|percent|decrease|increase|\bchange\b|reduction|\bratio\b|lysed|adjusted|p[- ]?value|anova|\bfold\b|=|differen", re.I)
 SKIPPED_TABLES = []  # columns skipped for exceeding the per-column cap (likely data dumps)
 
 
@@ -234,6 +237,9 @@ def rows_values(rows, max_header_row=3, cap=400, tag=""):
                 rng = re.match(r"^\s*" + NUM + r"\s*[-–]\s*" + NUM + r"\s*$", cell)
                 label = next((x for x in r if x), "")
                 cells = {(head[i] or f"col{i + 1}"): r[i] for i in range(len(head)) if r[i]}
+                dec = (m or rng) and re.search(r"\.(\d+)", (m or rng).group(1))
+                if m and dec and len(dec.group(1)) > 3:
+                    continue  # absurd precision: a computed or plotted value, not a reported burst size
                 if m:
                     colvals.append({"value": num(m.group(1)), "lo": None, "hi": None,
                                     "sd": num(m.group(2)) if m.group(2) else None,
