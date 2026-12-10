@@ -1,0 +1,335 @@
+<title>Phage Burst Size Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A dashboard of bacteriophage burst size compiled from 1,064 open-access papers reporting one-step growth experiments. Shows the median published burst size (100 progeny per infected cell) and thirteen figures breaking it down by host bacterial family, genus, species, Gram stain, phage morphotype, lifestyle and ICTV family, plus lab versus in-situ comparison and the highest and lowest reported values. A scientific figure gallery and reference for citing phage burst size.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  /* Layout: fixed left-rail section nav on wide screens; stacked bands on phone. Figures sit on a constant
+     light panel in both themes because the PNGs have white backgrounds. */
+  :root {
+    --paper: #f3f4f1;          /* cool off-white page ground */
+    --surface: #ffffff;        /* card ground */
+    --ink: #1b1d1a;            /* near-black with a faint green bias */
+    --ink-2: #5c625a;          /* muted label ink */
+    --line: #dcdfd8;           /* hairlines */
+    --accent: #1f7a6b;         /* phage teal */
+    --accent-2: #e8623b;       /* warm highlight (matches figure medians) */
+    --fig-panel: #ffffff;      /* constant light ground under every PNG */
+    --fig-line: #e4e6e0;
+    --shadow: 0 1px 2px rgba(20,30,25,.05), 0 6px 20px rgba(20,30,25,.05);
+    --maxw: 1180px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14160f; --surface: #1e211b; --ink: #ecefe7; --ink-2: #9aa094;
+      --line: #2e3228; --accent: #4bc0a9; --accent-2: #f2805d;
+      --fig-panel: #f4f5f1; --fig-line: #d7d9d2;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.33); color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14160f; --surface: #1e211b; --ink: #ecefe7; --ink-2: #9aa094;
+    --line: #2e3228; --accent: #4bc0a9; --accent-2: #f2805d;
+    --fig-panel: #f4f5f1; --fig-line: #d7d9d2;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.33); color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: "Space Grotesk", "Inter", sans-serif; text-wrap: balance; line-height: 1.15; margin: 0; }
+  a { color: var(--accent); }
+  .gut { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .wrap { max-width: var(--maxw); margin: 0 auto; }
+
+  /* sticky header */
+  header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 21; background: var(--paper); }
+  .topbar { display: flex; align-items: center; gap: 16px; padding-block: 12px; }
+  .brand { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.02rem; letter-spacing: -.01em; }
+  .brand .dot { color: var(--accent); }
+  .topnav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+  .topnav a { color: var(--ink-2); text-decoration: none; font-size: .82rem; font-weight: 500;
+    padding: 6px 10px; border-radius: 7px; white-space: nowrap; }
+  .topnav a:hover { color: var(--ink); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .tgl { background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); cursor: pointer;
+    width: 34px; height: 34px; border-radius: 8px; font-size: 1rem; display: grid; place-items: center; flex: none; }
+  .tgl:hover { color: var(--ink); }
+
+  /* hero */
+  .hero { padding-block: 40px 30px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: .74rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+  .hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); margin: 12px 0 0; letter-spacing: -.02em; }
+  .hero p.lede { font-size: 1.06rem; color: var(--ink-2); max-width: 64ch; margin: 14px 0 0; }
+  .hero p.lede b { color: var(--ink); font-weight: 600; }
+
+  /* stat tiles */
+  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 28px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px;
+    box-shadow: var(--shadow); min-width: 0; }
+  .tile .k { font-size: .72rem; color: var(--ink-2); font-weight: 600; letter-spacing: .02em; }
+  .tile .v { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.7rem; letter-spacing: -.02em;
+    margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tile .v small { font-size: .82rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+  .tile.hl .v { color: var(--accent); }
+  @media (max-width: 860px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 460px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+
+  /* section */
+  main { padding-block: 8px 48px; }
+  section.band { padding-block: 40px 8px; scroll-margin-top: 72px; }
+  .sechead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .sechead h2 { font-size: 1.5rem; letter-spacing: -.01em; }
+  .sechead .count { font-size: .8rem; color: var(--ink-2); font-weight: 500; }
+  .secsub { color: var(--ink-2); max-width: 70ch; margin: 2px 0 22px; }
+
+  /* figure grid */
+  .figs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .figs.one { grid-template-columns: 1fr; }
+  @media (max-width: 760px) { .figs { grid-template-columns: 1fr; } }
+  figure.card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; }
+  figure.card .meta { padding: 16px 18px 12px; }
+  figure.card .q { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  figure.card h3 { font-size: 1.08rem; margin: 7px 0 0; }
+  figure.card figcaption { color: var(--ink-2); font-size: .9rem; margin-top: 8px; }
+  .imgwrap { background: var(--fig-panel); border-top: 1px solid var(--fig-line); padding: 12px;
+    margin-top: auto; }
+  .imgwrap img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .imgwrap a.zoom { display: block; }
+
+  /* findings callouts */
+  .finding { display: inline-flex; align-items: center; gap: 7px; font-size: .84rem; font-weight: 600;
+    color: var(--ink); background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; padding: 4px 11px; margin-top: 10px; }
+  .finding::before { content: "→"; color: var(--accent); font-weight: 700; }
+
+  /* caveats + data */
+  .note { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent-2);
+    border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .note h3 { font-size: 1rem; margin-bottom: 6px; }
+  .note ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: .92rem; }
+  .note li { margin: 5px 0; }
+  .note li b { color: var(--ink); font-weight: 600; }
+  .datalist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 6px; }
+  @media (max-width: 640px) { .datalist { grid-template-columns: 1fr; } }
+  .datalist a { display: flex; gap: 11px; align-items: baseline; text-decoration: none; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; box-shadow: var(--shadow); }
+  .datalist a:hover { border-color: var(--accent); }
+  .datalist .fn { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .82rem; color: var(--accent); font-weight: 600; min-width: 0; word-break: break-word; }
+  .datalist .fd { color: var(--ink-2); font-size: .86rem; }
+  footer { border-top: 1px solid var(--line); padding-block: 26px 10px; color: var(--ink-2); font-size: .84rem; }
+  footer a { color: var(--ink-2); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<header class="top">
+  <div class="wrap gut topbar">
+    <span class="brand">Phage Burst Size <span class="dot">Atlas</span></span>
+    <nav class="topnav">
+      <a href="#overview">Overview</a>
+      <a href="#host">By host</a>
+      <a href="#phage">By phage</a>
+      <a href="#compare">Compare &amp; extremes</a>
+      <a href="#data">Data</a>
+    </nav>
+    <button class="tgl" id="themeBtn" aria-label="Switch light or dark theme" title="Switch theme">◐</button>
+  </div>
+</header>
+
+<div class="wrap gut">
+  <section class="hero">
+    <span class="eyebrow">Compiled from 1,064 open-access papers · 9 Dec 2026</span>
+    <h1>What is a phage burst size?</h1>
+    <p class="lede">Across every open-access study that ran a one-step growth experiment, the
+      <b>median published burst size is 100 phage progeny per infected cell.</b> The distribution is strongly
+      right-skewed, so the geometric mean (92) and median sit well below the arithmetic mean (219). These are
+      laboratory values; burst sizes counted in naturally infected cells are several times smaller. Every value
+      links to its source paper.</p>
+
+    <div class="tiles">
+      <div class="tile hl"><div class="k">Median (per paper)</div><div class="v">100 <small>(96–109)</small></div></div>
+      <div class="tile"><div class="k">Geometric mean</div><div class="v">92</div></div>
+      <div class="tile"><div class="k">Interquartile range</div><div class="v">49–180</div></div>
+      <div class="tile"><div class="k">Papers</div><div class="v">1,064</div></div>
+      <div class="tile"><div class="k">Values</div><div class="v">1,683</div></div>
+      <div class="tile"><div class="k">Gram −&nbsp;vs&nbsp;+</div><div class="v">108<small> / 75</small></div></div>
+    </div>
+  </section>
+</div>
+
+<main class="wrap gut">
+
+  <section class="band" id="overview">
+    <div class="sechead"><h2>Overview</h2><span class="count">2 figures</span></div>
+    <p class="secsub">The shape of the whole dataset. One dot is one paper (the median of the values it reports);
+      the orange marker is the group median and the bar its 95% interval from resampling papers. Burst size is on
+      a log axis throughout.</p>
+    <div class="figs">
+      <figure class="card" style="grid-column: 1 / -1;">
+        <div class="meta">
+          <div class="q">The headline, three panels</div>
+          <h3>Distribution, by host family, and lab vs natural</h3>
+          <figcaption>A: the lab distribution with median, geometric mean, mean and the in-situ literature band
+            (24–34). B: median by host family. C: lab versus naturally measured burst sizes.</figcaption>
+        </div>
+        <div class="imgwrap"><img loading="lazy" src="burst_size_figure.png" alt="Three-panel overview: distribution, by host family, lab vs natural"></div>
+      </figure>
+      <figure class="card" style="grid-column: 1 / -1;">
+        <div class="meta">
+          <div class="q">Distribution &amp; every metric</div>
+          <h3>Where the percentiles, geometric mean and mean fall</h3>
+          <figcaption>The full lab distribution with a side table of every summary metric from the 5th percentile
+            to the maximum. The mean sits far right of the median because a few papers report thousands.</figcaption>
+          <span class="finding">Cite the median or geometric mean, not the arithmetic mean</span>
+        </div>
+        <div class="imgwrap"><img loading="lazy" src="figures/01_metrics_distribution.png" alt="Distribution of lab burst sizes with all summary metrics"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="host">
+    <div class="sechead"><h2>By host bacterium</h2><span class="count">6 figures</span></div>
+    <p class="secsub">Burst size tracks the host. Phages of Gram-negative hosts burst larger than those of
+      Gram-positive hosts, and the family-level gradient runs from <em>Acinetobacter</em> (Moraxellaceae, ~154)
+      down to <em>Xanthomonas</em>/<em>Stenotrophomonas</em> (Lysobacteraceae, ~56).</p>
+    <div class="figs">
+      <figure class="card">
+        <div class="meta"><div class="q">Host family</div><h3>Burst size by host family</h3>
+          <figcaption>Families with ≥8 papers, sorted by median.</figcaption></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/02_host_family.png" alt="Burst size by host bacterial family"></div>
+      </figure>
+      <figure class="card">
+        <div class="meta"><div class="q">Host genus</div><h3>Burst size by host genus</h3>
+          <figcaption>The genera that dominate phage-therapy work.</figcaption></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/03_host_genus.png" alt="Burst size by host bacterial genus"></div>
+      </figure>
+      <figure class="card">
+        <div class="meta"><div class="q">Host species</div><h3>Burst size by host species</h3>
+          <figcaption>Species with ≥10 papers.</figcaption></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/04_host_species.png" alt="Burst size by host species"></div>
+      </figure>
+      <figure class="card">
+        <div class="meta"><div class="q">Gram, phylum, class</div><h3>Burst size by Gram stain and higher taxonomy</h3>
+          <figcaption>The clearest biological signal in the set.</figcaption>
+          <span class="finding">Gram-negative hosts give larger bursts (108 vs 75)</span></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/05_gram_and_phylum.png" alt="Burst size by Gram stain, phylum and class"></div>
+      </figure>
+      <figure class="card">
+        <div class="meta"><div class="q">All metrics · family</div><h3>Every metric by host family</h3>
+          <figcaption>Percentiles through maximum, shaded by magnitude.</figcaption></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/09_metrics_by_family.png" alt="Heatmap of all summary metrics by host family"></div>
+      </figure>
+      <figure class="card">
+        <div class="meta"><div class="q">All metrics · genus</div><h3>Every metric by host genus</h3>
+          <figcaption>The same table, one row per genus.</figcaption></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/10_metrics_by_genus.png" alt="Heatmap of all summary metrics by host genus"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="phage">
+    <div class="sechead"><h2>By phage</h2><span class="count">2 figures</span></div>
+    <p class="secsub">Morphology and lifestyle move burst size much less than the host does. The old
+      morphology families (Sipho-, Myo-, Podoviridae) are shown as morphotypes; the current ICTV families are
+      shown separately.</p>
+    <div class="figs">
+      <figure class="card">
+        <div class="meta"><div class="q">Morphotype &amp; lifestyle</div><h3>By phage morphotype and lytic vs temperate</h3>
+          <figcaption>Tailed morphotypes cluster near the overall median; lytic phages edge out temperate ones.</figcaption></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/06_phage_morphotype_lifestyle.png" alt="Burst size by phage morphotype and lifestyle"></div>
+      </figure>
+      <figure class="card">
+        <div class="meta"><div class="q">ICTV family</div><h3>By current ICTV phage family</h3>
+          <figcaption>Families with ≥6 papers.</figcaption></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/07_phage_family_ictv.png" alt="Burst size by current ICTV phage family"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="compare">
+    <div class="sechead"><h2>Comparison, trends &amp; extremes</h2><span class="count">3 figures</span></div>
+    <p class="secsub">How lab values compare with nature and with the classic reference phages, whether the
+      number has drifted over time, and which papers sit at the two ends.</p>
+    <div class="figs">
+      <figure class="card">
+        <div class="meta"><div class="q">Lab vs natural</div><h3>Lab, natural, and the classic references</h3>
+          <figcaption>In-situ values are few here (most field studies report ranges), so the literature means
+            — 24 marine, 34 freshwater — anchor the natural estimate.</figcaption></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/08_lab_vs_natural.png" alt="Lab versus natural burst sizes with classic reference values"></div>
+      </figure>
+      <figure class="card">
+        <div class="meta"><div class="q">Over time</div><h3>Published burst sizes by year</h3>
+          <figcaption>2010–2026.</figcaption>
+          <span class="finding">The yearly median holds near 100 — no drift</span></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/11_by_year.png" alt="Published burst sizes by year"></div>
+      </figure>
+      <figure class="card">
+        <div class="meta"><div class="q">The two ends</div><h3>The 15 highest and 15 lowest values</h3>
+          <figcaption>Values above ~3,000 are mostly high-titre/low-MOI calculations; values near 1 are often
+            per-infecting-phage ratios. Each is the paper's own claim.</figcaption></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/12_extremes.png" alt="The fifteen highest and fifteen lowest reported values"></div>
+      </figure>
+      <figure class="card">
+        <div class="meta"><div class="q">Latent period</div><h3>Burst size vs latent period</h3>
+          <figcaption>Weakly the opposite of the textbook expectation (Spearman ρ = −0.17): longer latency does
+            not buy a bigger burst across this heterogeneous set.</figcaption></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/13_latent_vs_burst.png" alt="Burst size versus latent period"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="data">
+    <div class="sechead"><h2>How to read this &amp; the data</h2></div>
+    <p class="secsub">A short note on the method, then the files behind every figure.</p>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;" class="datacols">
+      <div class="note">
+        <h3>Read these caveats before citing</h3>
+        <ul>
+          <li><b>Lab values, not nature.</b> One-step growth uses fast-growing hosts in rich medium; in-situ
+            bursts are several times smaller.</li>
+          <li><b>The paper is the unit.</b> Each paper contributes the median of the values it reports, so several
+            phages in one study are not counted as independent points.</li>
+          <li><b>Published values as published.</b> A few papers report up to ~17,000, almost all from
+            high-titre/low-MOI calculations. The median and geometric mean barely move without them.</li>
+          <li><b>Precision 0.98.</b> A fresh sample of 104 values was hand-checked; all 73 main-text values were
+            correct. Host taxonomy, Gram stain, latent period and morphotype are reliable; genome size, MOI,
+            temperature and medium are heuristic filter-only fields and are not plotted.</li>
+        </ul>
+      </div>
+      <div class="note" style="border-left-color: var(--accent);">
+        <h3>Files behind the figures</h3>
+        <div class="datalist">
+          <a href="data/master_burst_sizes.csv"><span class="fn">master_burst_sizes.csv</span><span class="fd">1,853 values, one per row, with full metadata, host taxonomy, and PMC / DOI / PubMed links</span></a>
+          <a href="data/burst_size_master.xlsx"><span class="fn">burst_size_master.xlsx</span><span class="fd">the same as a 10-sheet browsable workbook</span></a>
+          <a href="data/analytics_by_group.csv"><span class="fn">analytics_by_group.csv</span><span class="fd">every grouped statistic as a flat table</span></a>
+          <a href="SOURCES.md"><span class="fn">SOURCES.md</span><span class="fd">each headline claim mapped to its primary source</span></a>
+          <a href="README.md"><span class="fn">README.md</span><span class="fd">full method, inclusion rules and reference values</span></a>
+          <a href="data/burst_sizes_all.csv.gz"><span class="fn">burst_sizes_all.csv.gz</span><span class="fd">all extracted values, including excluded ones with reasons</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Compiled from open-access literature on Europe PMC / PMC, 9 December 2026. Figures drawn by
+    <code>scripts/13_figures.py</code>. Every value traces to its source paper — cite the original study for any
+    specific number. Burst size = phage progeny released per infected cell.
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("themeBtn"), KEY = "bsa-theme";
+    function sys() { return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+    function cur() { return root.getAttribute("data-theme") || sys(); }
+    try { var s = localStorage.getItem(KEY); if (s === "light" || s === "dark") root.setAttribute("data-theme", s); } catch (e) {}
+    btn.addEventListener("click", function () {
+      var next = cur() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  })();
+</script>
