@@ -38,6 +38,14 @@ group is in [`figures/`](figures/) — see [Figures](#figures) below.*
 papers). Values from one paper (several phages, mutants or conditions) are not independent, so the paper is the
 unit: "one value per paper" means each paper contributes the median of the values it reports.
 
+**Highest reported burst sizes.** The single largest value in the compilation is **~16,931 PFU/cell**, an
+unnamed *Salmonella enteritidis* phage — but it is an abstract figure from an unusual low-MOI (10⁻⁵)
+calculation, not a clean one-step count. The highest **cleanly measured, named** phage is ***Hafnia* phage Ca**
+(~10,000–11,800 PFU/cell; [PMC8861465](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8861465/), 2021, a paper
+titled *"…Reveals Extraordinarily Large Burst Size"*). Almost all of the top values are lytic phages of
+Gram-negative hosts. Every distinct phage ranked highest→lowest (1,428 phages) is in
+[`data/burst_size_leaderboard.csv`](data/burst_size_leaderboard.csv), and the dashboard has a sortable version.
+
 **By host Gram stain** (lab, one value per paper): Gram-negative **108** (100–113, 874 papers),
 Gram-positive **75** (64–85, 172), acid-fast (*Mycobacterium*) 60 (31–98, 14). Phages of Gram-positive hosts
 burst smaller.
@@ -187,10 +195,15 @@ paywalled). Børsheim 1993 is cited through Wommack & Colwell. Read both before 
    Both errors were in theoretical-modelling supplement PDFs (a replication-cycle count read as a burst size,
    and a PDF line-number artifact); **all 73 main-text values were correct.** The scored sample with verdicts
    is `data/validation_sample.csv`.
-7. **Analytics and figure** (`scripts/10_master.py`, `scripts/11_workbook.py`, `scripts/12_figure.py`):
-   the master sheet, per-group statistics with paper-level bootstrap intervals, the workbook and the figure.
+7. **Analytics and figures** (`scripts/10_master.py`, `scripts/11_workbook.py`, `scripts/12_figure.py`,
+   `scripts/13_figures.py`, `scripts/14_insights.py`): the master sheet, per-group statistics with paper-level
+   bootstrap intervals, the workbook and the full figure set (breakdowns, correlations, effect sizes,
+   production rate).
+8. **Species cleanup** (`scripts/15_cleanup_species.py`): blanks a handful of `host_species` cells that captured
+   a parse artifact (e.g. "Salmonella counts") while keeping the correct genus; the genus→family→Gram mapping is
+   untouched, so no statistic changes.
 
-To reproduce, run the scripts in order (`01`→`12`) against a working directory; a new search will also pick up
+To reproduce, run the scripts in order (`01`→`15`) against a working directory; a new search will also pick up
 papers published after 2026-12-09.
 
 ## Files
@@ -202,6 +215,7 @@ papers published after 2026-12-09.
 | `data/burst_size_master.xlsx` | the same, as a 10-sheet browsable workbook |
 | `data/analytics.json` | every statistic quoted here, plus by source / phylum / class / order / family / genus / species / Gram / phage family / morphotype / lifestyle / year |
 | `data/analytics_by_group.csv` | the grouped statistics as a flat table |
+| `data/burst_size_leaderboard.csv` | all 1,428 distinct phages ranked by highest reported burst size, with host, morphotype, latent period, source links, the verbatim reporting sentence, and a `value_note` flagging abstract/calculated vs one-step figures |
 | `data/burst_sizes_all.csv.gz` | all extracted values including excluded ones, with the reason for each exclusion |
 | `data/taxonomy.json` | host genus → NCBI lineage + Gram stain |
 | `data/literature_anchors.csv` | the classic reference values above, with how each was checked |

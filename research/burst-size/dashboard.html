@@ -1,6 +1,6 @@
 <title>Phage Burst Size Atlas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="A dashboard of bacteriophage burst size compiled from 1,064 open-access papers reporting one-step growth experiments. Shows the median published burst size (100 progeny per infected cell) and sixteen figures breaking it down by host bacterial family, genus, species, Gram stain, phage morphotype, lifestyle and ICTV family, plus correlations and effect sizes (what drives burst size: host taxonomy matters most; latent period, genome size, MOI and publication year barely move it), the implied virion production rate, lab versus in-situ comparison and the highest and lowest reported values. A scientific figure gallery and statistical reference for citing phage burst size.">
+<meta name="claude:search" content="A dashboard of bacteriophage burst size compiled from 1,064 open-access papers reporting one-step growth experiments. Shows the median published burst size (100 progeny per infected cell) and sixteen figures breaking it down by host bacterial family, genus, species, Gram stain, phage morphotype, lifestyle and ICTV family, plus correlations and effect sizes (what drives burst size: host taxonomy matters most; latent period, genome size, MOI and publication year barely move it), the implied virion production rate, lab versus in-situ comparison, and a sortable leaderboard of the phages with the biggest reported bursts (the record is an unnamed Salmonella phage at ~16,931; the highest cleanly measured is Hafnia phage Ca at ~11,800). A scientific figure gallery and statistical reference for citing phage burst size.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
   /* Layout: fixed left-rail section nav on wide screens; stacked bands on phone. Figures sit on a constant
@@ -144,6 +144,45 @@
   table.stat td.num.pos { color: var(--accent); font-weight: 700; }
   table.stat td.num.zero { color: var(--ink-2); }
   table.stat tbody tr:last-child td { border-bottom: none; }
+
+  /* leaderboard */
+  .lbcontrols { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .lbcontrols label { display: inline-flex; align-items: center; gap: 7px; font-size: .88rem; color: var(--ink);
+    cursor: pointer; user-select: none; background: var(--surface); border: 1px solid var(--line);
+    padding: 7px 12px; border-radius: 9px; }
+  .lbcontrols input { accent-color: var(--accent); width: 15px; height: 15px; }
+  .lbcontrols .cnt { font-size: .84rem; color: var(--ink-2); }
+  .lbsearch { flex: 1 1 180px; min-width: 150px; background: var(--surface); border: 1px solid var(--line);
+    color: var(--ink); border-radius: 9px; padding: 8px 12px; font: inherit; font-size: .88rem; }
+  .lbsearch::placeholder { color: var(--ink-2); }
+  .lbwrap { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: auto;
+    box-shadow: var(--shadow); max-height: 640px; }
+  table.lb { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  table.lb thead th { position: sticky; top: 0; z-index: 2; background: var(--surface);
+    text-align: right; font-weight: 600; color: var(--ink-2); font-size: .7rem; text-transform: uppercase;
+    letter-spacing: .04em; padding: 10px 11px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+  table.lb thead th:first-child, table.lb thead th.l { text-align: left; }
+  table.lb thead th.s { cursor: pointer; }
+  table.lb thead th.s:hover { color: var(--ink); }
+  table.lb thead th .ar { opacity: .4; font-size: .7em; }
+  table.lb thead th.act { color: var(--accent); }
+  table.lb thead th.act .ar { opacity: 1; }
+  table.lb td { padding: 8px 11px; border-bottom: 1px solid var(--line); text-align: right;
+    font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.lb td.l { text-align: left; white-space: normal; }
+  table.lb td.rank { color: var(--ink-2); font-weight: 600; }
+  table.lb td.burst { font-weight: 700; color: var(--accent); font-size: .96rem; }
+  table.lb td.phage { font-weight: 600; }
+  table.lb td.host { font-style: italic; color: var(--ink); }
+  table.lb tbody tr:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  table.lb a.src { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .pill { display: inline-block; font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--ink-2); }
+  .pill.ok { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .pill.warn { color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 45%, transparent);
+    background: color-mix(in srgb, var(--accent-2) 10%, transparent); }
+  @media (max-width: 640px) { table.lb td.hide, table.lb th.hide { display: none; } }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 
@@ -156,6 +195,7 @@
       <a href="#phage">By phage</a>
       <a href="#drivers">What drives it</a>
       <a href="#compare">Compare &amp; extremes</a>
+      <a href="#leaderboard">Biggest bursts</a>
       <a href="#data">Data</a>
     </nav>
     <button class="tgl" id="themeBtn" aria-label="Switch light or dark theme" title="Switch theme">◐</button>
@@ -397,6 +437,41 @@
     </div>
   </section>
 
+  <section class="band" id="leaderboard">
+    <div class="sechead"><h2>Biggest bursts</h2><span class="count">top 120 of 1,428 phages</span></div>
+    <p class="secsub">Every distinct phage ranked by its highest reported burst size (one row per phage). The record
+      is an unnamed <em>Salmonella</em> phage at ~16,931 — but that is an abstract figure from an unusual
+      low-MOI calculation. The highest <b>cleanly measured, named</b> phage is <em>Hafnia</em> phage <b>Ca</b>
+      (~11,800). Click a column to sort; tick the box to keep only clean one-step measurements.</p>
+    <div class="lbcontrols">
+      <label><input type="checkbox" id="lbClean"> One-step measurements only</label>
+      <input class="lbsearch" id="lbSearch" type="search" placeholder="Filter by phage or host…" aria-label="Filter leaderboard">
+      <span class="cnt" id="lbCount"></span>
+    </div>
+    <div class="lbwrap">
+      <table class="lb" id="lbTable">
+        <thead><tr>
+          <th class="l">#</th>
+          <th class="s l" data-k="p">Phage <span class="ar"></span></th>
+          <th class="s l" data-k="h">Host <span class="ar"></span></th>
+          <th class="s" data-k="b">Burst <span class="ar">▾</span></th>
+          <th class="s l hide" data-k="m">Morphotype <span class="ar"></span></th>
+          <th class="l hide">Lifestyle</th>
+          <th class="s hide" data-k="lp">Latent <span class="ar"></span></th>
+          <th class="s hide" data-k="y">Year <span class="ar"></span></th>
+          <th class="l">Reporting</th>
+          <th>Source</th>
+        </tr></thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+    </div>
+    <p style="color:var(--ink-2); font-size:.84rem; margin:12px 0 0;">Phage names are shown as the source paper
+      gives them; <b style="color:var(--ink)">—</b> means the phage was unnamed in the text (common for newly
+      isolated therapy phages). <span class="pill ok">one-step</span> is a measured growth curve;
+      <span class="pill warn">abstract / calc</span> figures tend to run high. The full ranked list of all 1,428
+      phages, with source sentences, is in <a href="data/burst_size_leaderboard.csv">burst_size_leaderboard.csv</a>.</p>
+  </section>
+
   <section class="band" id="data">
     <div class="sechead"><h2>How to read this &amp; the data</h2></div>
     <p class="secsub">A short note on the method, then the files behind every figure.</p>
@@ -420,6 +495,7 @@
         <div class="datalist">
           <a href="data/master_burst_sizes.csv"><span class="fn">master_burst_sizes.csv</span><span class="fd">1,853 values, one per row, with full metadata, host taxonomy, and PMC / DOI / PubMed links</span></a>
           <a href="data/analytics_by_group.csv"><span class="fn">analytics_by_group.csv</span><span class="fd">every grouped statistic as a flat table</span></a>
+          <a href="data/burst_size_leaderboard.csv"><span class="fn">burst_size_leaderboard.csv</span><span class="fd">all 1,428 phages ranked highest→lowest, with source links and sentences</span></a>
           <a href="SOURCES.md"><span class="fn">SOURCES.md</span><span class="fd">each headline claim mapped to its primary source</span></a>
           <a href="README.md"><span class="fn">README.md</span><span class="fd">full method, inclusion rules and reference values</span></a>
         </div>
@@ -436,6 +512,80 @@
     paper — cite the original study for any specific number. Burst size = phage progeny released per infected cell.
   </footer>
 </main>
+
+<script>
+  (function () {
+    var DATA = [{"r":1,"b":16931,"p":"—","h":"Salmonella enteritidis","m":"—","l":"lytic","lp":"","y":"2026","n":"abstract only, calc/est, low-MOI calc","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12873362/","pmc":"PMC12873362"},{"r":2,"b":11766,"p":"Ca","h":"Hafnia paralvei","m":"myovirus","l":"lytic","lp":"","y":"2021","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8861465/","pmc":"PMC8861465"},{"r":3,"b":9000,"p":"phiAxp-3","h":"Achromobacter xylosoxidans","m":"podovirus","l":"lytic","lp":"80.0","y":"2016","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4837373/","pmc":"PMC4837373"},{"r":4,"b":8375,"p":"—","h":"Raoultella planticola","m":"myovirus","l":"lytic","lp":"","y":"2025","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12827599/","pmc":"PMC12827599"},{"r":5,"b":6800,"p":"—","h":"Brucella melitensis","m":"—","l":"lytic","lp":"","y":"2025","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12075418/","pmc":"PMC12075418"},{"r":6,"b":5646,"p":"φ29","h":"Halomonas sp.","m":"siphovirus","l":"lytic","lp":"","y":"2019","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6518143/","pmc":"PMC6518143"},{"r":7,"b":5623,"p":"—","h":"Klebsiella pneumoniae","m":"—","l":"lytic","lp":"","y":"2025","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12053862/","pmc":"PMC12053862"},{"r":8,"b":5000,"p":"vB_AceP_PAc","h":"Aeromonas caviae","m":"myovirus","l":"lytic","lp":"","y":"2025","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11874395/","pmc":"PMC11874395"},{"r":9,"b":5000,"p":"—","h":"Escherichia coli","m":"levivirus (ssRNA)","l":"—","lp":"","y":"2020","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7442481/","pmc":"PMC7442481"},{"r":10,"b":4470,"p":"—","h":"Staphylococcus aureus","m":"podovirus","l":"lytic","lp":"10.0","y":"2026","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13506418/","pmc":"PMC13506418"},{"r":11,"b":3530,"p":"QβAnc","h":"Escherichia coli","m":"levivirus (ssRNA)","l":"lytic","lp":"","y":"2023","n":"from table","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10248866/","pmc":"PMC10248866"},{"r":12,"b":3200,"p":"—","h":"Vibrio harveyi","m":"siphovirus","l":"temperate","lp":"40.0","y":"2022","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9229204/","pmc":"PMC9229204"},{"r":13,"b":3000,"p":"—","h":"Pseudomonas aeruginosa","m":"podovirus","l":"—","lp":"","y":"2026","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13434306/","pmc":"PMC13434306"},{"r":14,"b":2985,"p":"—","h":"Achromobacter xylosoxidans","m":"siphovirus","l":"—","lp":"","y":"2016","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5037462/","pmc":"PMC5037462"},{"r":15,"b":2700,"p":"—","h":"Cutibacterium acnes","m":"siphovirus","l":"temperate","lp":"","y":"2022","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9404880/","pmc":"PMC9404880"},{"r":16,"b":2200,"p":"—","h":"Klebsiella pneumoniae","m":"siphovirus","l":"lytic","lp":"","y":"2021","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8003838/","pmc":"PMC8003838"},{"r":17,"b":2000,"p":"vB_MoxS","h":"Synechococcus sp.","m":"siphovirus","l":"temperate","lp":"","y":"2022","n":"abstract only, calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9030533/","pmc":"PMC9030533"},{"r":18,"b":1742,"p":"—","h":"Achromobacter xylosoxidans","m":"siphovirus","l":"lytic","lp":"","y":"2016","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4764938/","pmc":"PMC4764938"},{"r":19,"b":1670,"p":"vB#12","h":"Pseudomonas aeruginosa","m":"myovirus","l":"lytic","lp":"","y":"2021","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8088035/","pmc":"PMC8088035"},{"r":20,"b":1614,"p":"—","h":"Escherichia coli","m":"—","l":"lytic","lp":"","y":"2013","n":"from table","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3718328/","pmc":"PMC3718328"},{"r":21,"b":1580,"p":"—","h":"Enterobacter cloacae","m":"—","l":"—","lp":"","y":"2023","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9927155/","pmc":"PMC9927155"},{"r":22,"b":1516.7,"p":"SPYS_2","h":"Salmonella typhimurium","m":"siphovirus","l":"lytic","lp":"","y":"2024","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11476292/","pmc":"PMC11476292"},{"r":23,"b":1500,"p":"DSS3Φ2","h":"Roseobacter clade","m":"siphovirus","l":"temperate","lp":"","y":"2025","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11806900/","pmc":"PMC11806900"},{"r":24,"b":1500,"p":"ESS36Φ1","h":"Roseobacter clade","m":"siphovirus","l":"temperate","lp":"","y":"2017","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5454422/","pmc":"PMC5454422"},{"r":25,"b":1445,"p":"—","h":"Escherichia coli","m":"—","l":"temperate","lp":"","y":"2023","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9927085/","pmc":"PMC9927085"},{"r":26,"b":1403,"p":"TA25","h":"Escherichia coli","m":"—","l":"lytic","lp":"","y":"2013","n":"from table","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3718328/","pmc":"PMC3718328"},{"r":27,"b":1393,"p":"—","h":"Vibrio harveyi","m":"siphovirus","l":"lytic","lp":"","y":"2023","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10179652/","pmc":"PMC10179652"},{"r":28,"b":1263,"p":"—","h":"Enterococcus faecalis","m":"siphovirus","l":"lytic","lp":"25.0","y":"2025","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11841226/","pmc":"PMC11841226"},{"r":29,"b":1250,"p":"—","h":"Aeromonas hydrophila","m":"—","l":"lytic","lp":"","y":"2025","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12184794/","pmc":"PMC12184794"},{"r":30,"b":1200,"p":"—","h":"Escherichia coli","m":"myovirus","l":"lytic","lp":"20.0","y":"2020","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7395952/","pmc":"PMC7395952"},{"r":31,"b":1173,"p":"vB_EcoM_S37","h":"Escherichia coli","m":"myovirus","l":"lytic","lp":"5.0","y":"2026","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13611991/","pmc":"PMC13611991"},{"r":32,"b":1108.3,"p":"—","h":"Pseudomonas aeruginosa","m":"—","l":"lytic","lp":"","y":"2026","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13083879/","pmc":"PMC13083879"},{"r":33,"b":1012,"p":"—","h":"Acinetobacter baumannii","m":"myovirus","l":"lytic","lp":"5.0","y":"2024","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11273472/","pmc":"PMC11273472"},{"r":34,"b":1010,"p":"—","h":"Shigella boydii","m":"myovirus","l":"temperate","lp":"","y":"2026","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13072308/","pmc":"PMC13072308"},{"r":35,"b":1000,"p":"swi2","h":"Escherichia coli","m":"siphovirus","l":"lytic","lp":"","y":"2021","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8185280/","pmc":"PMC8185280"},{"r":36,"b":1000,"p":"chee24","h":"Escherichia coli","m":"siphovirus","l":"lytic","lp":"","y":"2018","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5816814/","pmc":"PMC5816814"},{"r":37,"b":1000,"p":"—","h":"Klebsiella pneumoniae","m":"siphovirus","l":"lytic","lp":"","y":"2023","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10051899/","pmc":"PMC10051899"},{"r":38,"b":1000,"p":"—","h":"Acinetobacter baumannii","m":"myovirus","l":"lytic","lp":"5.0","y":"2026","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13377704/","pmc":"PMC13377704"},{"r":39,"b":1000,"p":"—","h":"Morganella morganii","m":"—","l":"lytic","lp":"20.0","y":"2026","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13076723/","pmc":"PMC13076723"},{"r":40,"b":1000,"p":"—","h":"Pseudomonas aeruginosa","m":"—","l":"lytic","lp":"30.0","y":"2024","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11680426/","pmc":"PMC11680426"},{"r":41,"b":987,"p":"vB_Eco_T","h":"Escherichia coli","m":"—","l":"lytic","lp":"","y":"2025","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12529148/","pmc":"PMC12529148"},{"r":42,"b":973,"p":"—","h":"Salmonella sp.","m":"siphovirus","l":"lytic","lp":"150.0","y":"2025","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12105902/","pmc":"PMC12105902"},{"r":43,"b":953,"p":"—","h":"Escherichia coli","m":"—","l":"—","lp":"","y":"2012","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3405988/","pmc":"PMC3405988"},{"r":44,"b":953,"p":"—","h":"Pseudomonas aeruginosa","m":"podovirus","l":"lytic","lp":"","y":"2022","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9348578/","pmc":"PMC9348578"},{"r":45,"b":948,"p":"QβC2011A*","h":"Escherichia coli","m":"levivirus (ssRNA)","l":"lytic","lp":"","y":"2023","n":"from table","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10248866/","pmc":"PMC10248866"},{"r":46,"b":920,"p":"—","h":"Enterococcus faecalis","m":"—","l":"lytic","lp":"","y":"2025","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12392547/","pmc":"PMC12392547"},{"r":47,"b":915.4,"p":"fBSZT1","h":"Escherichia coli","m":"myovirus","l":"lytic","lp":"10.0","y":"2026","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13532299/","pmc":"PMC13532299"},{"r":48,"b":900,"p":"—","h":"Escherichia coli","m":"siphovirus","l":"lytic","lp":"","y":"2025","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12001532/","pmc":"PMC12001532"},{"r":49,"b":890,"p":"—","h":"Vibrio natriegens","m":"siphovirus","l":"lytic","lp":"40.0","y":"2022","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9687132/","pmc":"PMC9687132"},{"r":50,"b":850,"p":"—","h":"Erwinia amylovora","m":"podovirus","l":"lytic","lp":"","y":"2020","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7014438/","pmc":"PMC7014438"},{"r":51,"b":847,"p":"type.","h":"Escherichia coli","m":"—","l":"—","lp":"","y":"2012","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3405988/","pmc":"PMC3405988"},{"r":52,"b":788,"p":"—","h":"Acinetobacter baumannii","m":"—","l":"lytic","lp":"","y":"2024","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11283397/","pmc":"PMC11283397"},{"r":53,"b":788,"p":"vB_AbaM_P1","h":"Acinetobacter baumannii","m":"siphovirus","l":"lytic","lp":"","y":"2025","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12695905/","pmc":"PMC12695905"},{"r":54,"b":779,"p":"—","h":"Vibrio alginolyticus","m":"siphovirus","l":"lytic","lp":"","y":"2022","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9416449/","pmc":"PMC9416449"},{"r":55,"b":768,"p":"—","h":"Rhizobium sp.","m":"microvirus (ssDNA)","l":"temperate","lp":"","y":"2022","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9512667/","pmc":"PMC9512667"},{"r":56,"b":749,"p":"—","h":"Pectobacterium brasiliense-infecting","m":"myovirus","l":"lytic","lp":"20.0","y":"2025","n":"abstract only, calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12509067/","pmc":"PMC12509067"},{"r":57,"b":746.7,"p":"—","h":"Acinetobacter baumannii","m":"siphovirus","l":"lytic","lp":"10.0","y":"2025","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12695905/","pmc":"PMC12695905"},{"r":58,"b":700,"p":"vB_EcoP_ZX5","h":"Escherichia coli","m":"podovirus","l":"temperate","lp":"20.0","y":"2022","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9782041/","pmc":"PMC9782041"},{"r":59,"b":695,"p":"vB_BpP_HN02","h":"Burkholderia pseudomallei","m":"podovirus","l":"temperate","lp":"","y":"2025","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12952038/","pmc":"PMC12952038"},{"r":60,"b":688,"p":"—","h":"Vibrio parahaemolyticus","m":"siphovirus","l":"lytic","lp":"","y":"2026","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13729227/","pmc":"PMC13729227"},{"r":61,"b":668,"p":"RTBS","h":"Escherichia coli","m":"—","l":"—","lp":"","y":"2012","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3405988/","pmc":"PMC3405988"},{"r":62,"b":662,"p":"Henu5","h":"Pseudomonas aeruginosa","m":"—","l":"lytic","lp":"40.0","y":"2026","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13238721/","pmc":"PMC13238721"},{"r":63,"b":650,"p":"—","h":"Klebsiella pneumoniae","m":"siphovirus","l":"lytic","lp":"","y":"2023","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10158348/","pmc":"PMC10158348"},{"r":64,"b":637,"p":"Ahy-yong1","h":"Aeromonas hydrophila","m":"podovirus","l":"lytic","lp":"","y":"2022","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9697113/","pmc":"PMC9697113"},{"r":65,"b":630,"p":"—","h":"Acinetobacter baumannii","m":"siphovirus","l":"lytic","lp":"","y":"2018","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5932359/","pmc":"PMC5932359"},{"r":66,"b":626,"p":"ZP3","h":"Xanthomonas oryzae","m":"—","l":"lytic","lp":"","y":"2024","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11437452/","pmc":"PMC11437452"},{"r":67,"b":619,"p":"—","h":"Pseudomonas aeruginosa","m":"—","l":"lytic","lp":"","y":"2023","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10430585/","pmc":"PMC10430585"},{"r":68,"b":610,"p":"CPRSA","h":"Klebsiella pneumoniae","m":"myovirus","l":"lytic","lp":"","y":"2022","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9350486/","pmc":"PMC9350486"},{"r":69,"b":603,"p":"QβU830C*^2","h":"Escherichia coli","m":"levivirus (ssRNA)","l":"lytic","lp":"","y":"2023","n":"from table","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10248866/","pmc":"PMC10248866"},{"r":70,"b":602,"p":"ST32","h":"Escherichia coli","m":"myovirus","l":"lytic","lp":"","y":"2026","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13340011/","pmc":"PMC13340011"},{"r":71,"b":600,"p":"—","h":"Synechococcus sp.","m":"myovirus","l":"lytic","lp":"","y":"2021","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8557907/","pmc":"PMC8557907"},{"r":72,"b":600,"p":"—","h":"Alteromonas macleodii","m":"podovirus","l":"temperate","lp":"","y":"2013","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3821669/","pmc":"PMC3821669"},{"r":73,"b":591,"p":"QβU830C*","h":"Escherichia coli","m":"levivirus (ssRNA)","l":"lytic","lp":"","y":"2023","n":"from table","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10248866/","pmc":"PMC10248866"},{"r":74,"b":590,"p":"—","h":"Pseudomonas alcaligenes","m":"myovirus","l":"lytic","lp":"","y":"2026","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12968170/","pmc":"PMC12968170"},{"r":75,"b":589.4,"p":"HWNPB-1","h":"Pseudomonas aeruginosa","m":"siphovirus","l":"—","lp":"","y":"2014","n":"from table","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4589996/","pmc":"PMC4589996"},{"r":76,"b":565.6,"p":"—","h":"Bacillus cereus","m":"myovirus","l":"temperate","lp":"","y":"2021","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8190038/","pmc":"PMC8190038"},{"r":77,"b":557,"p":"—","h":"Escherichia coli","m":"myovirus","l":"lytic","lp":"","y":"2026","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13340011/","pmc":"PMC13340011"},{"r":78,"b":556,"p":"—","h":"Enterobacter hormaechei","m":"—","l":"lytic","lp":"10.0","y":"2026","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13214457/","pmc":"PMC13214457"},{"r":79,"b":554,"p":"—","h":"Staphylococcus aureus","m":"—","l":"temperate","lp":"","y":"2025","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12610485/","pmc":"PMC12610485"},{"r":80,"b":540,"p":"—","h":"Escherichia coli","m":"myovirus","l":"lytic","lp":"","y":"2025","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11786737/","pmc":"PMC11786737"},{"r":81,"b":528,"p":"P008","h":"Limosilactobacillus fermentum","m":"—","l":"lytic","lp":"70.0","y":"2022","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9371310/","pmc":"PMC9371310"},{"r":82,"b":528,"p":"—","h":"Klebsiella pneumoniae","m":"myovirus","l":"lytic","lp":"20.0","y":"2024","n":"abstract only, calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11317518/","pmc":"PMC11317518"},{"r":83,"b":516,"p":"P335","h":"Limosilactobacillus fermentum","m":"—","l":"lytic","lp":"70.0","y":"2022","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9371310/","pmc":"PMC9371310"},{"r":84,"b":515,"p":"—","h":"Salmonella continues","m":"siphovirus","l":"lytic","lp":"30.0","y":"2024","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11222505/","pmc":"PMC11222505"},{"r":85,"b":512,"p":"—","h":"Enterococcus faecalis","m":"myovirus","l":"lytic","lp":"","y":"2017","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5632989/","pmc":"PMC5632989"},{"r":86,"b":507,"p":"—","h":"Pseudomonas putida","m":"—","l":"temperate","lp":"","y":"2023","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10636157/","pmc":"PMC10636157"},{"r":87,"b":500,"p":"vB_SauM","h":"Staphylococcus aureus","m":"myovirus","l":"lytic","lp":"25.0","y":"2019","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6843549/","pmc":"PMC6843549"},{"r":88,"b":500,"p":"—","h":"Aeromonas schubertii","m":"myovirus","l":"lytic","lp":"","y":"2024","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10967580/","pmc":"PMC10967580"},{"r":89,"b":500,"p":"—","h":"Vibrio coralliilyticus","m":"myovirus","l":"lytic","lp":"","y":"2013","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3584214/","pmc":"PMC3584214"},{"r":90,"b":500,"p":"—","h":"Escherichia coli","m":"—","l":"lytic","lp":"","y":"2013","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3632103/","pmc":"PMC3632103"},{"r":91,"b":483,"p":"P05B","h":"Aeromonas hydrophila","m":"myovirus","l":"temperate","lp":"","y":"2024","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10709362/","pmc":"PMC10709362"},{"r":92,"b":476,"p":"—","h":"Salmonella poses","m":"myovirus","l":"lytic","lp":"","y":"2022","n":"calc/est, low-MOI calc","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9277904/","pmc":"PMC9277904"},{"r":93,"b":475.0,"p":"—","h":"Proteus mirabilis","m":"siphovirus","l":"lytic","lp":"","y":"2025","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12656965/","pmc":"PMC12656965"},{"r":94,"b":474,"p":"—","h":"Klebsiella pneumoniae","m":"siphovirus","l":"lytic","lp":"","y":"2025","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12666361/","pmc":"PMC12666361"},{"r":95,"b":473,"p":"—","h":"Klebsiella pneumoniae","m":"podovirus","l":"lytic","lp":"20.0","y":"2024","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11395603/","pmc":"PMC11395603"},{"r":96,"b":465.8,"p":"—","h":"Escherichia coli","m":"—","l":"—","lp":"","y":"2020","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7109300/","pmc":"PMC7109300"},{"r":97,"b":460.5,"p":"vB_Aba_QH4","h":"Acinetobacter baumannii","m":"myovirus","l":"lytic","lp":"","y":"2025","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12513716/","pmc":"PMC12513716"},{"r":98,"b":458,"p":"—","h":"Enterococcus faecalis","m":"myovirus","l":"lytic","lp":"","y":"2025","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12308933/","pmc":"PMC12308933"},{"r":99,"b":458,"p":"CABI-SEA","h":"Escherichia coli","m":"—","l":"lytic","lp":"20.0","y":"2026","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13631910/","pmc":"PMC13631910"},{"r":100,"b":450,"p":"—","h":"Escherichia coli","m":"—","l":"lytic","lp":"","y":"2026","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13407771/","pmc":"PMC13407771"},{"r":101,"b":450,"p":"IME285","h":"Acinetobacter baumannii","m":"myovirus","l":"lytic","lp":"","y":"2020","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7396526/","pmc":"PMC7396526"},{"r":102,"b":450,"p":"—","h":"Vibrio alginolyticus","m":"—","l":"lytic","lp":"40.0","y":"2025","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12685585/","pmc":"PMC12685585"},{"r":103,"b":441,"p":"—","h":"Escherichia coli","m":"siphovirus","l":"lytic","lp":"","y":"2023","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10668671/","pmc":"PMC10668671"},{"r":104,"b":440,"p":"HZ2201","h":"Pseudomonas aeruginosa","m":"—","l":"lytic","lp":"40.0","y":"2023","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10407953/","pmc":"PMC10407953"},{"r":105,"b":435,"p":"—","h":"Klebsiella quasipneumoniae","m":"—","l":"temperate","lp":"20.0","y":"2024","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11524547/","pmc":"PMC11524547"},{"r":106,"b":434,"p":"GN06","h":"Escherichia coli","m":"siphovirus","l":"lytic","lp":"60.0","y":"2022","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9788193/","pmc":"PMC9788193"},{"r":107,"b":434,"p":"—","h":"Salmonella enterica","m":"—","l":"lytic","lp":"","y":"2026","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12980165/","pmc":"PMC12980165"},{"r":108,"b":429,"p":"—","h":"Escherichia coli","m":"podovirus","l":"lytic","lp":"20.0","y":"2026","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13005862/","pmc":"PMC13005862"},{"r":109,"b":427.4,"p":"ΦB","h":"Escherichia coli","m":"myovirus","l":"lytic","lp":"","y":"2025","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12656860/","pmc":"PMC12656860"},{"r":110,"b":427,"p":"—","h":"Escherichia coli","m":"myovirus","l":"temperate","lp":"5.0","y":"2025","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11767321/","pmc":"PMC11767321"},{"r":111,"b":426,"p":"Φ170","h":"Vibrio parahaemolyticus","m":"siphovirus","l":"lytic","lp":"10.0","y":"2026","n":"abstract only, calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13340044/","pmc":"PMC13340044"},{"r":112,"b":425,"p":"—","h":"Hafnia alvei","m":"myovirus","l":"temperate","lp":"65.0","y":"2023","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10585845/","pmc":"PMC10585845"},{"r":113,"b":422,"p":"—","h":"Limosilactobacillus fermentum","m":"—","l":"lytic","lp":"","y":"2022","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9371310/","pmc":"PMC9371310"},{"r":114,"b":409,"p":"AB1","h":"Acinetobacter baumannii","m":"siphovirus","l":"lytic","lp":"18.0","y":"2010","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2874798/","pmc":"PMC2874798"},{"r":115,"b":404,"p":"VL1","h":"Pseudomonas aeruginosa","m":"podovirus","l":"lytic","lp":"","y":"2022","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9729221/","pmc":"PMC9729221"},{"r":116,"b":400,"p":"—","h":"Staphylococcus aureus-","m":"podovirus","l":"lytic","lp":"","y":"2022","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8954217/","pmc":"PMC8954217"},{"r":117,"b":400,"p":"—","h":"Klebsiella pneumoniae","m":"—","l":"lytic","lp":"","y":"2025","n":"one-step","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11730680/","pmc":"PMC11730680"},{"r":118,"b":400,"p":"—","h":"Acinetobacter baumannii","m":"siphovirus","l":"temperate","lp":"","y":"2026","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13171965/","pmc":"PMC13171965"},{"r":119,"b":400,"p":"—","h":"Synechococcus populations","m":"siphovirus","l":"temperate","lp":"","y":"2018","n":"abstract only","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6157547/","pmc":"PMC6157547"},{"r":120,"b":400,"p":"9g","h":"Escherichia coli","m":"siphovirus","l":"temperate","lp":"","y":"2014","n":"calc/est","u":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4276943/","pmc":"PMC4276943"}];
+    var body = document.getElementById("lbBody"), table = document.getElementById("lbTable");
+    var cleanBox = document.getElementById("lbClean"), search = document.getElementById("lbSearch");
+    var countEl = document.getElementById("lbCount");
+    var sortKey = "b", sortDir = -1;               // default: burst descending
+    var NUM = { b: 1, lp: 1, y: 1 };               // numeric columns
+    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+    function clean(n){ return n === "one-step"; }
+    function pill(n){
+      if (n === "one-step") return '<span class="pill ok">one-step</span>';
+      var label = n.indexOf("abstract") > -1 ? "abstract" : (n.indexOf("table") > -1 ? "table" : "calc");
+      return '<span class="pill warn" title="' + esc(n) + '">' + label + '</span>';
+    }
+    function rows(){
+      var q = (search.value || "").trim().toLowerCase(), onlyClean = cleanBox.checked;
+      var r = DATA.filter(function(d){
+        if (onlyClean && !clean(d.n)) return false;
+        if (q && (d.p + " " + d.h).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      });
+      r.sort(function(a, b){
+        var va = a[sortKey], vb = b[sortKey];
+        if (NUM[sortKey]) { va = parseFloat(va) || -1; vb = parseFloat(vb) || -1; return (va - vb) * sortDir; }
+        va = String(va).toLowerCase(); vb = String(vb).toLowerCase();
+        return va < vb ? -sortDir : va > vb ? sortDir : 0;
+      });
+      return r;
+    }
+    function render(){
+      var r = rows(), html = "";
+      for (var i = 0; i < r.length; i++){
+        var d = r[i];
+        html += '<tr>'
+          + '<td class="rank">' + d.r + '</td>'
+          + '<td class="l phage">' + esc(d.p) + '</td>'
+          + '<td class="l host">' + esc(d.h) + '</td>'
+          + '<td class="burst">' + Number(d.b).toLocaleString() + '</td>'
+          + '<td class="l hide">' + esc(d.m) + '</td>'
+          + '<td class="l hide">' + esc(d.l) + '</td>'
+          + '<td class="hide">' + (d.lp ? esc(d.lp) : "\u2014") + '</td>'
+          + '<td class="hide">' + esc(d.y) + '</td>'
+          + '<td class="l">' + pill(d.n) + '</td>'
+          + '<td><a class="src" href="' + esc(d.u) + '" target="_blank" rel="noopener">' + esc(d.pmc) + '</a></td>'
+          + '</tr>';
+      }
+      body.innerHTML = html;
+      countEl.textContent = r.length + " phage" + (r.length === 1 ? "" : "s") + " shown";
+      var ths = table.querySelectorAll("thead th");
+      for (var j = 0; j < ths.length; j++){
+        var k = ths[j].getAttribute("data-k"), ar = ths[j].querySelector(".ar");
+        if (!k) continue;
+        if (k === sortKey){ ths[j].classList.add("act"); if (ar) ar.textContent = sortDir < 0 ? "\u25be" : "\u25b4"; }
+        else { ths[j].classList.remove("act"); if (ar) ar.textContent = ""; }
+      }
+    }
+    var ths = table.querySelectorAll("thead th.s");
+    for (var j = 0; j < ths.length; j++){
+      ths[j].addEventListener("click", function(){
+        var k = this.getAttribute("data-k");
+        if (k === sortKey) sortDir = -sortDir;
+        else { sortKey = k; sortDir = NUM[k] ? -1 : 1; }
+        render();
+      });
+    }
+    cleanBox.addEventListener("change", render);
+    search.addEventListener("input", render);
+    render();
+  })();
+</script>
+
 
 <script>
   (function () {
