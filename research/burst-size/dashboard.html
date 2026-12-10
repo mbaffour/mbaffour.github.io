@@ -1,6 +1,6 @@
 <title>Phage Burst Size Atlas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="A dashboard of bacteriophage burst size compiled from 1,064 open-access papers reporting one-step growth experiments. Shows the median published burst size (100 progeny per infected cell) and thirteen figures breaking it down by host bacterial family, genus, species, Gram stain, phage morphotype, lifestyle and ICTV family, plus lab versus in-situ comparison and the highest and lowest reported values. A scientific figure gallery and reference for citing phage burst size.">
+<meta name="claude:search" content="A dashboard of bacteriophage burst size compiled from 1,064 open-access papers reporting one-step growth experiments. Shows the median published burst size (100 progeny per infected cell) and sixteen figures breaking it down by host bacterial family, genus, species, Gram stain, phage morphotype, lifestyle and ICTV family, plus correlations and effect sizes (what drives burst size: host taxonomy matters most; latent period, genome size, MOI and publication year barely move it), the implied virion production rate, lab versus in-situ comparison and the highest and lowest reported values. A scientific figure gallery and statistical reference for citing phage burst size.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
   /* Layout: fixed left-rail section nav on wide screens; stacked bands on phone. Figures sit on a constant
@@ -122,6 +122,28 @@
   .datalist .fd { color: var(--ink-2); font-size: .86rem; }
   footer { border-top: 1px solid var(--line); padding-block: 26px 10px; color: var(--ink-2); font-size: .84rem; }
   footer a { color: var(--ink-2); }
+
+  /* statistics tables */
+  .statgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+  @media (max-width: 760px) { .statgrid { grid-template-columns: 1fr; } }
+  .statcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 15px 17px; box-shadow: var(--shadow); min-width: 0; }
+  .statcard h3 { font-size: 1.04rem; margin-bottom: 4px; }
+  .statcard .cap { color: var(--ink-2); font-size: .84rem; margin: 10px 0 0; }
+  .statcard.full { grid-column: 1 / -1; }
+  table.stat { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 10px; }
+  table.stat th { text-align: right; font-weight: 600; color: var(--ink-2); font-size: .7rem;
+    text-transform: uppercase; letter-spacing: .04em; padding: 7px 9px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table.stat th:first-child { text-align: left; }
+  table.stat td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: right;
+    font-variant-numeric: tabular-nums; }
+  table.stat td.lab { text-align: left; color: var(--ink); font-weight: 500; }
+  table.stat td.rd { text-align: left; color: var(--ink-2); }
+  table.stat td.num.hl { color: var(--accent); font-weight: 700; }
+  table.stat td.num.neg { color: var(--accent-2); font-weight: 700; }
+  table.stat td.num.pos { color: var(--accent); font-weight: 700; }
+  table.stat td.num.zero { color: var(--ink-2); }
+  table.stat tbody tr:last-child td { border-bottom: none; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 
@@ -132,6 +154,7 @@
       <a href="#overview">Overview</a>
       <a href="#host">By host</a>
       <a href="#phage">By phage</a>
+      <a href="#drivers">What drives it</a>
       <a href="#compare">Compare &amp; extremes</a>
       <a href="#data">Data</a>
     </nav>
@@ -141,7 +164,7 @@
 
 <div class="wrap gut">
   <section class="hero">
-    <span class="eyebrow">Compiled from 1,064 open-access papers · 9 Dec 2026</span>
+    <span class="eyebrow">Compiled from 1,064 open-access papers · 10 Dec 2026</span>
     <h1>What is a phage burst size?</h1>
     <p class="lede">Across every open-access study that ran a one-step growth experiment, the
       <b>median published burst size is 100 phage progeny per infected cell.</b> The distribution is strongly
@@ -193,8 +216,9 @@
   <section class="band" id="host">
     <div class="sechead"><h2>By host bacterium</h2><span class="count">6 figures</span></div>
     <p class="secsub">Burst size tracks the host. Phages of Gram-negative hosts burst larger than those of
-      Gram-positive hosts, and the family-level gradient runs from <em>Acinetobacter</em> (Moraxellaceae, ~154)
-      down to <em>Xanthomonas</em>/<em>Stenotrophomonas</em> (Lysobacteraceae, ~56).</p>
+      Gram-positive hosts, and the family-level gradient runs from <em>Acinetobacter</em> (Moraxellaceae, ~148)
+      down to <em>Xanthomonas</em>/<em>Stenotrophomonas</em> (Lysobacteraceae, ~47) and the acid-fast
+      <em>Mycobacterium</em> (~56).</p>
     <div class="figs">
       <figure class="card">
         <div class="meta"><div class="q">Host family</div><h3>Burst size by host family</h3>
@@ -249,6 +273,104 @@
     </div>
   </section>
 
+  <section class="band" id="drivers">
+    <div class="sechead"><h2>What drives burst size?</h2><span class="count">3 figures · 5 tables</span></div>
+    <p class="secsub">The host bacterium is the strongest signal in the whole compilation. Phage traits and assay
+      settings move the number far less, and several variables that <em>sound</em> like they should matter — latent
+      period, genome size, multiplicity of infection — barely budge it. Correlations are Spearman rank; group
+      statistics use the paper as the unit.</p>
+
+    <div class="figs one">
+      <figure class="card">
+        <div class="meta"><div class="q">Correlations</div><h3>Nothing predicts burst size strongly</h3>
+          <figcaption>Each continuous variable&rsquo;s rank correlation with burst size, with a 95% bootstrap
+            interval. The two that reach significance (latent period, genome size) both run <em>negative</em> and
+            are weak; MOI and publication year are flat.</figcaption>
+          <span class="finding">Latent period correlates −0.17 — longer latency, not a bigger burst</span></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/14_predictors.png" alt="Correlation of each variable with burst size, with bootstrap intervals"></div>
+      </figure>
+    </div>
+
+    <div class="statgrid">
+      <div class="statcard full">
+        <h3>Correlation summary</h3>
+        <table class="stat"><thead><tr><th>Variable vs burst size</th><th>n</th><th>Spearman ρ</th><th>p</th><th>reading</th></tr></thead><tbody>
+<tr><td class='lab'>Latent period (min)</td><td>549</td><td class='num neg'>-0.17</td><td class='num'>&lt;0.001</td><td class='rd'>weak negative</td></tr>
+<tr><td class='lab'>Assay temperature (°C)</td><td>96</td><td class='num zero'>-0.16</td><td class='num'>0.116</td><td class='rd'>weak negative</td></tr>
+<tr><td class='lab'>Genome size (kb)*</td><td>611</td><td class='num neg'>-0.08</td><td class='num'>0.037</td><td class='rd'>weak negative *</td></tr>
+<tr><td class='lab'>Multiplicity of infection*</td><td>1,171</td><td class='num zero'>-0.01</td><td class='num'>0.714</td><td class='rd'>no relationship *</td></tr>
+<tr><td class='lab'>Publication year</td><td>1,682</td><td class='num zero'>+0.01</td><td class='num'>0.641</td><td class='rd'>no drift</td></tr>
+</tbody></table>
+        <p class="cap">Row-level Spearman ρ on lab values; p from a 5,000-draw label permutation.
+          * Genome size and MOI are coarse heuristic fields (often rounded to ladder values) and are read as weak
+          signals only. None of these variables explains more than ~3% of the rank variance — the host does the work.</p>
+      </div>
+    </div>
+
+    <div class="figs one" style="margin-top:20px;">
+      <figure class="card">
+        <div class="meta"><div class="q">Effect sizes</div><h3>Host Gram type beats phage lifestyle</h3>
+          <figcaption>Per-paper medians for the two cleanest categorical splits. Diamond = geometric mean,
+            bar = median.</figcaption>
+          <span class="finding">Gram-negative hosts yield ~1.4× the burst of Gram-positive</span></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/15_gram_lifestyle_effect.png" alt="Burst size by host Gram stain and phage lifestyle, with effect sizes"></div>
+      </figure>
+    </div>
+
+    <div class="statgrid">
+      <div class="statcard">
+        <h3>By host Gram stain</h3>
+        <table class="stat"><thead><tr><th>Host Gram stain</th><th>papers</th><th>median</th><th>geo-mean</th><th>IQR</th></tr></thead><tbody>
+<tr><td class='lab'>Gram-negative</td><td>874</td><td class='num hl'>108</td><td class='num'>98</td><td class='num'>53–188</td></tr>
+<tr><td class='lab'>Gram-positive</td><td>172</td><td class='num hl'>75</td><td class='num'>71</td><td class='num'>31–150</td></tr>
+<tr><td class='lab'>Acid-fast</td><td>14</td><td class='num hl'>60</td><td class='num'>43</td><td class='num'>30–99</td></tr>
+</tbody></table>
+        <p class="cap">The probability that a random Gram-negative value exceeds a random Gram-positive one is ≈ 0.60.</p>
+      </div>
+      <div class="statcard">
+        <h3>By phage lifestyle</h3>
+        <table class="stat"><thead><tr><th>Phage lifestyle</th><th>papers</th><th>median</th><th>geo-mean</th><th>IQR</th></tr></thead><tbody>
+<tr><td class='lab'>Lytic (virulent)</td><td>858</td><td class='num hl'>104</td><td class='num'>97</td><td class='num'>52–188</td></tr>
+<tr><td class='lab'>Temperate</td><td>183</td><td class='num hl'>80</td><td class='num'>71</td><td class='num'>38–146</td></tr>
+</tbody></table>
+        <p class="cap">Lytic phages edge out temperate ones, but the overlap is large (superiority ≈ 0.53).</p>
+      </div>
+      <div class="statcard">
+        <h3>By host phylum</h3>
+        <table class="stat"><thead><tr><th>Host phylum</th><th>papers</th><th>median</th><th>geo-mean</th><th>IQR</th></tr></thead><tbody>
+<tr><td class='lab'>Pseudomonadota (γ/α-proteo)</td><td>847</td><td class='num hl'>110</td><td class='num'>102</td><td class='num'>56–191</td></tr>
+<tr><td class='lab'>Bacillota (Firmicutes)</td><td>162</td><td class='num hl'>76</td><td class='num'>72</td><td class='num'>32–154</td></tr>
+<tr><td class='lab'>Actinomycetota</td><td>24</td><td class='num hl'>59</td><td class='num'>49</td><td class='num'>25–97</td></tr>
+<tr><td class='lab'>Cyanobacteriota</td><td>13</td><td class='num hl'>50</td><td class='num'>38</td><td class='num'>21–127</td></tr>
+<tr><td class='lab'>Bacteroidota</td><td>10</td><td class='num hl'>42</td><td class='num'>28</td><td class='num'>15–60</td></tr>
+</tbody></table>
+        <p class="cap">The Gram-negative <em>Pseudomonadota</em> sit highest; the gradient falls through the
+          Gram-positive and acid-fast phyla to the small-burst <em>Bacteroidota</em>.</p>
+      </div>
+      <div class="statcard">
+        <h3>By phage morphotype</h3>
+        <table class="stat"><thead><tr><th>Phage morphotype</th><th>papers</th><th>median</th><th>geo-mean</th><th>IQR</th></tr></thead><tbody>
+<tr><td class='lab'>Myovirus (contractile)</td><td>323</td><td class='num hl'>110</td><td class='num'>94</td><td class='num'>52–174</td></tr>
+<tr><td class='lab'>Podovirus (short-tail)</td><td>183</td><td class='num hl'>100</td><td class='num'>87</td><td class='num'>50–152</td></tr>
+<tr><td class='lab'>Siphovirus (long-tail)</td><td>315</td><td class='num hl'>87</td><td class='num'>86</td><td class='num'>43–174</td></tr>
+</tbody></table>
+        <p class="cap">The three tailed morphotypes cluster near the overall median. The rare ssRNA leviviruses
+          (MS2/Qβ-type, only 2 papers) run far higher (~300+), and ssDNA/filamentous phages lower — but too few
+          to rank.</p>
+      </div>
+    </div>
+
+    <div class="figs one" style="margin-top:20px;">
+      <figure class="card">
+        <div class="meta"><div class="q">Production rate</div><h3>About four virions per minute of latency</h3>
+          <figcaption>Dividing burst by latent period gives a crude assembly rate. Its spread is wide, and the
+            right panel shows why latency doesn&rsquo;t predict burst: the binned-median line is flat to declining.</figcaption>
+          <span class="finding">Median ~4 virions/min (IQR 1.4–10)</span></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/16_production_rate.png" alt="Implied virion production rate and latent period versus burst"></div>
+      </figure>
+    </div>
+  </section>
+
   <section class="band" id="compare">
     <div class="sechead"><h2>Comparison, trends &amp; extremes</h2><span class="count">3 figures</span></div>
     <p class="secsub">How lab values compare with nature and with the classic reference phages, whether the
@@ -271,12 +393,6 @@
           <figcaption>Values above ~3,000 are mostly high-titre/low-MOI calculations; values near 1 are often
             per-infecting-phage ratios. Each is the paper's own claim.</figcaption></div>
         <div class="imgwrap"><img loading="lazy" src="figures/12_extremes.png" alt="The fifteen highest and fifteen lowest reported values"></div>
-      </figure>
-      <figure class="card">
-        <div class="meta"><div class="q">Latent period</div><h3>Burst size vs latent period</h3>
-          <figcaption>Weakly the opposite of the textbook expectation (Spearman ρ = −0.17): longer latency does
-            not buy a bigger burst across this heterogeneous set.</figcaption></div>
-        <div class="imgwrap"><img loading="lazy" src="figures/13_latent_vs_burst.png" alt="Burst size versus latent period"></div>
       </figure>
     </div>
   </section>
@@ -315,9 +431,9 @@
   </section>
 
   <footer>
-    Compiled from open-access literature on Europe PMC / PMC, 9 December 2026. Figures drawn by
-    <code>scripts/13_figures.py</code>. Every value traces to its source paper — cite the original study for any
-    specific number. Burst size = phage progeny released per infected cell.
+    Compiled from open-access literature on Europe PMC / PMC, 10 December 2026. Figures drawn by
+    <code>scripts/13_figures.py</code> and <code>scripts/14_insights.py</code>. Every value traces to its source
+    paper — cite the original study for any specific number. Burst size = phage progeny released per infected cell.
   </footer>
 </main>
 

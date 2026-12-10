@@ -79,9 +79,11 @@ When you cite a specific number for a specific phage, cite the original paper: e
 
 ## Figures
 
-All figures are in [`figures/`](figures/), drawn by `scripts/13_figures.py` from the master sheet. They share
+All figures are in [`figures/`](figures/), drawn by `scripts/13_figures.py` (the breakdowns) and
+`scripts/14_insights.py` (correlations, effect sizes, production rate) from the master sheet. They share
 one convention: lab values, **one dot per paper** (the median of its values), the group median in orange, its
-95% interval from resampling papers, and burst size on a log axis.
+95% interval from resampling papers, and burst size on a log axis. An interactive gallery of all of them,
+with the statistics tables, is in [`dashboard.html`](dashboard.html).
 
 | Figure | Question it answers |
 |---|---|
@@ -98,6 +100,22 @@ one convention: lab values, **one dot per paper** (the median of its values), th
 | [`11_by_year`](figures/11_by_year.png) | Have published burst sizes drifted over 2010–2026? (No: the yearly median stays near 100.) |
 | [`12_extremes`](figures/12_extremes.png) | Which papers report the 15 highest and 15 lowest values? |
 | [`13_latent_vs_burst`](figures/13_latent_vs_burst.png) | Do phages with longer latent periods have larger bursts? (Weakly the opposite: Spearman ρ = −0.17.) |
+| [`14_predictors`](figures/14_predictors.png) | Which continuous variables correlate with burst size, and how strongly? (None strongly; latent period −0.17 and genome size −0.08 are the only significant ones, both weakly negative; MOI and year are flat.) |
+| [`15_gram_lifestyle_effect`](figures/15_gram_lifestyle_effect.png) | How big is the Gram-stain and lifestyle effect? (Gram-negative hosts ~1.4× Gram-positive; lytic slightly above temperate.) |
+| [`16_production_rate`](figures/16_production_rate.png) | What is the implied virion production rate (burst ÷ latent), and does latency predict burst? (~4 virions/min; no — binned medians are flat.) |
+
+### What drives burst size (from `14_insights.py`)
+
+The host bacterium is the strongest signal; phage traits and assay settings move the number much less.
+
+* **Correlations with burst size** (Spearman ρ, lab values, permutation *p*): latent period −0.17 (*n*=549, *p*<0.001),
+  assay temperature −0.16 (*n*=96, n.s.), genome size −0.08 (*n*=611, *p*=0.04, heuristic field), MOI −0.01 (*n*=1,171, n.s.),
+  publication year +0.01 (*n*=1,682, n.s.). None explains more than ~3% of the rank variance.
+* **Gram stain** (per paper): Gram-negative median 108 (geomean 98, *n*=874) vs Gram-positive 75 (71, *n*=172) —
+  about 1.4× larger, probability-of-superiority ≈ 0.60.
+* **Lifestyle**: lytic 104 (97, *n*=858) vs temperate 80 (71, *n*=183) — a smaller, heavily overlapping gap.
+* **Host phylum**: Pseudomonadota 110 ≫ Bacillota 76 > Actinomycetota 59 > Cyanobacteriota 50 > Bacteroidota 42.
+* **Production rate**: burst ÷ latent period ≈ 4 virions/min (IQR 1.4–10, *n*=549).
 
 ![Burst size by host family](figures/02_host_family.png)
 
