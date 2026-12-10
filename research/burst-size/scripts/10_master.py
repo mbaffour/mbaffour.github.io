@@ -111,6 +111,19 @@ def grouped(rows, keyfn, min_values=5):
     return {k: summarise(v) for k, v in sorted(g.items()) if len(v) >= min_values}
 
 
+MORPH = [("myo", "myovirus"), ("sipho", "siphovirus"), ("podo", "podovirus"), ("micro", "microvirus (ssDNA)"),
+         ("levi", "levivirus (ssRNA)"), ("ino", "inovirus (filamentous)"), ("tecti", "tectivirus")]
+
+
+def morph_norm(x):
+    """Collapse spelling variants (siphoviridae / siphovirus / siphophage / typos) to one morphotype."""
+    x = (x or "").lower()
+    for key, name in MORPH:
+        if key in x:
+            return name
+    return ""
+
+
 def main(work, outdir):
     out = pathlib.Path(outdir)
     (out).mkdir(parents=True, exist_ok=True)
@@ -136,7 +149,7 @@ def main(work, outdir):
         r["host_phylum"] = t.get("phylum", "")
         r["gram_stain"] = t.get("gram", "")
         r["phage_family"] = m.get("phage_family", "")
-        r["morphotype"] = m.get("morphotype", "")
+        r["morphotype"] = morph_norm(m.get("morphotype", ""))
         r["lifestyle"] = m.get("lifestyle", "")
         r["environment"] = m.get("environment", "")
         r["country"] = m.get("country", "")

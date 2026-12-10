@@ -1,6 +1,8 @@
 """Map each host genus to its NCBI Taxonomy lineage (family, order, class, phylum) and Gram stain.
 
-Genera are looked up in NCBI Taxonomy (E-utilities). Gram stain is assigned from the phylum
+Genera are looked up in NCBI Taxonomy (E-utilities), restricted to the Bacteria and Archaea subtrees:
+many bacterial genus names are also animal genera (Bacillus = a stick insect, Serratia = a firefly,
+Proteus = a salamander), and an unrestricted search can return the animal. Gram stain is assigned from the phylum
 (with a short override list for known exceptions) because NCBI does not carry a Gram field.
 
 Usage: python 09_taxonomy.py WORK   (reads WORK/paper_meta.json)
@@ -21,10 +23,21 @@ GRAM_BY_PHYLUM = {
     "Spirochaetota": "negative", "Spirochaetes": "negative",
     "Chlamydiota": "negative", "Chlamydiae": "negative",
     "Deinococcota": "positive", "Thermodesulfobacteriota": "negative",
-    "Verrucomicrobiota": "negative", "Mycoplasmatota": "none (no cell wall)", "Tenericutes": "none (no cell wall)",
+    "Verrucomicrobiota": "negative", "Bdellovibrionota": "negative", "Myxococcota": "negative", "Mycoplasmatota": "none (no cell wall)", "Tenericutes": "none (no cell wall)",
 }
 GRAM_OVERRIDE = {"Mycobacterium": "positive (acid-fast)", "Mycolicibacterium": "positive (acid-fast)",
-                 "Gardnerella": "variable", "Deinococcus": "positive (stains, Gram-negative wall)"}
+                 "Gardnerella": "variable", "Deinococcus": "positive (stains, Gram-negative wall)",
+                 "Thermus": "negative"}
+PROKARYOTE = {"Bacteria", "Archaea"}
+# Genera NCBI returns no usable record for (lookup empty, or no family rank); filled by hand from LPSN.
+MANUAL = {
+    "Pelagibacter": {"domain": "Bacteria", "phylum": "Pseudomonadota", "class": "Alphaproteobacteria",
+                     "order": "Pelagibacterales", "family": "Pelagibacteraceae"},
+    "Raoultella": {"domain": "Bacteria", "phylum": "Pseudomonadota", "class": "Gammaproteobacteria",
+                   "order": "Enterobacterales", "family": "Enterobacteriaceae"},
+    "Rhodobacter": {"domain": "Bacteria", "phylum": "Pseudomonadota", "class": "Alphaproteobacteria",
+                    "order": "Rhodobacterales", "family": "Rhodobacteraceae"},
+}
 
 
 def get(url, tries=6):
@@ -40,7 +53,7 @@ def get(url, tries=6):
 
 
 def taxid(genus):
-    q = urllib.parse.urlencode({"db": "taxonomy", "term": f"{genus}[Scientific Name]", "retmode": "json"})
+    q = urllib.parse.urlencode({"db": "taxonomy", "term": f"{genus}[Scientific Name] AND (txid2[Subtree] OR txid2157[Subtree])", "retmode": "json"})
     d = json.loads(get(f"{EUTILS}/esearch.fcgi?{q}"))
     ids = d.get("esearchresult", {}).get("idlist", [])
     return ids[0] if ids else None
@@ -55,8 +68,10 @@ def lineage(tid):
     out = {"taxid": tid, "scientific_name": tax.findtext("ScientificName", "")}
     for t in tax.iter("Taxon"):
         rank = t.findtext("Rank", "")
-        if rank in ("superkingdom", "phylum", "class", "order", "family", "genus"):
-            out[rank] = t.findtext("ScientificName", "")
+        if rank in ("superkingdom", "domain", "phylum", "class", "order", "family", "genus"):
+            out["domain" if rank == "superkingdom" else rank] = t.findtext("ScientificName", "")
+    if out.get("domain") not in PROKARYOTE:  # guard against animal/plant homonyms
+        return {"error": f"lineage outside Bacteria/Archaea: {out.get('domain')}"}
     return out
 
 
@@ -76,6 +91,9 @@ def main(work):
             rec = lineage(tid) if tid else {}
         except Exception as e:
             rec = {"error": str(e)}
+        if not rec.get("family") and g in MANUAL:
+            rec = {**rec, **MANUAL[g], "genus": g, "note": "filled manually (NCBI record empty or lacks family)"}
+            rec.pop("error", None)
         rec["gram"] = gram(rec, g)
         out[g] = rec
         time.sleep(0.34)  # <=3 requests/s without an API key

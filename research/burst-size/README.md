@@ -9,9 +9,9 @@ measurements. The earlier main-text-only version is superseded.
 ## Answer in one paragraph
 
 Across **1,064 open-access papers that report a one-step growth experiment** (1,683 reported values), the
-**median published burst size is 100 progeny per infected cell** (95% interval 96–109 when one value per paper
-is used). The geometric mean is 85 and the interquartile range is 42–180; 95% of lab values fall below ~620.
-The distribution is strongly right-skewed — the arithmetic mean is 225, pulled up by a handful of papers
+**median published burst size is 100 progeny per infected cell** (95% interval 96–109, one value per paper).
+With one value per paper, the geometric mean is 92, the interquartile range 49–180, and 95% of papers report
+under ~530. The distribution is strongly right-skewed — the arithmetic mean is 219, pulled up by a handful of papers
 reporting several thousand — so **use the median or geometric mean, not the arithmetic mean.** These are
 laboratory values. Burst sizes counted directly in naturally infected cells are several times smaller: in this
 compilation the in-situ set is small (14 values, 7 papers; median ~72) and is best anchored to the classic
@@ -22,54 +22,86 @@ bacterioplankton (Wommack & Colwell 2000).
 
 *A: one-step-growth (lab) values, log scale, with the median, geometric mean, arithmetic mean, and the
 literature band for in-situ TEM means (24–34). B: median by host family (families with ≥8 papers; dots are
-medians, bars are 95% intervals from resampling papers). C: lab vs natural, log scale.*
+medians, bars are 95% intervals from resampling papers). C: lab vs natural, log scale. The full figure set by
+group is in [`figures/`](figures/) — see [Figures](#figures) below.*
 
 ## Numbers to cite
 
 | What | Median | Geometric mean | Mean | IQR | n |
 |---|---|---|---|---|---|
-| **Lab, one value per paper (main estimate)** | **100** (96–109) | 85 | 225 | 42–180 | 1,064 papers |
-| Lab, every reported value | 98 | 85 | — | 42–180 | 1,683 values |
-| All sources, one value per paper | 100 (91–103) | 80 | 218 | 40–170 | 1,151 papers |
+| **Lab, one value per paper (main estimate)** | **100** (96–109) | 92 | 219 | 49–180 | 1,064 papers |
+| Lab, every reported value | 98 | 85 | 225 | 42–180 | 1,683 values |
+| All sources, one value per paper | 100 (91–103) | — | — | — | 1,151 papers |
 | Natural / in situ (small sample) | 72 (14–115) | 51 | — | 14–119 | 7 papers |
 
 95% intervals in brackets, from a bootstrap that resamples **whole papers** (2,000 draws; shown where ≥5
 papers). Values from one paper (several phages, mutants or conditions) are not independent, so the paper is the
-resampling unit.
+unit: "one value per paper" means each paper contributes the median of the values it reports.
 
-**By host Gram stain** (lab, one value per paper): Gram-negative **101** (100–113, 850 papers),
-Gram-positive **70** (62–84, 152), acid-fast (*Mycobacterium*) 56 (31–99, 14). Phages of Gram-positive hosts
+**By host Gram stain** (lab, one value per paper): Gram-negative **108** (100–113, 874 papers),
+Gram-positive **75** (64–85, 172), acid-fast (*Mycobacterium*) 60 (31–98, 14). Phages of Gram-positive hosts
 burst smaller.
 
-**By host family** (lab; median, 95% interval, papers):
+**By host family** (lab, one value per paper; median, 95% interval, papers):
 
 | Family | Median | 95% interval | Papers |
 |---|---|---|---|
-| Moraxellaceae (*Acinetobacter*) | 148 | 125–183 | 74 |
-| Aeromonadaceae | 132 | 87–212 | 29 |
-| Vibrionaceae | 106 | 95–132 | 70 |
-| Enterobacteriaceae (*E. coli*, *Klebsiella*, *Salmonella*, *Enterobacter*) | 105 | 100–120 | 432 |
-| Burkholderiaceae | 105 | 75–160 | 15 |
-| Streptococcaceae | 97 | 43–197 | 15 |
-| Pseudomonadaceae | 94 | 68–110 | 116 |
-| Bacillidae (*Bacillus*) | 78 | 53–130 | 19 |
-| Enterococcaceae | 70 | 60–110 | 41 |
-| Staphylococcaceae | 67 | 49–103 | 65 |
-| Mycobacteriaceae | 56 | 31–99 | 14 |
-| Lysobacteraceae (*Xanthomonas*, *Stenotrophomonas*) | 47 | 42–100 | 28 |
+| Moraxellaceae (*Acinetobacter*) | 154 | 124–183 | 74 |
+| Alcaligenaceae (*Achromobacter*, *Bordetella*) | 144 | 73–1,742 | 10 |
+| Morganellaceae (*Proteus*, *Providencia*, *Morganella*) | 140 | 13–475 | 9 |
+| Aeromonadaceae | 139 | 87–212 | 29 |
+| Burkholderiaceae | 120 | 75–160 | 15 |
+| Enterobacteriaceae (*E. coli*, *Klebsiella*, *Salmonella*, *Enterobacter*, *Shigella*) | 110 | 100–120 | 432 |
+| Vibrionaceae | 110 | 95–132 | 70 |
+| Yersiniaceae (*Yersinia*, *Serratia*) | 99 | 57–290 | 8 |
+| Pseudomonadaceae | 98 | 68–110 | 116 |
+| Bacillaceae (*Bacillus*) | 97 | 53–130 | 19 |
+| Erwiniaceae | 83 | 18–252 | 10 |
+| Streptococcaceae | 81 | 43–197 | 15 |
+| Staphylococcaceae | 76 | 49–103 | 65 |
+| Enterococcaceae | 71 | 60–110 | 41 |
+| Mycobacteriaceae | 60 | 31–98 | 14 |
+| Lysobacteraceae (*Xanthomonas*, *Stenotrophomonas*) | 56 | 42–100 | 28 |
 
-Every family, genus and species breakdown — and the same split for natural samples — is in
-`data/analytics.json` and `data/analytics_by_group.csv`, and can be recomputed for any taxon from
+Wide intervals (Alcaligenaceae, Morganellaceae, Yersiniaceae, Erwiniaceae) mean fewer than ~15 papers; treat
+those medians as rough. Every family, genus and species breakdown — and the same split for natural samples — is
+in `data/analytics.json` and `data/analytics_by_group.csv`, and can be recomputed for any taxon from
 `data/master_burst_sizes.csv`.
 
 **Suggested wording:** "Across 1,064 open-access studies reporting one-step growth experiments, the median
-published burst size was 100 phages per infected cell (95% CI 96–109; interquartile range 42–180; geometric
-mean 85), with 95% of studies below ~620 [this compilation]. Phages of Gram-negative hosts burst larger
-(median 101) than those of Gram-positive hosts (70). Burst sizes measured in situ by electron microscopy are
-lower, averaging 24 in marine and 34 in freshwater systems [Parada et al. 2006]."
+published burst size was 100 phages per infected cell (95% CI 96–109; interquartile range 49–180; geometric
+mean 92; one value per study), with 95% of studies below ~530 [this compilation]. Phages of Gram-negative hosts
+burst larger (median 108) than those of Gram-positive hosts (75). Burst sizes measured in situ by electron
+microscopy are lower, averaging 24 in marine and 34 in freshwater systems [Parada et al. 2006]."
 
 When you cite a specific number for a specific phage, cite the original paper: every row in
 `data/master_burst_sizes.csv` carries its DOI/PMID and the exact sentence or table cell the value came from.
+
+## Figures
+
+All figures are in [`figures/`](figures/), drawn by `scripts/13_figures.py` from the master sheet. They share
+one convention: lab values, **one dot per paper** (the median of its values), the group median in orange, its
+95% interval from resampling papers, and burst size on a log axis.
+
+| Figure | Question it answers |
+|---|---|
+| [`01_metrics_distribution`](figures/01_metrics_distribution.png) | What does the whole distribution look like, and where do the 5th/25th/50th/75th/95th percentiles, geometric mean and mean fall? |
+| [`02_host_family`](figures/02_host_family.png) | Does burst size differ by host bacterial family? |
+| [`03_host_genus`](figures/03_host_genus.png) | … by host genus? |
+| [`04_host_species`](figures/04_host_species.png) | … by host species (≥10 papers)? |
+| [`05_gram_and_phylum`](figures/05_gram_and_phylum.png) | … by Gram stain, phylum and class? |
+| [`06_phage_morphotype_lifestyle`](figures/06_phage_morphotype_lifestyle.png) | … by phage morphotype (myo/sipho/podo …) and lytic vs temperate? |
+| [`07_phage_family_ictv`](figures/07_phage_family_ictv.png) | … by current ICTV phage family? |
+| [`08_lab_vs_natural`](figures/08_lab_vs_natural.png) | How do lab values compare with in-situ values and the classic reference phages? |
+| [`09_metrics_by_family`](figures/09_metrics_by_family.png) | Every summary metric (5th pct … max) for each host family, as a table |
+| [`10_metrics_by_genus`](figures/10_metrics_by_genus.png) | The same for each host genus |
+| [`11_by_year`](figures/11_by_year.png) | Have published burst sizes drifted over 2010–2026? (No: the yearly median stays near 100.) |
+| [`12_extremes`](figures/12_extremes.png) | Which papers report the 15 highest and 15 lowest values? |
+| [`13_latent_vs_burst`](figures/13_latent_vs_burst.png) | Do phages with longer latent periods have larger bursts? (Weakly the opposite: Spearman ρ = −0.17.) |
+
+![Burst size by host family](figures/02_host_family.png)
+
+![All summary metrics by host family](figures/09_metrics_by_family.png)
 
 ## The master sheet and workbook
 
@@ -126,7 +158,12 @@ paywalled). Børsheim 1993 is cited through Wommack & Colwell. Read both before 
    * **lab set:** papers describing a one-step growth experiment. Each value is also classified lab / natural
      (in-situ TEM count or viral-production estimate) / unclear.
 5. **Metadata and taxonomy** (`scripts/08_metadata.py`, `scripts/09_taxonomy.py`). Host, phage, method and
-   condition fields per paper; host genera mapped to full NCBI lineage and Gram stain.
+   condition fields per paper; host genera mapped to full NCBI lineage and Gram stain. The NCBI lookup is
+   restricted to the Bacteria and Archaea subtrees, because many bacterial genus names are also animal genera
+   (*Bacillus* is a stick insect, *Serratia* a firefly, *Proteus* a salamander) and an unrestricted search
+   returns the animal; three genera NCBI returns no usable record for (*Pelagibacter*, *Raoultella*,
+   *Rhodobacter*) are filled by hand from LPSN. Morphotype spellings (siphoviridae / siphovirus / siphophage /
+   typos) are collapsed to one label per morphology.
 6. **Validation.** After the rules were frozen, a **fresh stratified sample of 104 values** (main text,
    supplements, and all natural values) was hand-scored: **2 errors, precision 0.98** (95% interval ~0.93–1.0).
    Both errors were in theoretical-modelling supplement PDFs (a replication-cycle count read as a burst size,
@@ -169,3 +206,9 @@ papers published after 2026-12-09.
 * **Open access only, and recall is unknown.** Precision was checked (0.98); how many values were missed was
   not. The `unclear` source class (156 values) holds values that could not be confidently labelled lab vs
   modelling/natural — they are kept out of the lab headline.
+* **Condition fields are heuristic.** Host taxonomy, Gram stain, latent period (hand-checked, 14/14 correct) and
+  phage morphotype are reliable. But `genome_kb`, `moi`, `temperature_c` and `medium` are the first matching
+  value found anywhere in the paper, which is often not the one tied to the burst-size experiment; an audit
+  found 14% of `genome_kb` values sitting at exactly 10, 20 or 200 kb (ladder/fragment sizes). These columns are
+  usable for filtering but are **not** plotted against burst size, and a genome-size figure was dropped for this
+  reason. The latent-period figure is kept because that field passed its hand-check.

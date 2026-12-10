@@ -123,21 +123,21 @@
  },
  "lab_by_phylum": {
   "Actinomycetota": {
-   "n_values": 33,
+   "n_values": 34,
    "min": 2.0,
    "max": 2700.0,
-   "median": 56.0,
-   "geometric_mean": 51.3,
-   "mean": 147.2,
+   "median": 54.5,
+   "geometric_mean": 50.1,
+   "mean": 143.5,
    "p5": 8.0,
    "p25": 26.0,
    "p75": 95.5,
    "p95": 277.0,
-   "n_papers": 23,
-   "median_per_paper": 64.5,
+   "n_papers": 24,
+   "median_per_paper": 58.8,
    "median_ci95": [
     26.0,
-    79.0
+    81.8
    ],
    "highest": {
     "value": 2700.0,
@@ -152,52 +152,22 @@
     "pmcid": "PMC12266134"
    }
   },
-  "Arthropoda": {
-   "n_values": 46,
-   "min": 7.0,
-   "max": 1000.0,
-   "median": 77.5,
-   "geometric_mean": 76.8,
-   "mean": 124.8,
-   "p5": 9.0,
-   "p25": 50.0,
-   "p75": 117.0,
-   "p95": 338.0,
-   "n_papers": 29,
-   "median_per_paper": 96.5,
-   "median_ci95": [
-    60.0,
-    130.0
-   ],
-   "highest": {
-    "value": 1000.0,
-    "phage": "",
-    "doi": "10.1186/s13568-026-02032-6",
-    "pmcid": "PMC13076723"
-   },
-   "lowest": {
-    "value": 7.0,
-    "phage": "",
-    "doi": "10.3389/fmicb.2023.1120147",
-    "pmcid": "PMC10043171"
-   }
-  },
   "Bacillota": {
-   "n_values": 205,
+   "n_values": 233,
    "min": 1.5,
    "max": 4470.0,
-   "median": 71.0,
-   "geometric_mean": 63.4,
-   "mean": 138.5,
+   "median": 73.0,
+   "geometric_mean": 64.3,
+   "mean": 134.8,
    "p5": 8.0,
    "p25": 30.0,
-   "p75": 138.46,
+   "p75": 138.0,
    "p95": 400.0,
-   "n_papers": 143,
-   "median_per_paper": 75.0,
+   "n_papers": 162,
+   "median_per_paper": 75.5,
    "median_ci95": [
-    60.0,
-    85.0
+    64.0,
+    90.5
    ],
    "highest": {
     "value": 4470.0,
@@ -272,82 +242,22 @@
     "pmcid": "PMC5126078"
    }
   },
-  "Chordata": {
-   "n_values": 8,
-   "min": 11.0,
-   "max": 474.99,
-   "median": 93.0,
-   "geometric_mean": 70.8,
-   "mean": 144.3,
-   "p5": 11.0,
-   "p25": 30.0,
-   "p75": 228.0,
-   "p95": 474.99,
-   "n_papers": 7,
-   "median_per_paper": 140.0,
-   "median_ci95": [
-    28.5,
-    228.0
-   ],
-   "highest": {
-    "value": 474.99,
-    "phage": "",
-    "doi": "10.3390/v17111419",
-    "pmcid": "PMC12656965"
-   },
-   "lowest": {
-    "value": 11.0,
-    "phage": "5461",
-    "doi": "10.3389/fmicb.2016.01024",
-    "pmcid": "PMC4923195"
-   }
-  },
-  "Cnidaria": {
-   "n_values": 5,
-   "min": 9.2,
-   "max": 137.1,
-   "median": 52.5,
-   "geometric_mean": 44.9,
-   "mean": 61.0,
-   "p5": 9.2,
-   "p25": 45.0,
-   "p75": 61.0,
-   "p95": 137.1,
-   "n_papers": 2,
-   "median_per_paper": 52.8,
-   "median_ci95": [
-    "",
-    ""
-   ],
-   "highest": {
-    "value": 137.1,
-    "phage": "PVN09",
-    "doi": "10.3390/microorganisms9091830",
-    "pmcid": "PMC8465730"
-   },
-   "lowest": {
-    "value": 9.2,
-    "phage": "PVN09",
-    "doi": "10.3390/microorganisms9091830",
-    "pmcid": "PMC8465730"
-   }
-  },
   "Cyanobacteriota": {
-   "n_values": 9,
+   "n_values": 23,
    "min": 1.0,
    "max": 600.0,
-   "median": 30.0,
-   "geometric_mean": 27.9,
-   "mean": 91.8,
-   "p5": 1.0,
-   "p25": 20.53,
-   "p75": 50.0,
-   "p95": 600.0,
-   "n_papers": 7,
-   "median_per_paper": 32.0,
+   "median": 50.0,
+   "geometric_mean": 45.6,
+   "mean": 98.6,
+   "p5": 2.0,
+   "p25": 28.0,
+   "p75": 127.0,
+   "p95": 329.0,
+   "n_papers": 13,
+   "median_per_paper": 50.0,
    "median_ci95": [
-    11.0,
-    50.0
+    20.5,
+    127.0
    ],
    "highest": {
     "value": 600.0,
@@ -362,48 +272,18 @@
     "pmcid": "PMC13371907"
    }
   },
-  "Mollusca": {
-   "n_values": 14,
-   "min": 2.0,
-   "max": 329.0,
-   "median": 80.0,
-   "geometric_mean": 62.6,
-   "mean": 102.9,
-   "p5": 2.0,
-   "p25": 34.0,
-   "p75": 127.0,
-   "p95": 329.0,
-   "n_papers": 6,
-   "median_per_paper": 103.5,
-   "median_ci95": [
-    29.5,
-    228.0
-   ],
-   "highest": {
-    "value": 329.0,
-    "phage": "",
-    "doi": "10.3390/v14092051",
-    "pmcid": "PMC9503304"
-   },
-   "lowest": {
-    "value": 2.0,
-    "phage": "",
-    "doi": "10.1128/spectrum.00298-24",
-    "pmcid": "PMC11237433"
-   }
-  },
   "Pseudomonadota": {
-   "n_values": 1334,
+   "n_values": 1364,
    "min": 1.0,
    "max": 16931.0,
-   "median": 104.0,
-   "geometric_mean": 94.9,
-   "mean": 251.6,
+   "median": 103.0,
+   "geometric_mean": 94.4,
+   "mean": 249.1,
    "p5": 10.0,
    "p25": 48.0,
-   "p75": 197.0,
-   "p95": 749.0,
-   "n_papers": 829,
+   "p75": 196.88,
+   "p95": 746.7,
+   "n_papers": 847,
    "median_per_paper": 109.5,
    "median_ci95": [
     100.0,
@@ -425,21 +305,21 @@
  },
  "lab_by_class": {
   "Actinomycetes": {
-   "n_values": 33,
+   "n_values": 34,
    "min": 2.0,
    "max": 2700.0,
-   "median": 56.0,
-   "geometric_mean": 51.3,
-   "mean": 147.2,
+   "median": 54.5,
+   "geometric_mean": 50.1,
+   "mean": 143.5,
    "p5": 8.0,
    "p25": 26.0,
    "p75": 95.5,
    "p95": 277.0,
-   "n_papers": 23,
-   "median_per_paper": 64.5,
+   "n_papers": 24,
+   "median_per_paper": 58.8,
    "median_ci95": [
     26.0,
-    79.0
+    81.8
    ],
    "highest": {
     "value": 2700.0,
@@ -484,82 +364,22 @@
     "pmcid": "PMC8631192"
    }
   },
-  "Amphibia": {
-   "n_values": 8,
-   "min": 11.0,
-   "max": 474.99,
-   "median": 93.0,
-   "geometric_mean": 70.8,
-   "mean": 144.3,
-   "p5": 11.0,
-   "p25": 30.0,
-   "p75": 228.0,
-   "p95": 474.99,
-   "n_papers": 7,
-   "median_per_paper": 140.0,
-   "median_ci95": [
-    28.5,
-    228.0
-   ],
-   "highest": {
-    "value": 474.99,
-    "phage": "",
-    "doi": "10.3390/v17111419",
-    "pmcid": "PMC12656965"
-   },
-   "lowest": {
-    "value": 11.0,
-    "phage": "5461",
-    "doi": "10.3389/fmicb.2016.01024",
-    "pmcid": "PMC4923195"
-   }
-  },
-  "Anthozoa": {
-   "n_values": 5,
-   "min": 9.2,
-   "max": 137.1,
-   "median": 52.5,
-   "geometric_mean": 44.9,
-   "mean": 61.0,
-   "p5": 9.2,
-   "p25": 45.0,
-   "p75": 61.0,
-   "p95": 137.1,
-   "n_papers": 2,
-   "median_per_paper": 52.8,
-   "median_ci95": [
-    "",
-    ""
-   ],
-   "highest": {
-    "value": 137.1,
-    "phage": "PVN09",
-    "doi": "10.3390/microorganisms9091830",
-    "pmcid": "PMC8465730"
-   },
-   "lowest": {
-    "value": 9.2,
-    "phage": "PVN09",
-    "doi": "10.3390/microorganisms9091830",
-    "pmcid": "PMC8465730"
-   }
-  },
   "Bacilli": {
-   "n_values": 194,
+   "n_values": 222,
    "min": 1.5,
    "max": 4470.0,
-   "median": 72.0,
-   "geometric_mean": 64.1,
-   "mean": 141.4,
-   "p5": 7.8,
-   "p25": 30.0,
-   "p75": 148.0,
-   "p95": 422.0,
-   "n_papers": 135,
-   "median_per_paper": 75.0,
+   "median": 73.5,
+   "geometric_mean": 65.0,
+   "mean": 137.1,
+   "p5": 8.0,
+   "p25": 30.7,
+   "p75": 138.0,
+   "p95": 400.0,
+   "n_papers": 154,
+   "median_per_paper": 78.0,
    "median_ci95": [
-    64.0,
-    91.0
+    66.5,
+    93.2
    ],
    "highest": {
     "value": 4470.0,
@@ -635,21 +455,21 @@
    }
   },
   "Cyanophyceae": {
-   "n_values": 9,
+   "n_values": 23,
    "min": 1.0,
    "max": 600.0,
-   "median": 30.0,
-   "geometric_mean": 27.9,
-   "mean": 91.8,
-   "p5": 1.0,
-   "p25": 20.53,
-   "p75": 50.0,
-   "p95": 600.0,
-   "n_papers": 7,
-   "median_per_paper": 32.0,
+   "median": 50.0,
+   "geometric_mean": 45.6,
+   "mean": 98.6,
+   "p5": 2.0,
+   "p25": 28.0,
+   "p75": 127.0,
+   "p95": 329.0,
+   "n_papers": 13,
+   "median_per_paper": 50.0,
    "median_ci95": [
-    11.0,
-    50.0
+    20.5,
+    127.0
    ],
    "highest": {
     "value": 600.0,
@@ -725,20 +545,20 @@
    }
   },
   "Gammaproteobacteria": {
-   "n_values": 1246,
+   "n_values": 1276,
    "min": 1.0,
    "max": 16931.0,
-   "median": 104.2,
-   "geometric_mean": 93.5,
-   "mean": 235.2,
+   "median": 104.0,
+   "geometric_mean": 93.1,
+   "mean": 233.0,
    "p5": 10.0,
    "p25": 48.0,
-   "p75": 196.88,
+   "p75": 196.0,
    "p95": 662.0,
-   "n_papers": 781,
+   "n_papers": 799,
    "median_per_paper": 110.0,
    "median_ci95": [
-    102.2,
+    103.0,
     116.4
    ],
    "highest": {
@@ -753,99 +573,9 @@
     "doi": "10.3390/microorganisms12030542",
     "pmcid": "PMC10974468"
    }
-  },
-  "Gastropoda": {
-   "n_values": 14,
-   "min": 2.0,
-   "max": 329.0,
-   "median": 80.0,
-   "geometric_mean": 62.6,
-   "mean": 102.9,
-   "p5": 2.0,
-   "p25": 34.0,
-   "p75": 127.0,
-   "p95": 329.0,
-   "n_papers": 6,
-   "median_per_paper": 103.5,
-   "median_ci95": [
-    29.5,
-    228.0
-   ],
-   "highest": {
-    "value": 329.0,
-    "phage": "",
-    "doi": "10.3390/v14092051",
-    "pmcid": "PMC9503304"
-   },
-   "lowest": {
-    "value": 2.0,
-    "phage": "",
-    "doi": "10.1128/spectrum.00298-24",
-    "pmcid": "PMC11237433"
-   }
-  },
-  "Insecta": {
-   "n_values": 46,
-   "min": 7.0,
-   "max": 1000.0,
-   "median": 77.5,
-   "geometric_mean": 76.8,
-   "mean": 124.8,
-   "p5": 9.0,
-   "p25": 50.0,
-   "p75": 117.0,
-   "p95": 338.0,
-   "n_papers": 29,
-   "median_per_paper": 96.5,
-   "median_ci95": [
-    60.0,
-    130.0
-   ],
-   "highest": {
-    "value": 1000.0,
-    "phage": "",
-    "doi": "10.1186/s13568-026-02032-6",
-    "pmcid": "PMC13076723"
-   },
-   "lowest": {
-    "value": 7.0,
-    "phage": "",
-    "doi": "10.3389/fmicb.2023.1120147",
-    "pmcid": "PMC10043171"
-   }
   }
  },
  "lab_by_order": {
-  "Actiniaria": {
-   "n_values": 5,
-   "min": 9.2,
-   "max": 137.1,
-   "median": 52.5,
-   "geometric_mean": 44.9,
-   "mean": 61.0,
-   "p5": 9.2,
-   "p25": 45.0,
-   "p75": 61.0,
-   "p95": 137.1,
-   "n_papers": 2,
-   "median_per_paper": 52.8,
-   "median_ci95": [
-    "",
-    ""
-   ],
-   "highest": {
-    "value": 137.1,
-    "phage": "PVN09",
-    "doi": "10.3390/microorganisms9091830",
-    "pmcid": "PMC8465730"
-   },
-   "lowest": {
-    "value": 9.2,
-    "phage": "PVN09",
-    "doi": "10.3390/microorganisms9091830",
-    "pmcid": "PMC8465730"
-   }
-  },
   "Aeromonadales": {
    "n_values": 38,
    "min": 1.0,
@@ -967,21 +697,21 @@
    }
   },
   "Caryophanales": {
-   "n_values": 100,
+   "n_values": 128,
    "min": 1.5,
    "max": 4470.0,
-   "median": 56.5,
-   "geometric_mean": 51.3,
-   "mean": 139.8,
-   "p5": 4.4,
+   "median": 66.5,
+   "geometric_mean": 55.2,
+   "mean": 132.8,
+   "p5": 6.6,
    "p25": 25.0,
-   "p75": 127.0,
-   "p95": 365.7,
-   "n_papers": 72,
-   "median_per_paper": 71.0,
+   "p75": 126.0,
+   "p95": 318.0,
+   "n_papers": 91,
+   "median_per_paper": 75.0,
    "median_ci95": [
-    41.5,
-    93.5
+    53.0,
+    96.5
    ],
    "highest": {
     "value": 4470.0,
@@ -996,48 +726,48 @@
     "pmcid": "PMC10638138"
    }
   },
-  "Caudata": {
-   "n_values": 8,
-   "min": 11.0,
-   "max": 474.99,
-   "median": 93.0,
-   "geometric_mean": 70.8,
-   "mean": 144.3,
-   "p5": 11.0,
-   "p25": 30.0,
-   "p75": 228.0,
-   "p95": 474.99,
-   "n_papers": 7,
-   "median_per_paper": 140.0,
+  "Chroococcales": {
+   "n_values": 14,
+   "min": 2.0,
+   "max": 329.0,
+   "median": 80.0,
+   "geometric_mean": 62.6,
+   "mean": 102.9,
+   "p5": 2.0,
+   "p25": 34.0,
+   "p75": 127.0,
+   "p95": 329.0,
+   "n_papers": 6,
+   "median_per_paper": 103.5,
    "median_ci95": [
-    28.5,
+    29.5,
     228.0
    ],
    "highest": {
-    "value": 474.99,
+    "value": 329.0,
     "phage": "",
-    "doi": "10.3390/v17111419",
-    "pmcid": "PMC12656965"
+    "doi": "10.3390/v14092051",
+    "pmcid": "PMC9503304"
    },
    "lowest": {
-    "value": 11.0,
-    "phage": "5461",
-    "doi": "10.3389/fmicb.2016.01024",
-    "pmcid": "PMC4923195"
+    "value": 2.0,
+    "phage": "",
+    "doi": "10.1128/spectrum.00298-24",
+    "pmcid": "PMC11237433"
    }
   },
   "Enterobacterales": {
-   "n_values": 747,
+   "n_values": 777,
    "min": 1.337156,
    "max": 16931.0,
-   "median": 105.0,
-   "geometric_mean": 100.9,
-   "mean": 270.8,
-   "p5": 13.0,
-   "p25": 52.26,
-   "p75": 200.0,
+   "median": 104.0,
+   "geometric_mean": 99.9,
+   "mean": 265.7,
+   "p5": 12.0,
+   "p25": 52.0,
+   "p75": 197.0,
    "p95": 850.0,
-   "n_papers": 451,
+   "n_papers": 469,
    "median_per_paper": 110.0,
    "median_ci95": [
     100.0,
@@ -1206,36 +936,6 @@
     "pmcid": "PMC13340338"
    }
   },
-  "Mantodea": {
-   "n_values": 14,
-   "min": 9.0,
-   "max": 290.0,
-   "median": 68.5,
-   "geometric_mean": 69.3,
-   "mean": 87.8,
-   "p5": 9.0,
-   "p25": 52.0,
-   "p75": 100.0,
-   "p95": 290.0,
-   "n_papers": 6,
-   "median_per_paper": 69.2,
-   "median_ci95": [
-    53.5,
-    204.5
-   ],
-   "highest": {
-    "value": 290.0,
-    "phage": "",
-    "doi": "10.3389/fmicb.2020.00351",
-    "pmcid": "PMC7067902"
-   },
-   "lowest": {
-    "value": 9.0,
-    "phage": "\u03d5A1122",
-    "doi": "10.1371/journal.pone.0011337",
-    "pmcid": "PMC2893161"
-   }
-  },
   "Moraxellales": {
    "n_values": 110,
    "min": 11.0,
@@ -1267,21 +967,21 @@
    }
   },
   "Mycobacteriales": {
-   "n_values": 19,
+   "n_values": 20,
    "min": 2.0,
    "max": 277.0,
-   "median": 56.0,
-   "geometric_mean": 49.9,
-   "mean": 78.8,
-   "p5": 2.0,
+   "median": 54.5,
+   "geometric_mean": 48.0,
+   "mean": 76.0,
+   "p5": 8.0,
    "p25": 29.2,
    "p75": 101.0,
    "p95": 277.0,
-   "n_papers": 14,
-   "median_per_paper": 59.9,
+   "n_papers": 15,
+   "median_per_paper": 53.0,
    "median_ci95": [
-    30.9,
-    98.5
+    26.0,
+    100.0
    ],
    "highest": {
     "value": 277.0,
@@ -1294,36 +994,6 @@
     "phage": "",
     "doi": "10.1093/nar/gkaf662",
     "pmcid": "PMC12266134"
-   }
-  },
-  "Phasmatodea": {
-   "n_values": 28,
-   "min": 7.0,
-   "max": 565.6,
-   "median": 77.5,
-   "geometric_mean": 71.4,
-   "mean": 107.5,
-   "p5": 8.0,
-   "p25": 50.0,
-   "p75": 117.0,
-   "p95": 318.0,
-   "n_papers": 19,
-   "median_per_paper": 96.5,
-   "median_ci95": [
-    53.0,
-    130.0
-   ],
-   "highest": {
-    "value": 565.6,
-    "phage": "",
-    "doi": "10.1038/s41598-021-91289-x",
-    "pmcid": "PMC8190038"
-   },
-   "lowest": {
-    "value": 7.0,
-    "phage": "",
-    "doi": "10.3389/fmicb.2023.1120147",
-    "pmcid": "PMC10043171"
    }
   },
   "Propionibacteriales": {
@@ -1444,36 +1114,6 @@
     "phage": "Longusvirus",
     "doi": "10.3390/microorganisms11071831",
     "pmcid": "PMC10385605"
-   }
-  },
-  "Stylommatophora": {
-   "n_values": 14,
-   "min": 2.0,
-   "max": 329.0,
-   "median": 80.0,
-   "geometric_mean": 62.6,
-   "mean": 102.9,
-   "p5": 2.0,
-   "p25": 34.0,
-   "p75": 127.0,
-   "p95": 329.0,
-   "n_papers": 6,
-   "median_per_paper": 103.5,
-   "median_ci95": [
-    29.5,
-    228.0
-   ],
-   "highest": {
-    "value": 329.0,
-    "phage": "",
-    "doi": "10.3390/v14092051",
-    "pmcid": "PMC9503304"
-   },
-   "lowest": {
-    "value": 2.0,
-    "phage": "",
-    "doi": "10.1128/spectrum.00298-24",
-    "pmcid": "PMC11237433"
    }
   },
   "Synechococcales": {
@@ -1598,37 +1238,7 @@
     "pmcid": "PMC7600146"
    }
   },
-  "Amelidae": {
-   "n_values": 14,
-   "min": 9.0,
-   "max": 290.0,
-   "median": 68.5,
-   "geometric_mean": 69.3,
-   "mean": 87.8,
-   "p5": 9.0,
-   "p25": 52.0,
-   "p75": 100.0,
-   "p95": 290.0,
-   "n_papers": 6,
-   "median_per_paper": 69.2,
-   "median_ci95": [
-    53.5,
-    204.5
-   ],
-   "highest": {
-    "value": 290.0,
-    "phage": "",
-    "doi": "10.3389/fmicb.2020.00351",
-    "pmcid": "PMC7067902"
-   },
-   "lowest": {
-    "value": 9.0,
-    "phage": "\u03d5A1122",
-    "doi": "10.1371/journal.pone.0011337",
-    "pmcid": "PMC2893161"
-   }
-  },
-  "Bacillidae": {
+  "Bacillaceae": {
    "n_values": 28,
    "min": 7.0,
    "max": 565.6,
@@ -1778,36 +1388,6 @@
     "pmcid": "PMC13515285"
    }
   },
-  "Edwardsiidae": {
-   "n_values": 5,
-   "min": 9.2,
-   "max": 137.1,
-   "median": 52.5,
-   "geometric_mean": 44.9,
-   "mean": 61.0,
-   "p5": 9.2,
-   "p25": 45.0,
-   "p75": 61.0,
-   "p95": 137.1,
-   "n_papers": 2,
-   "median_per_paper": 52.8,
-   "median_ci95": [
-    "",
-    ""
-   ],
-   "highest": {
-    "value": 137.1,
-    "phage": "PVN09",
-    "doi": "10.3390/microorganisms9091830",
-    "pmcid": "PMC8465730"
-   },
-   "lowest": {
-    "value": 9.2,
-    "phage": "PVN09",
-    "doi": "10.3390/microorganisms9091830",
-    "pmcid": "PMC8465730"
-   }
-  },
   "Enterobacteriaceae": {
    "n_values": 718,
    "min": 1.337156,
@@ -1929,18 +1509,18 @@
    }
   },
   "Hafniaceae": {
-   "n_values": 5,
-   "min": 425.0,
+   "n_values": 10,
+   "min": 9.2,
    "max": 11766.0,
-   "median": 8605.0,
-   "geometric_mean": 4397.4,
-   "mean": 6960.2,
-   "p5": 425.0,
-   "p25": 3713.0,
-   "p75": 10292.0,
+   "median": 281.1,
+   "geometric_mean": 444.2,
+   "mean": 3510.6,
+   "p5": 9.2,
+   "p25": 52.5,
+   "p75": 8605.0,
    "p95": 11766.0,
-   "n_papers": 2,
-   "median_per_paper": 4936.8,
+   "n_papers": 4,
+   "median_per_paper": 239.0,
    "median_ci95": [
     "",
     ""
@@ -1952,10 +1532,10 @@
     "pmcid": "PMC8861465"
    },
    "lowest": {
-    "value": 425.0,
-    "phage": "",
-    "doi": "10.1186/s12866-023-03056-9",
-    "pmcid": "PMC10585845"
+    "value": 9.2,
+    "phage": "PVN09",
+    "doi": "10.3390/microorganisms9091830",
+    "pmcid": "PMC8465730"
    }
   },
   "Lactobacillaceae": {
@@ -2048,7 +1628,7 @@
     "pmcid": "PMC13340338"
    }
   },
-  "Microcystidae": {
+  "Microcystaceae": {
    "n_values": 14,
    "min": 2.0,
    "max": 329.0,
@@ -2106,6 +1686,36 @@
     "phage": "",
     "doi": "10.3390/ijms26136141",
     "pmcid": "PMC12249539"
+   }
+  },
+  "Morganellaceae": {
+   "n_values": 10,
+   "min": 11.0,
+   "max": 1000.0,
+   "median": 93.0,
+   "geometric_mean": 77.5,
+   "mean": 216.7,
+   "p5": 11.0,
+   "p25": 13.0,
+   "p75": 228.0,
+   "p95": 1000.0,
+   "n_papers": 9,
+   "median_per_paper": 140.0,
+   "median_ci95": [
+    13.0,
+    475.0
+   ],
+   "highest": {
+    "value": 1000.0,
+    "phage": "",
+    "doi": "10.1186/s13568-026-02032-6",
+    "pmcid": "PMC13076723"
+   },
+   "lowest": {
+    "value": 11.0,
+    "phage": "5461",
+    "doi": "10.3389/fmicb.2016.01024",
+    "pmcid": "PMC4923195"
    }
   },
   "Mycobacteriaceae": {
@@ -2196,36 +1806,6 @@
     "phage": "were",
     "doi": "10.3390/antibiotics11081041",
     "pmcid": "PMC9404880"
-   }
-  },
-  "Proteidae": {
-   "n_values": 8,
-   "min": 11.0,
-   "max": 474.99,
-   "median": 93.0,
-   "geometric_mean": 70.8,
-   "mean": 144.3,
-   "p5": 11.0,
-   "p25": 30.0,
-   "p75": 228.0,
-   "p95": 474.99,
-   "n_papers": 7,
-   "median_per_paper": 140.0,
-   "median_ci95": [
-    28.5,
-    228.0
-   ],
-   "highest": {
-    "value": 474.99,
-    "phage": "",
-    "doi": "10.3390/v17111419",
-    "pmcid": "PMC12656965"
-   },
-   "lowest": {
-    "value": 11.0,
-    "phage": "5461",
-    "doi": "10.3389/fmicb.2016.01024",
-    "pmcid": "PMC4923195"
    }
   },
   "Pseudomonadaceae": {
@@ -2436,6 +2016,36 @@
     "phage": "VpP2",
     "doi": "10.1016/j.virusres.2025.199664",
     "pmcid": "PMC12670888"
+   }
+  },
+  "Yersiniaceae": {
+   "n_values": 16,
+   "min": 9.0,
+   "max": 338.0,
+   "median": 78.5,
+   "geometric_mean": 80.0,
+   "mean": 106.7,
+   "p5": 9.0,
+   "p25": 57.0,
+   "p75": 138.0,
+   "p95": 338.0,
+   "n_papers": 8,
+   "median_per_paper": 98.8,
+   "median_ci95": [
+    57.0,
+    290.0
+   ],
+   "highest": {
+    "value": 338.0,
+    "phage": "exhibited",
+    "doi": "10.1128/spectrum.03119-25",
+    "pmcid": "PMC13055280"
+   },
+   "lowest": {
+    "value": 9.0,
+    "phage": "\u03d5A1122",
+    "doi": "10.1371/journal.pone.0011337",
+    "pmcid": "PMC2893161"
    }
   }
  },
@@ -5085,17 +4695,17 @@
  },
  "lab_by_gram": {
   "negative": {
-   "n_values": 1366,
+   "n_values": 1410,
    "min": 1.0,
    "max": 16931.0,
-   "median": 101.5,
-   "geometric_mean": 91.3,
-   "mean": 246.9,
+   "median": 100.0,
+   "geometric_mean": 90.7,
+   "mean": 243.1,
    "p5": 10.0,
-   "p25": 45.5,
-   "p75": 193.0,
-   "p95": 700.0,
-   "n_papers": 850,
+   "p25": 45.0,
+   "p75": 190.0,
+   "p95": 695.0,
+   "n_papers": 874,
    "median_per_paper": 107.8,
    "median_ci95": [
     100.0,
@@ -5115,21 +4725,21 @@
    }
   },
   "positive": {
-   "n_values": 219,
+   "n_values": 248,
    "min": 1.5,
    "max": 4470.0,
-   "median": 70.0,
-   "geometric_mean": 62.7,
-   "mean": 145.0,
+   "median": 70.5,
+   "geometric_mean": 63.4,
+   "mean": 140.3,
    "p5": 8.0,
-   "p25": 28.3,
-   "p75": 138.0,
-   "p95": 422.0,
-   "n_papers": 152,
-   "median_per_paper": 72.0,
+   "p25": 30.0,
+   "p75": 133.5,
+   "p95": 400.0,
+   "n_papers": 172,
+   "median_per_paper": 75.0,
    "median_ci95": [
-    62.0,
-    84.0
+    64.0,
+    85.0
    ],
    "highest": {
     "value": 4470.0,
@@ -5688,7 +5298,7 @@
   }
  },
  "lab_by_morphotype": {
-  "inoviridae": {
+  "inovirus (filamentous)": {
    "n_values": 11,
    "min": 10.0,
    "max": 280.0,
@@ -5718,7 +5328,7 @@
     "pmcid": "PMC9769780"
    }
   },
-  "leviviridae": {
+  "levivirus (ssRNA)": {
    "n_values": 12,
    "min": 2.1,
    "max": 3530.0,
@@ -5748,7 +5358,7 @@
     "pmcid": "PMC10248866"
    }
   },
-  "microviridae": {
+  "microvirus (ssDNA)": {
    "n_values": 12,
    "min": 1.0,
    "max": 768.0,
@@ -5778,82 +5388,22 @@
     "pmcid": "PMC11946311"
    }
   },
-  "myophage": {
-   "n_values": 22,
-   "min": 2.0,
-   "max": 602.0,
-   "median": 100.5,
-   "geometric_mean": 75.4,
-   "mean": 147.8,
-   "p5": 2.0,
-   "p25": 56.0,
-   "p75": 167.0,
-   "p95": 557.0,
-   "n_papers": 14,
-   "median_per_paper": 117.5,
-   "median_ci95": [
-    59.0,
-    150.0
-   ],
-   "highest": {
-    "value": 602.0,
-    "phage": "ST32",
-    "doi": "10.1128/spectrum.04159-25",
-    "pmcid": "PMC13340011"
-   },
-   "lowest": {
-    "value": 2.0,
-    "phage": "ST32",
-    "doi": "10.1128/spectrum.04159-25",
-    "pmcid": "PMC13340011"
-   }
-  },
-  "myoviral": {
-   "n_values": 5,
-   "min": 75.0,
-   "max": 1000.0,
-   "median": 107.0,
-   "geometric_mean": 159.3,
-   "mean": 284.0,
-   "p5": 75.0,
-   "p25": 82.0,
-   "p75": 156.0,
-   "p95": 1000.0,
-   "n_papers": 3,
-   "median_per_paper": 156.0,
-   "median_ci95": [
-    "",
-    ""
-   ],
-   "highest": {
-    "value": 1000.0,
-    "phage": "",
-    "doi": "10.1186/s12866-026-05262-7",
-    "pmcid": "PMC13377704"
-   },
-   "lowest": {
-    "value": 75.0,
-    "phage": "\u03c6CIFT_MFB_MRSA32",
-    "doi": "10.1007/s12223-025-01290-4",
-    "pmcid": "PMC13346280"
-   }
-  },
-  "myoviridae": {
-   "n_values": 314,
-   "min": 1.4,
+  "myovirus": {
+   "n_values": 483,
+   "min": 1.0,
    "max": 11766.0,
-   "median": 108.5,
-   "geometric_mean": 92.1,
-   "mean": 278.8,
-   "p5": 10.0,
-   "p25": 46.3,
-   "p75": 186.0,
+   "median": 102.0,
+   "geometric_mean": 83.4,
+   "mean": 237.3,
+   "p5": 7.0,
+   "p25": 42.0,
+   "p75": 173.0,
    "p95": 500.0,
-   "n_papers": 210,
-   "median_per_paper": 113.3,
+   "n_papers": 323,
+   "median_per_paper": 110.0,
    "median_ci95": [
     100.0,
-    120.5
+    120.0
    ],
    "highest": {
     "value": 11766.0,
@@ -5862,118 +5412,28 @@
     "pmcid": "PMC8861465"
    },
    "lowest": {
-    "value": 1.4,
-    "phage": "",
-    "doi": "10.3389/fmicb.2016.01908",
-    "pmcid": "PMC5126078"
-   }
-  },
-  "myovirus": {
-   "n_values": 107,
-   "min": 1.0,
-   "max": 1012.0,
-   "median": 89.0,
-   "geometric_mean": 62.4,
-   "mean": 126.6,
-   "p5": 5.0,
-   "p25": 31.0,
-   "p75": 162.0,
-   "p95": 360.0,
-   "n_papers": 72,
-   "median_per_paper": 104.5,
-   "median_ci95": [
-    82.8,
-    130.8
-   ],
-   "highest": {
-    "value": 1012.0,
-    "phage": "",
-    "doi": "10.3390/antibiotics13070610",
-    "pmcid": "PMC11273472"
-   },
-   "lowest": {
     "value": 1.0,
     "phage": "",
     "doi": "10.1038/s41467-023-44157-3",
     "pmcid": "PMC10761892"
    }
   },
-  "myoviruses": {
-   "n_values": 30,
-   "min": 7.0,
-   "max": 5000.0,
-   "median": 63.5,
-   "geometric_mean": 71.1,
-   "mean": 255.1,
-   "p5": 10.0,
-   "p25": 28.0,
-   "p75": 138.5,
-   "p95": 255.0,
-   "n_papers": 19,
-   "median_per_paper": 115.0,
-   "median_ci95": [
-    53.0,
-    168.0
-   ],
-   "highest": {
-    "value": 5000.0,
-    "phage": "vB_AceP_PAc",
-    "doi": "10.1186/s12866-025-03796-w",
-    "pmcid": "PMC11874395"
-   },
-   "lowest": {
-    "value": 7.0,
-    "phage": "",
-    "doi": "10.3389/fmicb.2023.1120147",
-    "pmcid": "PMC10043171"
-   }
-  },
-  "podophage": {
-   "n_values": 11,
+  "podovirus": {
+   "n_values": 260,
    "min": 1.0,
-   "max": 473.0,
-   "median": 70.0,
-   "geometric_mean": 46.2,
-   "mean": 107.5,
-   "p5": 1.0,
-   "p25": 9.3,
-   "p75": 140.0,
-   "p95": 473.0,
-   "n_papers": 10,
-   "median_per_paper": 83.5,
-   "median_ci95": [
-    29.6,
-    140.0
-   ],
-   "highest": {
-    "value": 473.0,
-    "phage": "",
-    "doi": "10.3390/ijms25179595",
-    "pmcid": "PMC11395603"
-   },
-   "lowest": {
-    "value": 1.0,
-    "phage": "JELG-KS1",
-    "doi": "10.3390/microorganisms12030542",
-    "pmcid": "PMC10974468"
-   }
-  },
-  "podoviridae": {
-   "n_values": 139,
-   "min": 5.7,
    "max": 9000.0,
-   "median": 110.0,
-   "geometric_mean": 95.2,
-   "mean": 203.4,
-   "p5": 12.0,
-   "p25": 54.0,
-   "p75": 167.0,
-   "p95": 400.0,
-   "n_papers": 105,
-   "median_per_paper": 109.5,
+   "median": 97.7,
+   "geometric_mean": 79.0,
+   "mean": 176.8,
+   "p5": 10.0,
+   "p25": 44.0,
+   "p75": 150.0,
+   "p95": 394.0,
+   "n_papers": 183,
+   "median_per_paper": 100.0,
    "median_ci95": [
-    91.0,
-    125.0
+    85.0,
+    112.5
    ],
    "highest": {
     "value": 9000.0,
@@ -5982,148 +5442,28 @@
     "pmcid": "PMC4837373"
    },
    "lowest": {
-    "value": 5.7,
-    "phage": "PEV2",
-    "doi": "10.3390/ph14111162",
-    "pmcid": "PMC8624478"
+    "value": 1.0,
+    "phage": "JELG-KS1",
+    "doi": "10.3390/microorganisms12030542",
+    "pmcid": "PMC10974468"
    }
   },
-  "podovirus": {
-   "n_values": 75,
-   "min": 1.337156,
-   "max": 4470.0,
-   "median": 75.0,
-   "geometric_mean": 58.2,
-   "mean": 156.9,
-   "p5": 3.0,
-   "p25": 29.0,
-   "p75": 125.0,
-   "p95": 354.0,
-   "n_papers": 48,
-   "median_per_paper": 80.2,
-   "median_ci95": [
-    50.0,
-    109.0
-   ],
-   "highest": {
-    "value": 4470.0,
-    "phage": "",
-    "doi": "10.3389/fcimb.2026.1861467",
-    "pmcid": "PMC13506418"
-   },
-   "lowest": {
-    "value": 1.337156,
-    "phage": "vB_Kpn_LmqsRe28",
-    "doi": "10.1186/s12917-025-04989-1",
-    "pmcid": "PMC12492686"
-   }
-  },
-  "podoviruses": {
-   "n_values": 30,
-   "min": 9.0,
-   "max": 695.0,
-   "median": 86.0,
-   "geometric_mean": 80.6,
-   "mean": 136.7,
-   "p5": 10.0,
-   "p25": 43.0,
-   "p75": 155.0,
-   "p95": 352.0,
-   "n_papers": 16,
-   "median_per_paper": 82.5,
-   "median_ci95": [
-    43.0,
-    150.0
-   ],
-   "highest": {
-    "value": 695.0,
-    "phage": "vB_BpP_HN02",
-    "doi": "10.1186/s12866-025-04588-y",
-    "pmcid": "PMC12952038"
-   },
-   "lowest": {
-    "value": 9.0,
-    "phage": "",
-    "doi": "10.3389/fcimb.2024.1473668",
-    "pmcid": "PMC11486747"
-   }
-  },
-  "siphophage": {
-   "n_values": 14,
-   "min": 28.0,
-   "max": 474.99,
-   "median": 102.5,
-   "geometric_mean": 95.4,
-   "mean": 126.7,
-   "p5": 28.0,
-   "p25": 60.0,
-   "p75": 150.0,
-   "p95": 474.99,
-   "n_papers": 11,
-   "median_per_paper": 123.0,
-   "median_ci95": [
-    68.0,
-    161.8
-   ],
-   "highest": {
-    "value": 474.99,
-    "phage": "",
-    "doi": "10.3390/v17111419",
-    "pmcid": "PMC12656965"
-   },
-   "lowest": {
-    "value": 28.0,
-    "phage": "has",
-    "doi": "10.1128/spectrum.00973-23",
-    "pmcid": "PMC10434151"
-   }
-  },
-  "siphoviral": {
-   "n_values": 14,
-   "min": 15.0,
-   "max": 900.0,
-   "median": 110.0,
-   "geometric_mean": 108.3,
-   "mean": 180.1,
-   "p5": 15.0,
-   "p25": 56.0,
-   "p75": 185.0,
-   "p95": 900.0,
-   "n_papers": 11,
-   "median_per_paper": 107.0,
-   "median_ci95": [
-    49.0,
-    151.0
-   ],
-   "highest": {
-    "value": 900.0,
-    "phage": "",
-    "doi": "10.1186/s12866-025-03903-x",
-    "pmcid": "PMC12001532"
-   },
-   "lowest": {
-    "value": 15.0,
-    "phage": "on",
-    "doi": "10.3390/microorganisms11081888",
-    "pmcid": "PMC10458142"
-   }
-  },
-  "siphoviridae": {
-   "n_values": 316,
-   "min": 2.0,
+  "siphovirus": {
+   "n_values": 512,
+   "min": 1.07,
    "max": 5646.0,
-   "median": 86.5,
-   "geometric_mean": 80.7,
-   "mean": 193.5,
-   "p5": 10.2,
-   "p25": 37.0,
-   "p75": 161.0,
-   "p95": 589.4,
-   "n_papers": 199,
-   "median_per_paper": 92.5,
+   "median": 88.0,
+   "geometric_mean": 80.8,
+   "mean": 177.0,
+   "p5": 10.0,
+   "p25": 40.0,
+   "p75": 164.0,
+   "p95": 474.99,
+   "n_papers": 315,
+   "median_per_paper": 87.0,
    "median_ci95": [
-    79.0,
-    105.0
+    76.0,
+    100.0
    ],
    "highest": {
     "value": 5646.0,
@@ -6132,70 +5472,10 @@
     "pmcid": "PMC6518143"
    },
    "lowest": {
-    "value": 2.0,
-    "phage": "",
-    "doi": "10.3390/v11121166",
-    "pmcid": "PMC6950383"
-   }
-  },
-  "siphovirus": {
-   "n_values": 138,
-   "min": 1.07,
-   "max": 1500.0,
-   "median": 89.0,
-   "geometric_mean": 77.5,
-   "mean": 150.9,
-   "p5": 8.0,
-   "p25": 42.0,
-   "p75": 203.0,
-   "p95": 369.0,
-   "n_papers": 72,
-   "median_per_paper": 72.0,
-   "median_ci95": [
-    61.0,
-    100.0
-   ],
-   "highest": {
-    "value": 1500.0,
-    "phage": "DSS3\u03a62",
-    "doi": "10.1186/s12864-025-11274-w",
-    "pmcid": "PMC11806900"
-   },
-   "lowest": {
     "value": 1.07,
     "phage": "Pa13",
     "doi": "10.1038/s41598-026-64067-w",
     "pmcid": "PMC13490528"
-   }
-  },
-  "siphoviruses": {
-   "n_values": 24,
-   "min": 3.0,
-   "max": 650.0,
-   "median": 80.0,
-   "geometric_mean": 66.5,
-   "mean": 124.1,
-   "p5": 8.0,
-   "p25": 48.0,
-   "p75": 145.0,
-   "p95": 474.0,
-   "n_papers": 18,
-   "median_per_paper": 88.2,
-   "median_ci95": [
-    54.0,
-    122.5
-   ],
-   "highest": {
-    "value": 650.0,
-    "phage": "demonstrated",
-    "doi": "10.1186/s12985-023-02034-x",
-    "pmcid": "PMC10158348"
-   },
-   "lowest": {
-    "value": 3.0,
-    "phage": "",
-    "doi": "10.3390/v14061340",
-    "pmcid": "PMC9230115"
    }
   }
  },

@@ -37,13 +37,18 @@ gs = fig.add_gridspec(1, 3, width_ratios=[1.25, 1.05, 0.7], wspace=0.33)
 a = fig.add_subplot(gs[0]); b = fig.add_subplot(gs[1]); c = fig.add_subplot(gs[2])
 
 med = paper_med(lab)
+import math
+pp = A["by_source"]["lab"]
+# all three metrics on the SAME one-value-per-paper array, so the overview matches figures/01
+pm_median = round(st.median(med), 1)
+pm_geomean = round(math.exp(sum(math.log(v) for v in med) / len(med)), 1)
+pm_mean = round(sum(med) / len(med), 1)
 bins = [10 ** (i / 10) for i in range(0, 46)]
 a.hist(med, bins=bins, color="#9bb7d4", edgecolor="#4a6f96", linewidth=0.6)
 a.set_xscale("log"); a.set_xlim(1, 30000)
-pp = A["by_source"]["lab"]
-for name, x, col, ls in [("median " + str(pp["median_per_paper"]), pp["median_per_paper"], "#c8553d", "-"),
-                         ("geometric mean " + str(pp["geometric_mean"]), pp["geometric_mean"], "#4f8a4e", "--"),
-                         ("mean " + str(pp["mean"]), pp["mean"], "#333333", ":")]:
+for name, x, col, ls in [(f"median {pm_median:g}", pm_median, "#c8553d", "-"),
+                         (f"geometric mean {pm_geomean:g}", pm_geomean, "#4f8a4e", "--"),
+                         (f"mean {pm_mean:g}", pm_mean, "#333333", ":")]:
     a.axvline(x, color=col, ls=ls, lw=1.6, label=name)
 a.axvspan(24, 34, color="#8a6db3", alpha=0.13, label="in situ TEM means (lit.): 24-34")
 a.set_xlabel("Burst size (progeny per infected cell, log scale)")
