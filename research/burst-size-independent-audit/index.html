@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent burst-size audit | Michael Baffour Awuah</title>
+<meta name="description" content="A reproducible audit of the paper-weighted median in an open-access bacteriophage burst-size compilation.">
+<link rel="canonical" href="https://mbaffour.github.io/research/burst-size-independent-audit/">
+<style>
+:root{color-scheme:light;--ink:#132b38;--muted:#435963;--teal:#155b55;--paper:#f8f8f1;--line:#cbd9d4;--white:#fff;--pale:#eaf2ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+main,.nav{width:min(70rem,100% - 2rem);margin-inline:auto}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.9rem}
+a{color:var(--teal);text-underline-offset:.16em}
+a:hover{color:#0c4039}
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.hero{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(16rem,1fr);gap:clamp(1.2rem,5vw,4rem);align-items:center;padding:clamp(2.5rem,7vw,5rem) 0 2rem}
+h1,h2{font-family:Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.024em}
+h1{font-size:clamp(2.5rem,6vw,4.9rem);margin:.45rem 0 1rem;max-width:15ch}
+h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 .75rem}
+.eyebrow{font-size:.76rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0}
+.dek{font-size:clamp(1rem,2vw,1.23rem);max-width:60ch}
+p{margin:.7rem 0 1rem}
+.card{background:var(--pale);border:1px solid var(--line);border-radius:.8rem;padding:1.4rem 1.55rem}
+.metric{display:block;font:600 clamp(3.5rem,8vw,5.3rem)/1 Georgia,serif;color:var(--teal)}
+.metrics{margin:.8rem 0 0;font-size:.95rem}
+.metrics div{display:flex;justify-content:space-between;gap:.55rem;border-top:1px solid var(--line);padding:.45rem 0}
+.metrics dt{color:var(--muted)}.metrics dd{margin:0;font-weight:750}
+.buttons{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.25rem 0 0}
+.buttons a{display:inline-block;border:1px solid var(--teal);border-radius:.35rem;padding:.46rem .75rem;font-size:.92rem;font-weight:700;text-decoration:none}
+.buttons a:first-child{background:var(--teal);color:white}
+.content{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(14rem,1fr);gap:2rem;align-items:start;padding-bottom:3rem}
+.section{padding:1.4rem 0;border-top:1px solid var(--line)}
+.notes{position:sticky;top:1rem}
+.notes h2{font-size:1.55rem}.notes ol{padding-left:1.25rem}.notes p{font-size:.93rem}
+.table-wrap{overflow:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;text-align:left;background:var(--white);font-size:.92rem}
+caption{text-align:left;font-size:.85rem;color:var(--muted);padding:0 0 .38rem}
+thead{background:#eaf2ed}
+th,td{border:1px solid var(--line);padding:.62rem .55rem;vertical-align:top}
+tbody th{font-weight:650}
+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+blockquote{margin:1rem 0;padding:.15rem 1rem;border-left:4px solid var(--teal);background:var(--pale)}
+small,.subtle{color:var(--muted)}
+footer{margin-bottom:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+@media(max-width:780px){.hero,.content{grid-template-columns:minmax(0,1fr)}.hero{padding-top:2rem}.notes{position:static}.content{gap:.25rem}.table-wrap table{min-width:29rem}.tight table{min-width:0}}
+@media print{body{background:white}.hero,.content{display:block}.hero{padding:1rem 0}.notes{position:static}.card{break-inside:avoid}.buttons,.nav{display:none}main{width:100%}}
+</style></head>
+<body><header class="nav"><a href="/">Michael Baffour Awuah</a><span>Research note · December 2026</span></header>
+<main>
+<section class="hero" aria-labelledby="title"><div><p class="eyebrow">Independent statistical audit</p>
+<h1 id="title">How stable is the published burst-size median?</h1>
+<p class="dek">A separate reanalysis of an open-access bacteriophage literature compilation. The headline median is stable within the captured records, but it is not a population estimate for all bacteriophages.</p>
+<div class="buttons"><a href="#findings">Read the findings</a><a href="results.json" download>Download results</a><a href="https://github.com/mbaffour/mbaffour.github.io/tree/097ce467768b395049666ef5083ff72b14a24f05/research/burst-size-independent-audit">Audit source &amp; tests</a></div></div>
+<div class="card"><p class="eyebrow">Median of paper medians</p><strong class="metric">100</strong><dl class="metrics"><div><dt>Paper-bootstrap 95% interval</dt><dd>96–109</dd></div><div><dt>Interquartile range</dt><dd>49–180</dd></div><div><dt>Included papers</dt><dd>1,064</dd></div></dl></div></section>
+
+<div class="content"><article>
+<section class="section" id="findings"><p class="eyebrow">01 · Replication</p><h2>The median reproduces</h2>
+<p>Each paper contributed the median of its extracted lab-tagged records. Giving each of the 1,683 records equal weight instead gives a median of <strong>98</strong>. Leaving out any single paper leaves the paper-weighted median at <strong>100</strong>. The 10,000-draw bootstrap measures variation under paper resampling, not uncertainty from missed or misclassified records.</p>
+</section>
+<section class="section"><p class="eyebrow">02 · Provenance</p><h2>Which papers remain matters</h2><p>Dropping abstract rows lowers the median to <strong>94</strong>, but also drops 323 papers. Before filtering any rows, the same 741 papers already had a median of <strong>95</strong>. Most of the shift comes from changing the set of papers, not from deleting abstract values within the remaining papers.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Paper-weighted sensitivity to source location"><table><caption>Paper-weighted sensitivity to source location</caption><thead><tr><th scope="col">Source filter</th><th scope="col">Rows</th><th scope="col">Papers</th><th scope="col">Median</th><th scope="col">Unfiltered, same papers</th></tr></thead><tbody><tr><th scope="row">All lab-tagged rows</th><td>1,683</td><td>1,064</td><td>100</td><td>100</td></tr><tr><th scope="row">Main article only, including abstracts</th><td>1,495</td><td>1,049</td><td>101.5</td><td>100</td></tr><tr><th scope="row">Omit abstract rows</th><td>1,301</td><td>741</td><td>94</td><td>95</td></tr><tr><th scope="row">Main article only, omit abstracts</th><td>1,113</td><td>719</td><td>95.5</td><td>95.5</td></tr></tbody></table></div>
+<p class="subtle">Source location is not a quality grade. An abstract can report a valid result; a supplement can contain the only eligible one.</p></section>
+<section class="section"><p class="eyebrow">03 · Selection</p><h2>A narrow interval isn’t proof of coverage</h2>
+<p>The table keeps the observed paper summaries fixed and adds hypothetical missing papers. The two bounds place all added summaries below or above the observed distribution. These are scenario bounds, not confidence intervals or estimates of how many papers were missed.</p>
+<div class="tight"><div class="table-wrap" tabindex="0" role="region" aria-label="Hypothetical missing-paper scenarios"><table><caption>Hypothetical missing-paper scenarios</caption><thead><tr><th scope="col">Relative increase</th><th scope="col">Papers added</th><th scope="col">Possible median</th></tr></thead><tbody><tr><th scope="row">5%</th><td>53</td><td>97–107</td></tr><tr><th scope="row">10%</th><td>106</td><td>90.5–112</td></tr><tr><th scope="row">25%</th><td>266</td><td>72–129</td></tr><tr><th scope="row">50%</th><td>532</td><td>49–180</td></tr></tbody></table></div></div></section>
+<section class="section"><p class="eyebrow">04 · Methods and provenance</p><h2>What this analysis can support</h2>
+<blockquote><p>In the December 2026 open-access compilation, the median of paper-level medians for 1,064 papers with lab-tagged records was 100 (IQR 49–180; paper-bootstrap 95% interval 96–109). This describes the records captured by the compilation’s search and extraction rules.</p></blockquote>
+<p>This is an independent reanalysis of the compiled CSV, not a second search or a source-by-source check. A paper-level lab tag is not proof that each record is a directly measured result. The original validation file includes 101 correct, two error and one questionable verdict among extracted records; it does not measure recall.</p>
+<p><a href="https://github.com/mbaffour/mbaffour.github.io/tree/4c210cc00930af33ad234d3ffe41a1525dd3e950/research/burst-size">Original compilation, pinned snapshot</a> · <a href="https://github.com/mbaffour/mbaffour.github.io/tree/097ce467768b395049666ef5083ff72b14a24f05/research/burst-size-independent-audit">Reproducibility instructions</a> · <a href="analyze.py" download>Analysis script</a></p>
+</section></article>
+<aside class="card notes" aria-labelledby="paper-title"><p class="eyebrow">Preliminary · not peer reviewed</p><h2 id="paper-title">What would make it a paper?</h2>
+<p>A short methods paper could test <strong>how automated extraction and paper selection affect this benchmark</strong>, rather than treating the median of 100 as the main contribution.</p>
+<ol><li>Sample screened papers, including some that yielded no retained records.</li><li>Have two reviewers independently check eligibility and extract records without seeing the automated results.</li><li>On the same papers, compare what was missed, what was mislabeled, and how much the median changes.</li></ol>
+<p>A broader search would be a separate test of coverage beyond the original open-access frame.</p></aside></div>
+<footer>December 2026 · Independent audit of a fixed input snapshot · No manuscript has been submitted.</footer>
+</main></body></html>
