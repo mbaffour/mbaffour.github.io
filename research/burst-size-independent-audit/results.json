@@ -1,0 +1,165 @@
+{
+  "all_source_papers": 1151,
+  "all_source_rows": 1853,
+  "bootstrap": {
+    "draws": 10000,
+    "percentile_ci95": [
+      96.0,
+      109.0
+    ],
+    "seed": 3471
+  },
+  "input_sha256": {
+    "master_burst_sizes.csv": "aa59178b4611be900fe7341c490d8c4e050c1e09644183359f4f3f66f98c4166",
+    "validation_sample.csv": "ec3918d846426e7e23d551b9e175819d9c8693ddb0770c86378e1fba6b01ebd4"
+  },
+  "lab_paper_weighted": {
+    "arithmetic_mean": 218.55633880921053,
+    "geometric_mean": 91.63158592635766,
+    "median": 100.0,
+    "n": 1064,
+    "p05": 12.0,
+    "p25": 49.0,
+    "p75": 180.0,
+    "p95": 527.0999999999995
+  },
+  "lab_row_weighted": {
+    "arithmetic_mean": 225.43156089483065,
+    "geometric_mean": 84.98643170111586,
+    "median": 98.0,
+    "n": 1683,
+    "p05": 9.0,
+    "p25": 42.0,
+    "p75": 180.0,
+    "p95": 618.0999999999988
+  },
+  "lab_single_row_papers": 801,
+  "leave_one_paper_out_median_range": [
+    100.0,
+    100.0
+  ],
+  "missing_paper_scenarios": [
+    {
+      "hypothetical_additional_papers": 53,
+      "median_bounds": [
+        97.0,
+        107.0
+      ],
+      "missing_as_share_of_observed": 0.05
+    },
+    {
+      "hypothetical_additional_papers": 106,
+      "median_bounds": [
+        90.5,
+        112.0
+      ],
+      "missing_as_share_of_observed": 0.1
+    },
+    {
+      "hypothetical_additional_papers": 266,
+      "median_bounds": [
+        72.0,
+        129.0
+      ],
+      "missing_as_share_of_observed": 0.25
+    },
+    {
+      "hypothetical_additional_papers": 532,
+      "median_bounds": [
+        49.0,
+        180.0
+      ],
+      "missing_as_share_of_observed": 0.5
+    }
+  ],
+  "provenance_sensitivity": {
+    "all_lab_tagged": {
+      "baseline_median_for_same_papers": 100.0,
+      "distribution_of_paper_medians": {
+        "arithmetic_mean": 218.55633880921053,
+        "geometric_mean": 91.63158592635766,
+        "median": 100.0,
+        "n": 1064,
+        "p05": 12.0,
+        "p25": 49.0,
+        "p75": 180.0,
+        "p95": 527.0999999999995
+      },
+      "papers": 1064,
+      "papers_lost": 0,
+      "remaining_paper_medians_changed": 0,
+      "rows": 1683
+    },
+    "main_text_and_omit_abstract_rows": {
+      "baseline_median_for_same_papers": 95.5,
+      "distribution_of_paper_medians": {
+        "arithmetic_mean": 190.06716550764952,
+        "geometric_mean": 85.72387478825796,
+        "median": 95.5,
+        "n": 719,
+        "p05": 11.0,
+        "p25": 46.0,
+        "p75": 162.89,
+        "p95": 525.2000000000007
+      },
+      "papers": 719,
+      "papers_lost": 345,
+      "remaining_paper_medians_changed": 46,
+      "rows": 1113
+    },
+    "main_text_only": {
+      "baseline_median_for_same_papers": 100.0,
+      "distribution_of_paper_medians": {
+        "arithmetic_mean": 219.90552144899905,
+        "geometric_mean": 92.85407428162098,
+        "median": 101.5,
+        "n": 1049,
+        "p05": 12.0,
+        "p25": 50.0,
+        "p75": 182.0,
+        "p95": 519.5999999999995
+      },
+      "papers": 1049,
+      "papers_lost": 15,
+      "remaining_paper_medians_changed": 26,
+      "rows": 1495
+    },
+    "omit_abstract_rows": {
+      "baseline_median_for_same_papers": 95.0,
+      "distribution_of_paper_medians": {
+        "arithmetic_mean": 190.39614978812415,
+        "geometric_mean": 84.29977624554661,
+        "median": 94.0,
+        "n": 741,
+        "p05": 11.0,
+        "p25": 45.0,
+        "p75": 159.0,
+        "p95": 550.0
+      },
+      "papers": 741,
+      "papers_lost": 323,
+      "remaining_paper_medians_changed": 35,
+      "rows": 1301
+    }
+  },
+  "source_commit": "4c210cc00930af33ad234d3ffe41a1525dd3e950",
+  "validation_labels": {
+    "by_origin": {
+      "main text": {
+        "correct": 73
+      },
+      "supplement": {
+        "correct": 28,
+        "error": 2,
+        "questionable": 1
+      }
+    },
+    "by_verdict": {
+      "correct": 101,
+      "error": 2,
+      "questionable": 1
+    },
+    "papers": 91,
+    "rows": 104
+  }
+}
