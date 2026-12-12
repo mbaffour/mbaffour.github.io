@@ -1,6 +1,9 @@
-"""Heatmap: host family × morphotype median burst size (the central cross-tab).
-Reads data/family_analytics.json (from 16_family_analysis.py).
-Usage: python 19_family_figure.py data figures
+"""Heatmap: host (bacterial) family × viral family (current, genome-based ICTV families).
+Cell = median of per-paper medians; annotated with n papers. Reads data/family_analytics.json
+(from 16_family_analysis.py). Abolished morphology "families" are not a viral-family axis
+and are excluded upstream.
+
+Usage: python 19_family_figure.py data figures   -> figures/17_host_x_viral_family.png
 """
 import json, sys, math
 from collections import defaultdict
@@ -14,49 +17,78 @@ A = json.load(open(f"{DATA}/family_analytics.json"))
 INK, INK2, SURF = "#191919", "#666666", "#ffffff"
 plt.rcParams.update({"font.family": "Inter", "font.size": 9, "figure.facecolor": SURF,
                      "axes.facecolor": SURF, "savefig.dpi": 200})
+MIN_PAPERS_CELL = 2     # show a cell only if >= 2 papers contribute (paper is the unit)
+MINP = 5                # "well sampled" threshold for the spread comparison in the footnote
 
-cols = ["myovirus", "siphovirus", "podovirus"]
 cell = defaultdict(dict)
-tot = defaultdict(int)
-for c in A["crosstab_host_x_morphotype"]:
-    cell[c["host_family"]][c["phage_group"]] = c
-    tot[c["host_family"]] += c["n_values"]
-# host rows: those appearing in the one-dim host table (>=5 papers), ordered by overall median
-order = [d["group"] for d in A["host_family"] if d["group"] in cell]
-order = sorted(order, key=lambda h: -next(d["median"] for d in A["host_family"] if d["group"] == h))
+for c in A["crosstab_host_x_ictv"]:
+    if c["n_papers"] >= MIN_PAPERS_CELL:
+        cell[c["host_family"]][c["phage_group"]] = c
+fam_overall = {d["group"]: d for d in A["ictv_family"]}
+host_overall = {d["group"]: d for d in A["host_family"]}
 
-M = np.full((len(order), len(cols)), np.nan)
-ann = [["" for _ in cols] for _ in order]
-for i, h in enumerate(order):
-    for j, m in enumerate(cols):
-        c = cell[h].get(m)
-        if c:
-            M[i, j] = c["median_burst"]
-            ann[i][j] = f"{c['median_burst']:.0f}\n(n={c['n_papers']})"
+# columns: viral families present, ordered by overall family median (desc)
+fams = sorted({f for h in cell for f in cell[h]},
+              key=lambda f: -(fam_overall[f]["median"] if f in fam_overall else 0))
+# rows: host families ordered by overall host median (desc), matching the host-family figure
+hosts = sorted(cell, key=lambda h: -(host_overall[h]["median"] if h in host_overall else 0))
 
-fig, ax = plt.subplots(figsize=(6.4, 0.42 * len(order) + 1.6))
-cmap = matplotlib.colormaps["YlGnBu"]
-im = ax.imshow(M, cmap=cmap, norm=LogNorm(vmin=20, vmax=300), aspect="auto")
-ax.set_xticks(range(len(cols))); ax.set_xticklabels([c.capitalize() for c in cols])
-ax.set_yticks(range(len(order))); ax.set_yticklabels(order, fontsize=8.3)
-ax.set_title("Median burst size: host family × phage morphotype", fontsize=11,
-             fontweight="semibold", loc="left", color=INK, pad=10)
-for i in range(len(order)):
-    for j in range(len(cols)):
-        if not math.isnan(M[i, j]):
-            v = M[i, j]
-            lum = 0.3 if v > 120 else 0.0
-            ax.text(j, i, ann[i][j], ha="center", va="center", fontsize=7.2,
-                    color="white" if v > 120 else INK, linespacing=0.95)
-ax.set_xticks(np.arange(-.5, len(cols), 1), minor=True)
-ax.set_yticks(np.arange(-.5, len(order), 1), minor=True)
+M = np.full((len(hosts), len(fams)), np.nan)
+for i, h in enumerate(hosts):
+    for j, f in enumerate(fams):
+        if f in cell[h]:
+            M[i, j] = cell[h][f]["median_burst"]
+
+fig, ax = plt.subplots(figsize=(0.62 * len(fams) + 2.6, 0.46 * len(hosts) + 2.4))
+im = ax.imshow(M, cmap=matplotlib.colormaps["YlGnBu"], norm=LogNorm(vmin=12, vmax=300), aspect="auto")
+for i, h in enumerate(hosts):
+    for j, f in enumerate(fams):
+        if f in cell[h]:
+            c = cell[h][f]; v = c["median_burst"]
+            ax.text(j, i, f"{v:.0f}\n(n={c['n_papers']})", ha="center", va="center", fontsize=6.9,
+                    color="white" if v > 120 else INK, linespacing=0.95,
+                    fontweight="semibold" if c["n_papers"] >= MINP else "normal")
+
+def flab(f):
+    d = fam_overall.get(f)
+    return f"{f}\n{d['median']:.0f} · {d['n_papers']}p" if d else f"{f}\n<3 papers"
+def hlab(h):
+    d = host_overall.get(h)
+    return f"{h}  {d['median']:.0f} · {d['n_papers']}p" if d else h
+
+ax.set_xticks(range(len(fams))); ax.set_xticklabels([flab(f) for f in fams], rotation=40, ha="right",
+                                                     rotation_mode="anchor", fontsize=7.6, style="italic")
+ax.set_yticks(range(len(hosts))); ax.set_yticklabels([hlab(h) for h in hosts], fontsize=8.2)
+ax.set_xticks(np.arange(-.5, len(fams), 1), minor=True)
+ax.set_yticks(np.arange(-.5, len(hosts), 1), minor=True)
 ax.grid(which="minor", color=SURF, linewidth=2); ax.tick_params(which="minor", length=0)
-cb = fig.colorbar(im, ax=ax, fraction=0.045, pad=0.03)
+ax.set_title("Median burst size: host family × viral family (genome-based ICTV)", fontsize=11,
+             fontweight="semibold", loc="left", color=INK, pad=10)
+ax.set_ylabel("Host bacterial family (overall median · papers)", fontsize=8, color=INK2)
+
+cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
 cb.set_label("median burst (log)", fontsize=8, color=INK2)
-cb.ax.tick_params(labelsize=7.5)
-fig.text(0.01, 0.01, "Lab values, paper as unit. Cell = median burst (papers). Blank = <3 values. "
-         "Across a row the morphotype barely moves it; down a column the host does.",
-         fontsize=7.2, color=INK2)
-fig.subplots_adjust(left=0.24, right=0.99, top=0.92, bottom=0.10 + 0.5 / len(order))
-fig.savefig(f"{FIG}/17_host_x_morphotype.png", bbox_inches="tight")
-print(f"wrote {FIG}/17_host_x_morphotype.png  ({len(order)} host families × {len(cols)} morphotypes)")
+cb.set_ticks([12, 20, 30, 50, 100, 200, 300])
+cb.set_ticklabels(["12", "20", "30", "50", "100", "200", "300"])
+cb.ax.minorticks_off(); cb.ax.tick_params(labelsize=7.5)
+
+# spread with host fixed vs viral family fixed, using well-sampled cells only
+byh, byf = defaultdict(list), defaultdict(list)
+for h in hosts:
+    for f in fams:
+        c = cell[h].get(f)
+        if c and c["n_papers"] >= MINP:
+            byh[h].append(c["median_burst"]); byf[f].append(c["median_burst"])
+rr = sorted(max(v) / min(v) for v in byh.values() if len(v) >= 2)
+cr = sorted(max(v) / min(v) for v in byf.values() if len(v) >= 2)
+fig.text(0.01, -0.02, (
+    "Columns: viral family (overall median · papers). Lab values, paper as unit: cell = median of "
+    f"per-paper medians, n = papers; blank = fewer than {MIN_PAPERS_CELL} papers. Bold = ≥{MINP} papers.\n"
+    "Viral family = current ICTV family (genome-based) as named in the paper, not verified per phage; "
+    "rows with only Myo-/Sipho-/Podoviridae labels are excluded.\n"
+    f"Well-sampled cells (≥{MINP} papers): host fixed, viral family shifts the median "
+    f"{rr[0]:.1f}–{rr[-1]:.1f}×; viral family fixed, host shifts it {cr[0]:.1f}–{cr[-1]:.1f}×."),
+    fontsize=6.9, color=INK2, linespacing=1.4, va="top")
+fig.savefig(f"{FIG}/17_host_x_viral_family.png", bbox_inches="tight")
+print(f"wrote {FIG}/17_host_x_viral_family.png  ({len(hosts)} host families × {len(fams)} viral families)")
+print(f"host-fixed spreads {[round(r, 2) for r in rr]}; family-fixed spreads {[round(r, 2) for r in cr]}")

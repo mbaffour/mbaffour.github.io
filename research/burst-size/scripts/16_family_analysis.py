@@ -99,7 +99,7 @@ def table(group_fn, subset, min_papers=5):
 
 def write_csv(path, recs, cols):
     with open(path, "w", newline="") as f:
-        w = csv.writer(f); w.writerow(cols)
+        w = csv.writer(f, lineterminator="\n"); w.writerow(cols)   # LF, matching git's normalization
         for d in recs: w.writerow([d.get(c, "") for c in cols])
 
 # ---- one-dimension tables -------------------------------------------------------------
@@ -114,22 +114,24 @@ write_csv(f"{OUT}/family_morphotype.csv", morph, COLS)
 
 # ---- cross-tabs -----------------------------------------------------------------------
 def crosstab(row_fn, col_fn, subset, min_cell=1):
-    cells = defaultdict(list)             # (row,col) -> values
-    rowset, colset = set(), set()
+    """Cell value = median of PER-PAPER medians (same unit as the one-way tables), so a paper
+    reporting many phages in one cell counts once. min_cell is a minimum number of VALUES.
+    Output order is fully determined (sorted keys + tie-breakers) so reruns are byte-identical."""
+    cells = defaultdict(lambda: defaultdict(list))    # (row,col) -> pmcid -> values
     for r in subset:
         a, b = row_fn(r), col_fn(r)
         v = val(r)
         if a and b and v is not None:
-            cells[(a, b)].append((r["pmcid"], v)); rowset.add(a); colset.add(b)
+            cells[(a, b)][r["pmcid"]].append(v)
     recs = []
-    for a in rowset:
-        for b in colset:
-            vv = cells.get((a, b), [])
-            if len(vv) < min_cell: continue
-            papers = len({p for p, _ in vv})
-            recs.append({"host_family": a, "phage_group": b, "n_values": len(vv),
-                         "n_papers": papers, "median_burst": round(median([v for _, v in vv]), 1)})
-    recs.sort(key=lambda d: (-d["n_values"]))
+    for (a, b) in sorted(cells):
+        byp = cells[(a, b)]
+        n_values = sum(len(v) for v in byp.values())
+        if n_values < min_cell: continue
+        recs.append({"host_family": a, "phage_group": b, "n_values": n_values,
+                     "n_papers": len(byp),
+                     "median_burst": round(median([median(v) for v in byp.values()]), 1)})
+    recs.sort(key=lambda d: (-d["n_values"], d["host_family"], d["phage_group"]))
     return recs
 
 cx_morph = crosstab(lambda r: r["host_family"].strip() or None,

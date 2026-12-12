@@ -1,19 +1,40 @@
-# Burst size by family: bacterial host families vs phage families
+# Burst size by family: host (bacterial) family × viral family
 
-A focused review of burst size through the two taxonomic lenses — the **host bacterium's family** and the **phage's family** — with cross-tabulation, so the host effect and the phage effect can be told apart. Lab one-step-growth values only; the **paper is the unit** (each paper contributes the median of its values); 95% intervals are a cluster bootstrap that resamples whole papers. See `PROVENANCE.md` for tool versions and field confidence, and `data/ground_truth_review.csv` for the human-verification sheet.
+Burst size seen through two taxonomies: the **bacterial host's family** (NCBI Taxonomy) and the **phage's viral family**, using the current **ICTV families, which are defined by genome phylogeny**. The cross-tabulation shows how much each matters with the other held fixed. Lab one-step-growth values only. The **paper is the unit** everywhere, cross-tab cells included: each paper contributes the median of its values, and 95% intervals come from a cluster bootstrap that resamples whole papers. See `PROVENANCE.md` for tool versions and field confidence, and `data/ground_truth_review.csv` for the human-verification sheet.
 
-## The phage-family caveat (read first)
+## How viral family was assigned (read first)
 
-The `phage_family` field mixes two taxonomies. Of 1,199 labelled lab rows, **767 use ICTV-abolished morphology names** (*siphoviridae / myoviridae / podoviridae* — these are morphotypes, not families, retired by the ICTV in 2022) and only **432 carry a current ICTV family**. A phage labelled only "siphoviridae" could belong to any of dozens of modern families, so it cannot be placed in a family table. We therefore analyse two separate phage axes:
+- Of 1,683 lab values, 1,199 carry some phage-family label. **767 use the abolished morphology names** (*Siphoviridae / Myoviridae / Podoviridae*), which describe tail shape, not genetic relatedness. A "siphovirus" can belong to dozens of unrelated genomic families, so these rows are **excluded** from the viral-family analysis.
+- **432 values carry a current genome-based ICTV family** (e.g. *Straboviridae* = T4-like, *Autographiviridae* = T7-like, *Drexlerviridae* = T1-like). These are the only rows used for viral family.
+- **The label is the family named in the paper, not one derived from the genome here.** The pipeline takes the most-mentioned current family name in each article (a paper-level heuristic). No GenBank accession was matched to NCBI taxonomy, so the family is not verified per phage, and it is the top priority in the human review sheet.
+- Host families come from NCBI Taxonomy of the stated host genus (all 79 genera resolved) and are reliable.
 
-- **Morphotype** (myo- / sipho- / podovirus …) — well covered, from the `morphotype` field.
-- **Current ICTV family** — correct but sparse (only the rows above).
+## Burst size by viral family (genome-based ICTV)
 
-Phage-family labels are assigned by a paper-level text-frequency heuristic (the most-mentioned family name in the article), **not** a per-phage verified classification, so they are the priority for human review. Host families come from NCBI Taxonomy of the stated host genus and are reliable.
+Families with ≥3 papers (16 families, 265 paper-family entries). Small n, so read as indicative.
 
-## Burst size by host bacterial family
+| Viral family (ICTV) | Papers | Values | Median | 95% CI | Geomean | IQR |
+|---|--:|--:|--:|--:|--:|--:|
+| Drexlerviridae | 30 | 42 | 118.7 | 78.5–196.2 | 122.0 | 69.4–258.2 |
+| Straboviridae | 44 | 64 | 117.5 | 81.0–165.0 | 127.6 | 57.8–269.0 |
+| Casjensviridae | 9 | 20 | 110.5 | 26.0–286.0 | 94.3 | 32.5–234.0 |
+| Microviridae | 4 | 12 | 109.5 | — | 84.8 | 32.0–302.2 |
+| Schitoviridae | 14 | 19 | 107.5 | 83.2–215.0 | 127.9 | 81.8–207.0 |
+| Demerecviridae | 16 | 21 | 104.5 | 52.0–189.0 | 90.0 | 49.5–170.5 |
+| Autographiviridae | 75 | 123 | 100.0 | 76.8–134.5 | 94.1 | 49.5–175.8 |
+| Mesyanzhinovviridae | 8 | 8 | 99.5 | 17.2–173.0 | 85.3 | 36.7–153.5 |
+| Rountreeviridae | 7 | 9 | 91.0 | 23.0–167.0 | 61.5 | 26.7–145.0 |
+| Herelleviridae | 24 | 36 | 82.5 | 50.0–138.5 | 76.1 | 39.6–158.0 |
+| Ackermannviridae | 15 | 21 | 73.0 | 40.0–143.0 | 68.6 | 48.5–140.0 |
+| Zobellviridae | 3 | 3 | 64.0 | — | 66.0 | 54.5–82.0 |
+| Inoviridae | 4 | 11 | 60.2 | — | 56.3 | 42.6–120.2 |
+| Cystoviridae | 3 | 3 | 60.0 | — | 55.1 | 51.5–62.5 |
+| Chaseviridae | 6 | 19 | 55.5 | 30.6–165.0 | 61.4 | 46.2–89.5 |
+| Tectiviridae | 3 | 3 | 23.0 | — | 30.6 | 14.5–115.0 |
 
-Families with ≥5 papers (25 families).
+## Burst size by host (bacterial) family
+
+Families with ≥5 papers (25 families). All lab values, whatever the phage label.
 
 | Host family | Papers | Values | Median | 95% CI | Geomean | IQR |
 |---|--:|--:|--:|--:|--:|--:|
@@ -43,30 +64,42 @@ Families with ≥5 papers (25 families).
 | Listeriaceae | 6 | 8 | 26.6 | 8.0–106.0 | 22.7 | 16.8–37.1 |
 | Synechococcaceae | 5 | 7 | 20.5 | 1.0–315.0 | 18.7 | 11.0–32.0 |
 
-## Burst size by current ICTV phage family
+## Cross-tab: host family × viral family
 
-Families with ≥3 papers (16 families). Small n — read as indicative.
+Median burst (papers) for every host × viral-family cell with ≥2 values. Sparse, so treat single-digit paper counts as indicative.
 
-| ICTV phage family | Papers | Values | Median | 95% CI | Geomean | IQR |
-|---|--:|--:|--:|--:|--:|--:|
-| Drexlerviridae | 30 | 42 | 118.7 | 78.5–196.2 | 122.0 | 69.4–258.2 |
-| Straboviridae | 44 | 64 | 117.5 | 81.0–165.0 | 127.6 | 57.8–269.0 |
-| Casjensviridae | 9 | 20 | 110.5 | 26.0–286.0 | 94.3 | 32.5–234.0 |
-| Microviridae | 4 | 12 | 109.5 | — | 84.8 | 32.0–302.2 |
-| Schitoviridae | 14 | 19 | 107.5 | 83.2–215.0 | 127.9 | 81.8–207.0 |
-| Demerecviridae | 16 | 21 | 104.5 | 52.0–189.0 | 90.0 | 49.5–170.5 |
-| Autographiviridae | 75 | 123 | 100.0 | 76.8–134.5 | 94.1 | 49.5–175.8 |
-| Mesyanzhinovviridae | 8 | 8 | 99.5 | 17.2–173.0 | 85.3 | 36.7–153.5 |
-| Rountreeviridae | 7 | 9 | 91.0 | 23.0–167.0 | 61.5 | 26.7–145.0 |
-| Herelleviridae | 24 | 36 | 82.5 | 50.0–138.5 | 76.1 | 39.6–158.0 |
-| Ackermannviridae | 15 | 21 | 73.0 | 40.0–143.0 | 68.6 | 48.5–140.0 |
-| Zobellviridae | 3 | 3 | 64.0 | — | 66.0 | 54.5–82.0 |
-| Inoviridae | 4 | 11 | 60.2 | — | 56.3 | 42.6–120.2 |
-| Cystoviridae | 3 | 3 | 60.0 | — | 55.1 | 51.5–62.5 |
-| Chaseviridae | 6 | 19 | 55.5 | 30.6–165.0 | 61.4 | 46.2–89.5 |
-| Tectiviridae | 3 | 3 | 23.0 | — | 30.6 | 14.5–115.0 |
+| Host family | *Drexlerviridae* | *Straboviridae* | *Casjensviridae* | *Microviridae* | *Schitoviridae* | *Demerecviridae* | *Autographiviridae* | *Mesyanzhinovviridae* | *Rountreeviridae* | *Herelleviridae* | *Ackermannviridae* | *Zobellviridae* | *Inoviridae* | *Cystoviridae* | *Chaseviridae* | *Leviviridae* | *Peduoviridae* |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Enterobacteriaceae | 131.5 (28) | 105.5 (31) | 32.5 (5) |  | 144.5 (4) | 104.5 (16) | 88.2 (30) |  |  | 60 (1) | 86.5 (14) | 82 (2) |  |  | 58 (3) | 603 (1) |  |
+| Pseudomonadaceae |  |  |  |  | 279 (4) |  | 83.5 (9) | 104 (7) |  |  |  |  | 67 (1) | 62.5 (2) |  |  |  |
+| Staphylococcaceae |  |  |  |  |  |  |  |  | 60.7 (6) | 92.5 (14) |  |  |  |  |  |  |  |
+| Moraxellaceae |  | 245.5 (4) |  |  |  |  | 164.5 (14) |  |  |  |  |  |  |  |  |  |  |
+| Vibrionaceae |  | 260 (5) |  |  | 107.5 (2) |  | 114 (10) |  |  |  |  |  |  |  |  |  |  |
+| Aeromonadaceae |  | 50 (3) |  |  |  |  | 35.5 (3) |  |  |  |  |  |  |  |  |  | 295.5 (2) |
+| Enterococcaceae |  |  |  |  |  |  |  |  |  | 95.5 (4) |  |  |  |  |  |  |  |
+| Bacillaceae |  |  |  |  |  |  |  |  |  | 78.5 (4) |  |  |  |  |  |  |  |
+| Morganellaceae |  |  |  |  |  |  | 13 (3) |  |  |  |  |  |  |  |  |  |  |
+| Rhizobiaceae |  |  |  | 669 (1) | 53.5 (2) |  |  |  |  |  |  |  |  |  |  |  |  |
+| Hafniaceae |  |  |  |  |  |  | 9448.5 (1) |  |  |  |  |  |  |  | 53 (1) |  |  |
+| Erwiniaceae |  |  |  |  |  |  | 83.4 (2) |  |  |  |  |  |  |  |  |  |  |
+| Flavobacteriaceae |  |  |  | 39 (1) |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Burkholderiaceae |  |  |  |  | 215 (1) |  |  |  |  |  |  |  |  |  |  |  |  |
+| Lysobacteraceae |  |  |  |  |  |  |  |  |  |  |  |  | 53.5 (1) |  |  |  |  |
+| Roseobacteraceae |  |  | 89.5 (1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Shewanellaceae |  |  |  |  | 24 (1) |  |  |  |  |  |  |  |  |  |  |  |  |
+| Streptococcaceae |  |  |  |  |  |  |  |  | 282.9 (1) |  |  |  |  |  |  |  |  |
 
-## Burst size by phage morphotype
+## What the cross-tab shows
+
+- **Genomic families separate what morphotype lumps together.** Within Enterobacteriaceae (host held fixed, cells with ≥5 papers), viral families range from **32.5** (*Casjensviridae*) to **131.5** (*Drexlerviridae*), 4.0×. The three morphotypes on the same host sit at 100–119 (1.19×).
+- **The same viral family still shifts with the host.** *Straboviridae* runs **260** on Vibrionaceae vs **105.5** on Enterobacteriaceae (2.5×, cells with ≥5 papers).
+- **The same viral family still shifts with the host.** *Autographiviridae* runs **164.5** on Moraxellaceae vs **83.5** on Pseudomonadaceae (2.0×, cells with ≥5 papers).
+- **Both axes matter; the data can't rank them.** With the host fixed, viral family shifts the median 1.2–4.0× (4 hosts). With the viral family fixed, the host shifts it 2.0–2.5× (2 families). Only a handful of cells reach 5 papers, so this is a pattern to verify, not a ranking.
+- **The Gram-negative advantage is visible on the host axis**: the high host families (Moraxellaceae, Aeromonadaceae, Vibrionaceae, Enterobacteriaceae) are Gram-negative, and the low ones (Staphylococcaceae, Enterococcaceae, Mycobacteriaceae, Listeriaceae) are Gram-positive or acid-fast.
+
+## Contrast: morphotype (tail shape, not a family)
+
+Shown only to make the point above concrete. Morphotype is well covered but is not a taxonomic family, so it is not used as the viral-family axis.
 
 | Morphotype | Papers | Values | Median | 95% CI | Geomean | IQR |
 |---|--:|--:|--:|--:|--:|--:|
@@ -77,100 +110,25 @@ Families with ≥3 papers (16 families). Small n — read as indicative.
 | inovirus (filamentous) | 4 | 11 | 60.2 | — | 56.3 | 42.6–120.2 |
 | tectivirus | 4 | 4 | 27.0 | — | 30.7 | 18.8–75.0 |
 
-## Cross-tab: host family × morphotype
-
-Median burst (number of papers) for each host-family × morphotype cell with ≥3 values. Blank = too few. This is where host vs phage effects separate.
-
-| Host family | Myovirus | Siphovirus | Podovirus |
-|---|--:|--:|--:|
-| Enterobacteriaceae | 105.0 (127) | 104.5 (117) | 96.5 (61) |
-| Pseudomonadaceae | 70.0 (43) | 74.0 (21) | 121.8 (30) |
-| Moraxellaceae | 161.0 (30) | 192.5 (9) | 116.0 (18) |
-| Vibrionaceae | 118.0 (23) | 108.0 (25) | 106.0 (14) |
-| Staphylococcaceae | 53.5 (19) | 35.7 (17) | 99.2 (15) |
-| Enterococcaceae | 244.5 (6) | 70.0 (30) | — |
-| Roseobacteraceae | — | 98.0 (6) | — |
-| Aeromonadaceae | 180.0 (14) | 32.0 (4) | 80.5 (5) |
-| Lysobacteraceae | 30.0 (6) | 62.0 (13) | 45.0 (5) |
-| Streptococcaceae | — | 80.0 (9) | 107.0 (4) |
-| Bacillaceae | 113.1 (11) | 80.0 (4) | — |
-| Burkholderiaceae | 65.5 (7) | — | 177.0 (4) |
-| Alcaligenaceae | 51.0 (2) | 107.0 (5) | 190.0 (3) |
-| Yersiniaceae | 82.5 (3) | — | 72.0 (2) |
-| Mycobacteriaceae | — | 62.0 (8) | — |
-| Microcystaceae | 103.5 (2) | 57.0 (1) | — |
-| Pectobacteriaceae | 102.0 (5) | — | — |
-| Hafniaceae | 2069.0 (3) | — | — |
-| Propionibacteriaceae | — | 64.5 (6) | — |
-| Morganellaceae | — | 129.0 (4) | 29.5 (3) |
-| Campylobacteraceae | 9.0 (4) | — | — |
-| Erwiniaceae | 70.0 (4) | — | — |
-| Listeriaceae | — | 26.6 (4) | — |
-| Rhizobiaceae | — | 85.0 (2) | — |
-| Oscillospiraceae | — | 38.0 (1) | — |
-| Clostridiaceae | — | 39.4 (4) | — |
-| Streptomycetaceae | — | 17.0 (2) | — |
-| Microbacteriaceae | — | 69.0 (1) | — |
-| Synechococcaceae | 30.0 (2) | — | — |
-| Chromatiaceae | 162.0 (2) | — | — |
-| Sphingomonadaceae | — | 30.0 (2) | — |
-
-*Cell = median burst (papers). Read across a row: morphotype moves the number far less than the host does. Read down a column: the same morphotype gives very different bursts on different hosts — e.g. a myovirus runs high on Moraxellaceae/Aeromonadaceae and low on Staphylococcaceae.*
-
-## Cross-tab: host family × current ICTV phage family
-
-Cells with ≥2 values, highest-coverage first. Sparse, so treat as indicative; cells where `papers` ≪ `values` are dominated by one study.
-
-| Host family | ICTV phage family | Values | Papers | Median burst |
-|---|---|--:|--:|--:|
-| Enterobacteriaceae | Straboviridae | 49 | 31 | 100.0 |
-| Enterobacteriaceae | Autographiviridae | 44 | 30 | 83.5 |
-| Enterobacteriaceae | Drexlerviridae | 40 | 28 | 134.5 |
-| Moraxellaceae | Autographiviridae | 38 | 14 | 164.5 |
-| Enterobacteriaceae | Demerecviridae | 21 | 16 | 82.0 |
-| Enterobacteriaceae | Ackermannviridae | 20 | 14 | 97.0 |
-| Staphylococcaceae | Herelleviridae | 20 | 14 | 82.5 |
-| Enterobacteriaceae | Casjensviridae | 15 | 5 | 35.0 |
-| Enterobacteriaceae | Chaseviridae | 15 | 3 | 55.0 |
-| Pseudomonadaceae | Autographiviridae | 13 | 9 | 103.0 |
-| Vibrionaceae | Autographiviridae | 11 | 10 | 115.0 |
-| Enterobacteriaceae | Leviviridae | 11 | 1 | 603.0 |
-| Flavobacteriaceae | Microviridae | 7 | 1 | 39.0 |
-| Pseudomonadaceae | Mesyanzhinovviridae | 7 | 7 | 104.0 |
-| Pseudomonadaceae | Inoviridae | 7 | 1 | 67.0 |
-| Staphylococcaceae | Rountreeviridae | 7 | 6 | 30.7 |
-| Enterococcaceae | Herelleviridae | 7 | 4 | 60.0 |
-| Moraxellaceae | Straboviridae | 6 | 4 | 237.5 |
-| Vibrionaceae | Straboviridae | 5 | 5 | 260.0 |
-| Enterobacteriaceae | Schitoviridae | 5 | 4 | 106.0 |
-| Bacillaceae | Herelleviridae | 5 | 4 | 40.0 |
-| Hafniaceae | Autographiviridae | 4 | 1 | 9448.5 |
-| Burkholderiaceae | Schitoviridae | 4 | 1 | 215.0 |
-| Aeromonadaceae | Autographiviridae | 4 | 3 | 45.0 |
-| Pseudomonadaceae | Schitoviridae | 4 | 4 | 279.0 |
-
-## What the cross-tabs show
-
-- **Host family dominates.** The same phage family lands at very different bursts depending on host: *Autographiviridae* ≈ 165 on Moraxellaceae (*Acinetobacter*) vs ≈ 84 on Enterobacteriaceae; *Straboviridae* ≈ 238 on Moraxellaceae vs ≈ 100 on Enterobacteriaceae.
-- **Morphotype is a weak axis.** Within Enterobacteriaceae the myo/sipho/podo medians sit ~96–105; the spread across host families (≈ 54 Staphylococcaceae → ≈ 154 Moraxellaceae) is far larger.
-- **The Gram-negative advantage is a host-family pattern**, not a phage-family one: the high families (Moraxellaceae, Aeromonadaceae, Vibrionaceae, Enterobacteriaceae) are Gram-negative; the low ones (Staphylococcaceae, Enterococcaceae, Mycobacteriaceae) are Gram-positive/acid-fast.
+Host held fixed, morphotype shifts the median 1.2–3.5× across 8 host families (cells with ≥5 papers). Every cell is in `data/crosstab_host_x_morphotype.csv`.
 
 ## Verification (this pass)
 
-- **Value fidelity:** the reported value appears verbatim in its own source sentence/table cell for **1,680 / 1,683 (99.8%)** lab rows (the 3 exceptions are rounding, e.g. 370.70 → 370.7).
-- **Host family:** all 79 genera resolve to a family via NCBI Taxonomy; 0 rows missing a family.
-- **Phage ICTV family:** the family name appears in the captured burst sentence for only a few percent of rows — it is stated elsewhere in the paper and assigned by frequency, so these labels need human confirmation (see the review sheet).
+- **Value fidelity:** the reported value appears verbatim in its own source sentence or table cell for **1,680 / 1,683 (99.8%)** lab rows. The 3 exceptions are rounding (e.g. 370.70 → 370.7).
+- **Host family:** all 79 genera resolve to a family via NCBI Taxonomy; 0 rows lack a family.
+- **Viral family:** the family name appears in the captured burst-size sentence for only **3 of the 145** family-labelled rows in the review sheet. It is stated elsewhere in the paper and assigned by frequency, so these labels need human confirmation.
+- **Cross-tab weighting fixed (2026-12-12):** cross-tab cells were previously the median of all values in the cell, so one paper with many phages could dominate. They are now the median of per-paper medians, matching every other table. One-way tables were unaffected.
 
 ## Files from this analysis
 
 | File | Contents |
 |---|---|
-| `data/family_host.csv` | host-family table above |
-| `data/family_ictv.csv` | ICTV-family table above |
-| `data/family_morphotype.csv` | morphotype table above |
-| `data/crosstab_host_x_morphotype.csv` | every host × morphotype cell |
-| `data/crosstab_host_x_ictv.csv` | every host × ICTV-family cell |
+| `data/family_ictv.csv` | viral-family (ICTV) table |
+| `data/family_host.csv` | host-family table |
+| `data/crosstab_host_x_ictv.csv` | every host × viral-family cell |
+| `data/family_morphotype.csv`, `data/crosstab_host_x_morphotype.csv` | morphotype contrast |
 | `data/family_analytics.json` | all of the above as one JSON |
+| `figures/17_host_x_viral_family.png` | host × viral-family heatmap |
 | `data/ground_truth_review.csv` | 195-row human verification sheet |
 
 *Generated by `scripts/18_family_report.py` from `data/family_analytics.json`.*
