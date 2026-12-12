@@ -1,0 +1,1226 @@
+{
+  "summary": {
+    "lab_rows": 1683,
+    "phage_family_labelled": 1199,
+    "phage_family_abolished_morph": 767,
+    "phage_family_current_ictv": 432,
+    "host_family_tables": 25,
+    "ictv_family_tables": 16,
+    "morphotype_tables": 6,
+    "host_x_morph_cells": 58,
+    "host_x_ictv_cells": 40
+  },
+  "host_family": [
+    {
+      "group": "Moraxellaceae",
+      "n_papers": 74,
+      "n_values": 110,
+      "median": 153.5,
+      "geomean": 131.7,
+      "p25": 80.0,
+      "p75": 232.5,
+      "ci_low": 124.5,
+      "ci_high": 184.0
+    },
+    {
+      "group": "Lactobacillaceae",
+      "n_papers": 7,
+      "n_values": 11,
+      "median": 149.0,
+      "geomean": 116.8,
+      "p25": 106.8,
+      "p75": 273.5,
+      "ci_low": 80.0,
+      "ci_high": 300.0
+    },
+    {
+      "group": "Alcaligenaceae",
+      "n_papers": 10,
+      "n_values": 12,
+      "median": 143.5,
+      "geomean": 273.4,
+      "p25": 91.0,
+      "p75": 1354.0,
+      "ci_low": 72.8,
+      "ci_high": 1742.0
+    },
+    {
+      "group": "Morganellaceae",
+      "n_papers": 9,
+      "n_values": 10,
+      "median": 140.0,
+      "geomean": 91.2,
+      "p25": 28.5,
+      "p75": 228.0,
+      "ci_low": 13.0,
+      "ci_high": 475.0
+    },
+    {
+      "group": "Aeromonadaceae",
+      "n_papers": 29,
+      "n_values": 38,
+      "median": 139.0,
+      "geomean": 135.1,
+      "p25": 68.0,
+      "p75": 270.0,
+      "ci_low": 87.0,
+      "ci_high": 212.0
+    },
+    {
+      "group": "Pectobacteriaceae",
+      "n_papers": 6,
+      "n_values": 10,
+      "median": 123.5,
+      "geomean": 113.3,
+      "p25": 56.2,
+      "p75": 191.5,
+      "ci_low": 33.0,
+      "ci_high": 476.5
+    },
+    {
+      "group": "Burkholderiaceae",
+      "n_papers": 15,
+      "n_values": 19,
+      "median": 120.0,
+      "geomean": 105.7,
+      "p25": 74.6,
+      "p75": 168.5,
+      "ci_low": 75.0,
+      "ci_high": 177.0
+    },
+    {
+      "group": "Enterobacteriaceae",
+      "n_papers": 432,
+      "n_values": 718,
+      "median": 110.0,
+      "geomean": 103.9,
+      "p25": 60.0,
+      "p75": 187.1,
+      "ci_low": 100.0,
+      "ci_high": 119.5
+    },
+    {
+      "group": "Vibrionaceae",
+      "n_papers": 70,
+      "n_values": 93,
+      "median": 109.5,
+      "geomean": 106.8,
+      "p25": 51.0,
+      "p75": 224.0,
+      "ci_low": 93.5,
+      "ci_high": 132.2
+    },
+    {
+      "group": "Microcystaceae",
+      "n_papers": 6,
+      "n_values": 14,
+      "median": 103.5,
+      "geomean": 62.1,
+      "p25": 62.8,
+      "p75": 144.2,
+      "ci_low": 29.5,
+      "ci_high": 239.5
+    },
+    {
+      "group": "Yersiniaceae",
+      "n_papers": 8,
+      "n_values": 16,
+      "median": 98.8,
+      "geomean": 110.3,
+      "p25": 59.2,
+      "p75": 177.5,
+      "ci_low": 57.0,
+      "ci_high": 290.0
+    },
+    {
+      "group": "Pseudomonadaceae",
+      "n_papers": 116,
+      "n_values": 207,
+      "median": 97.5,
+      "geomean": 76.1,
+      "p25": 49.8,
+      "p75": 156.4,
+      "ci_low": 68.0,
+      "ci_high": 110.0
+    },
+    {
+      "group": "Bacillaceae",
+      "n_papers": 19,
+      "n_values": 28,
+      "median": 96.5,
+      "geomean": 85.3,
+      "p25": 49.0,
+      "p75": 141.5,
+      "ci_low": 53.0,
+      "ci_high": 130.0
+    },
+    {
+      "group": "Roseobacteraceae",
+      "n_papers": 7,
+      "n_values": 33,
+      "median": 96.0,
+      "geomean": 95.4,
+      "p25": 92.8,
+      "p75": 110.0,
+      "ci_low": 89.5,
+      "ci_high": 120.0
+    },
+    {
+      "group": "Erwiniaceae",
+      "n_papers": 10,
+      "n_values": 13,
+      "median": 83.4,
+      "geomean": 67.2,
+      "p25": 18.1,
+      "p75": 240.8,
+      "ci_low": 17.5,
+      "ci_high": 252.0
+    },
+    {
+      "group": "Streptococcaceae",
+      "n_papers": 15,
+      "n_values": 32,
+      "median": 81.0,
+      "geomean": 77.2,
+      "p25": 37.0,
+      "p75": 162.8,
+      "ci_low": 43.0,
+      "ci_high": 197.0
+    },
+    {
+      "group": "Staphylococcaceae",
+      "n_papers": 65,
+      "n_values": 91,
+      "median": 76.0,
+      "geomean": 69.0,
+      "p25": 31.0,
+      "p75": 148.5,
+      "ci_low": 49.0,
+      "ci_high": 103.0
+    },
+    {
+      "group": "Clostridiaceae",
+      "n_papers": 6,
+      "n_values": 6,
+      "median": 72.5,
+      "geomean": 66.4,
+      "p25": 29.0,
+      "p75": 145.8,
+      "ci_low": 16.5,
+      "ci_high": 272.0
+    },
+    {
+      "group": "Propionibacteriaceae",
+      "n_papers": 6,
+      "n_values": 8,
+      "median": 71.8,
+      "geomean": 98.4,
+      "p25": 49.0,
+      "p75": 106.0,
+      "ci_low": 34.9,
+      "ci_high": 736.2
+    },
+    {
+      "group": "Enterococcaceae",
+      "n_papers": 41,
+      "n_values": 51,
+      "median": 71.0,
+      "geomean": 84.3,
+      "p25": 50.0,
+      "p75": 155.0,
+      "ci_low": 60.0,
+      "ci_high": 110.0
+    },
+    {
+      "group": "Mycobacteriaceae",
+      "n_papers": 14,
+      "n_values": 19,
+      "median": 59.9,
+      "geomean": 43.0,
+      "p25": 29.5,
+      "p75": 98.9,
+      "ci_low": 26.4,
+      "ci_high": 100.0
+    },
+    {
+      "group": "Lysobacteraceae",
+      "n_papers": 28,
+      "n_values": 36,
+      "median": 55.7,
+      "geomean": 68.7,
+      "p25": 39.5,
+      "p75": 129.8,
+      "ci_low": 41.8,
+      "ci_high": 100.0
+    },
+    {
+      "group": "Rhizobiaceae",
+      "n_papers": 6,
+      "n_values": 9,
+      "median": 53.5,
+      "geomean": 43.2,
+      "p25": 12.8,
+      "p75": 84.9,
+      "ci_low": 7.3,
+      "ci_high": 377.8
+    },
+    {
+      "group": "Listeriaceae",
+      "n_papers": 6,
+      "n_values": 8,
+      "median": 26.6,
+      "geomean": 22.7,
+      "p25": 16.8,
+      "p75": 37.1,
+      "ci_low": 8.0,
+      "ci_high": 106.0
+    },
+    {
+      "group": "Synechococcaceae",
+      "n_papers": 5,
+      "n_values": 7,
+      "median": 20.5,
+      "geomean": 18.7,
+      "p25": 11.0,
+      "p75": 32.0,
+      "ci_low": 1.0,
+      "ci_high": 315.0
+    }
+  ],
+  "ictv_family": [
+    {
+      "group": "Drexlerviridae",
+      "n_papers": 30,
+      "n_values": 42,
+      "median": 118.7,
+      "geomean": 122.0,
+      "p25": 69.4,
+      "p75": 258.2,
+      "ci_low": 78.5,
+      "ci_high": 196.2
+    },
+    {
+      "group": "Straboviridae",
+      "n_papers": 44,
+      "n_values": 64,
+      "median": 117.5,
+      "geomean": 127.6,
+      "p25": 57.8,
+      "p75": 269.0,
+      "ci_low": 81.0,
+      "ci_high": 165.0
+    },
+    {
+      "group": "Casjensviridae",
+      "n_papers": 9,
+      "n_values": 20,
+      "median": 110.5,
+      "geomean": 94.3,
+      "p25": 32.5,
+      "p75": 234.0,
+      "ci_low": 26.0,
+      "ci_high": 286.0
+    },
+    {
+      "group": "Microviridae",
+      "n_papers": 4,
+      "n_values": 12,
+      "median": 109.5,
+      "geomean": 84.8,
+      "p25": 32.0,
+      "p75": 302.2,
+      "ci_low": null,
+      "ci_high": null
+    },
+    {
+      "group": "Schitoviridae",
+      "n_papers": 14,
+      "n_values": 19,
+      "median": 107.5,
+      "geomean": 127.9,
+      "p25": 81.8,
+      "p75": 207.0,
+      "ci_low": 83.2,
+      "ci_high": 215.0
+    },
+    {
+      "group": "Demerecviridae",
+      "n_papers": 16,
+      "n_values": 21,
+      "median": 104.5,
+      "geomean": 90.0,
+      "p25": 49.5,
+      "p75": 170.5,
+      "ci_low": 52.0,
+      "ci_high": 189.0
+    },
+    {
+      "group": "Autographiviridae",
+      "n_papers": 75,
+      "n_values": 123,
+      "median": 100.0,
+      "geomean": 94.1,
+      "p25": 49.5,
+      "p75": 175.8,
+      "ci_low": 76.8,
+      "ci_high": 134.5
+    },
+    {
+      "group": "Mesyanzhinovviridae",
+      "n_papers": 8,
+      "n_values": 8,
+      "median": 99.5,
+      "geomean": 85.3,
+      "p25": 36.7,
+      "p75": 153.5,
+      "ci_low": 17.2,
+      "ci_high": 173.0
+    },
+    {
+      "group": "Rountreeviridae",
+      "n_papers": 7,
+      "n_values": 9,
+      "median": 91.0,
+      "geomean": 61.5,
+      "p25": 26.7,
+      "p75": 145.0,
+      "ci_low": 23.0,
+      "ci_high": 167.0
+    },
+    {
+      "group": "Herelleviridae",
+      "n_papers": 24,
+      "n_values": 36,
+      "median": 82.5,
+      "geomean": 76.1,
+      "p25": 39.6,
+      "p75": 158.0,
+      "ci_low": 50.0,
+      "ci_high": 138.5
+    },
+    {
+      "group": "Ackermannviridae",
+      "n_papers": 15,
+      "n_values": 21,
+      "median": 73.0,
+      "geomean": 68.6,
+      "p25": 48.5,
+      "p75": 140.0,
+      "ci_low": 40.0,
+      "ci_high": 143.0
+    },
+    {
+      "group": "Zobellviridae",
+      "n_papers": 3,
+      "n_values": 3,
+      "median": 64.0,
+      "geomean": 66.0,
+      "p25": 54.5,
+      "p75": 82.0,
+      "ci_low": null,
+      "ci_high": null
+    },
+    {
+      "group": "Inoviridae",
+      "n_papers": 4,
+      "n_values": 11,
+      "median": 60.2,
+      "geomean": 56.3,
+      "p25": 42.6,
+      "p75": 120.2,
+      "ci_low": null,
+      "ci_high": null
+    },
+    {
+      "group": "Cystoviridae",
+      "n_papers": 3,
+      "n_values": 3,
+      "median": 60.0,
+      "geomean": 55.1,
+      "p25": 51.5,
+      "p75": 62.5,
+      "ci_low": null,
+      "ci_high": null
+    },
+    {
+      "group": "Chaseviridae",
+      "n_papers": 6,
+      "n_values": 19,
+      "median": 55.5,
+      "geomean": 61.4,
+      "p25": 46.2,
+      "p75": 89.5,
+      "ci_low": 30.6,
+      "ci_high": 165.0
+    },
+    {
+      "group": "Tectiviridae",
+      "n_papers": 3,
+      "n_values": 3,
+      "median": 23.0,
+      "geomean": 30.6,
+      "p25": 14.5,
+      "p75": 115.0,
+      "ci_low": null,
+      "ci_high": null
+    }
+  ],
+  "morphotype": [
+    {
+      "group": "myovirus",
+      "n_papers": 323,
+      "n_values": 483,
+      "median": 110.0,
+      "geomean": 94.2,
+      "p25": 52.0,
+      "p75": 174.0,
+      "ci_low": 100.0,
+      "ci_high": 120.0
+    },
+    {
+      "group": "microvirus (ssDNA)",
+      "n_papers": 4,
+      "n_values": 12,
+      "median": 109.5,
+      "geomean": 84.8,
+      "p25": 32.0,
+      "p75": 302.2,
+      "ci_low": null,
+      "ci_high": null
+    },
+    {
+      "group": "podovirus",
+      "n_papers": 183,
+      "n_values": 260,
+      "median": 100.0,
+      "geomean": 86.8,
+      "p25": 49.5,
+      "p75": 151.8,
+      "ci_low": 85.0,
+      "ci_high": 112.5
+    },
+    {
+      "group": "siphovirus",
+      "n_papers": 315,
+      "n_values": 512,
+      "median": 87.0,
+      "geomean": 85.8,
+      "p25": 42.9,
+      "p75": 174.5,
+      "ci_low": 76.0,
+      "ci_high": 100.0
+    },
+    {
+      "group": "inovirus (filamentous)",
+      "n_papers": 4,
+      "n_values": 11,
+      "median": 60.2,
+      "geomean": 56.3,
+      "p25": 42.6,
+      "p75": 120.2,
+      "ci_low": null,
+      "ci_high": null
+    },
+    {
+      "group": "tectivirus",
+      "n_papers": 4,
+      "n_values": 4,
+      "median": 27.0,
+      "geomean": 30.7,
+      "p25": 18.8,
+      "p75": 75.0,
+      "ci_low": null,
+      "ci_high": null
+    }
+  ],
+  "crosstab_host_x_morphotype": [
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "myovirus",
+      "n_values": 197,
+      "n_papers": 127,
+      "median_burst": 105.0
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "siphovirus",
+      "n_values": 186,
+      "n_papers": 117,
+      "median_burst": 104.5
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "podovirus",
+      "n_values": 88,
+      "n_papers": 61,
+      "median_burst": 96.5
+    },
+    {
+      "host_family": "Pseudomonadaceae",
+      "phage_group": "myovirus",
+      "n_values": 73,
+      "n_papers": 43,
+      "median_burst": 70.0
+    },
+    {
+      "host_family": "Pseudomonadaceae",
+      "phage_group": "podovirus",
+      "n_values": 54,
+      "n_papers": 30,
+      "median_burst": 121.8
+    },
+    {
+      "host_family": "Vibrionaceae",
+      "phage_group": "siphovirus",
+      "n_values": 42,
+      "n_papers": 25,
+      "median_burst": 108.0
+    },
+    {
+      "host_family": "Pseudomonadaceae",
+      "phage_group": "siphovirus",
+      "n_values": 36,
+      "n_papers": 21,
+      "median_burst": 74.0
+    },
+    {
+      "host_family": "Enterococcaceae",
+      "phage_group": "siphovirus",
+      "n_values": 36,
+      "n_papers": 30,
+      "median_burst": 70.0
+    },
+    {
+      "host_family": "Moraxellaceae",
+      "phage_group": "myovirus",
+      "n_values": 36,
+      "n_papers": 30,
+      "median_burst": 161.0
+    },
+    {
+      "host_family": "Moraxellaceae",
+      "phage_group": "siphovirus",
+      "n_values": 32,
+      "n_papers": 9,
+      "median_burst": 192.5
+    },
+    {
+      "host_family": "Roseobacteraceae",
+      "phage_group": "siphovirus",
+      "n_values": 32,
+      "n_papers": 6,
+      "median_burst": 98.0
+    },
+    {
+      "host_family": "Staphylococcaceae",
+      "phage_group": "myovirus",
+      "n_values": 30,
+      "n_papers": 19,
+      "median_burst": 53.5
+    },
+    {
+      "host_family": "Staphylococcaceae",
+      "phage_group": "siphovirus",
+      "n_values": 26,
+      "n_papers": 17,
+      "median_burst": 35.7
+    },
+    {
+      "host_family": "Vibrionaceae",
+      "phage_group": "myovirus",
+      "n_values": 25,
+      "n_papers": 23,
+      "median_burst": 118.0
+    },
+    {
+      "host_family": "Moraxellaceae",
+      "phage_group": "podovirus",
+      "n_values": 21,
+      "n_papers": 18,
+      "median_burst": 116.0
+    },
+    {
+      "host_family": "Aeromonadaceae",
+      "phage_group": "myovirus",
+      "n_values": 20,
+      "n_papers": 14,
+      "median_burst": 180.0
+    },
+    {
+      "host_family": "Staphylococcaceae",
+      "phage_group": "podovirus",
+      "n_values": 18,
+      "n_papers": 15,
+      "median_burst": 99.2
+    },
+    {
+      "host_family": "Streptococcaceae",
+      "phage_group": "siphovirus",
+      "n_values": 17,
+      "n_papers": 9,
+      "median_burst": 80.0
+    },
+    {
+      "host_family": "Vibrionaceae",
+      "phage_group": "podovirus",
+      "n_values": 17,
+      "n_papers": 14,
+      "median_burst": 106.0
+    },
+    {
+      "host_family": "Lysobacteraceae",
+      "phage_group": "siphovirus",
+      "n_values": 15,
+      "n_papers": 13,
+      "median_burst": 62.0
+    },
+    {
+      "host_family": "Bacillaceae",
+      "phage_group": "myovirus",
+      "n_values": 15,
+      "n_papers": 11,
+      "median_burst": 113.1
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "levivirus (ssRNA)",
+      "n_values": 11,
+      "n_papers": 1,
+      "median_burst": 603.0
+    },
+    {
+      "host_family": "Lysobacteraceae",
+      "phage_group": "myovirus",
+      "n_values": 11,
+      "n_papers": 6,
+      "median_burst": 30.0
+    },
+    {
+      "host_family": "Mycobacteriaceae",
+      "phage_group": "siphovirus",
+      "n_values": 10,
+      "n_papers": 8,
+      "median_burst": 62.0
+    },
+    {
+      "host_family": "Pectobacteriaceae",
+      "phage_group": "myovirus",
+      "n_values": 9,
+      "n_papers": 5,
+      "median_burst": 102.0
+    },
+    {
+      "host_family": "Hafniaceae",
+      "phage_group": "myovirus",
+      "n_values": 8,
+      "n_papers": 3,
+      "median_burst": 2069.0
+    },
+    {
+      "host_family": "Burkholderiaceae",
+      "phage_group": "myovirus",
+      "n_values": 8,
+      "n_papers": 7,
+      "median_burst": 65.5
+    },
+    {
+      "host_family": "Propionibacteriaceae",
+      "phage_group": "siphovirus",
+      "n_values": 8,
+      "n_papers": 6,
+      "median_burst": 64.5
+    },
+    {
+      "host_family": "Campylobacteraceae",
+      "phage_group": "myovirus",
+      "n_values": 7,
+      "n_papers": 4,
+      "median_burst": 9.0
+    },
+    {
+      "host_family": "Flavobacteriaceae",
+      "phage_group": "microvirus (ssDNA)",
+      "n_values": 7,
+      "n_papers": 1,
+      "median_burst": 39.0
+    },
+    {
+      "host_family": "Burkholderiaceae",
+      "phage_group": "podovirus",
+      "n_values": 7,
+      "n_papers": 4,
+      "median_burst": 177.0
+    },
+    {
+      "host_family": "Pseudomonadaceae",
+      "phage_group": "inovirus (filamentous)",
+      "n_values": 7,
+      "n_papers": 1,
+      "median_burst": 67.0
+    },
+    {
+      "host_family": "Erwiniaceae",
+      "phage_group": "myovirus",
+      "n_values": 7,
+      "n_papers": 4,
+      "median_burst": 70.0
+    },
+    {
+      "host_family": "Bacillaceae",
+      "phage_group": "siphovirus",
+      "n_values": 7,
+      "n_papers": 4,
+      "median_burst": 80.0
+    },
+    {
+      "host_family": "Listeriaceae",
+      "phage_group": "siphovirus",
+      "n_values": 6,
+      "n_papers": 4,
+      "median_burst": 26.6
+    },
+    {
+      "host_family": "Streptococcaceae",
+      "phage_group": "podovirus",
+      "n_values": 6,
+      "n_papers": 4,
+      "median_burst": 107.0
+    },
+    {
+      "host_family": "Aeromonadaceae",
+      "phage_group": "podovirus",
+      "n_values": 6,
+      "n_papers": 5,
+      "median_burst": 80.5
+    },
+    {
+      "host_family": "Yersiniaceae",
+      "phage_group": "myovirus",
+      "n_values": 6,
+      "n_papers": 3,
+      "median_burst": 82.5
+    },
+    {
+      "host_family": "Enterococcaceae",
+      "phage_group": "myovirus",
+      "n_values": 6,
+      "n_papers": 6,
+      "median_burst": 244.5
+    },
+    {
+      "host_family": "Microcystaceae",
+      "phage_group": "myovirus",
+      "n_values": 6,
+      "n_papers": 2,
+      "median_burst": 103.5
+    },
+    {
+      "host_family": "Aeromonadaceae",
+      "phage_group": "siphovirus",
+      "n_values": 5,
+      "n_papers": 4,
+      "median_burst": 32.0
+    },
+    {
+      "host_family": "Yersiniaceae",
+      "phage_group": "podovirus",
+      "n_values": 5,
+      "n_papers": 2,
+      "median_burst": 72.0
+    },
+    {
+      "host_family": "Lysobacteraceae",
+      "phage_group": "podovirus",
+      "n_values": 5,
+      "n_papers": 5,
+      "median_burst": 45.0
+    },
+    {
+      "host_family": "Alcaligenaceae",
+      "phage_group": "siphovirus",
+      "n_values": 5,
+      "n_papers": 5,
+      "median_burst": 107.0
+    },
+    {
+      "host_family": "Oscillospiraceae",
+      "phage_group": "siphovirus",
+      "n_values": 4,
+      "n_papers": 1,
+      "median_burst": 38.0
+    },
+    {
+      "host_family": "Morganellaceae",
+      "phage_group": "siphovirus",
+      "n_values": 4,
+      "n_papers": 4,
+      "median_burst": 129.0
+    },
+    {
+      "host_family": "Morganellaceae",
+      "phage_group": "podovirus",
+      "n_values": 4,
+      "n_papers": 3,
+      "median_burst": 29.5
+    },
+    {
+      "host_family": "Clostridiaceae",
+      "phage_group": "siphovirus",
+      "n_values": 4,
+      "n_papers": 4,
+      "median_burst": 39.4
+    },
+    {
+      "host_family": "Alcaligenaceae",
+      "phage_group": "podovirus",
+      "n_values": 4,
+      "n_papers": 3,
+      "median_burst": 190.0
+    },
+    {
+      "host_family": "Microcystaceae",
+      "phage_group": "siphovirus",
+      "n_values": 4,
+      "n_papers": 1,
+      "median_burst": 57.0
+    },
+    {
+      "host_family": "Streptomycetaceae",
+      "phage_group": "siphovirus",
+      "n_values": 3,
+      "n_papers": 2,
+      "median_burst": 17.0
+    },
+    {
+      "host_family": "Rhizobiaceae",
+      "phage_group": "siphovirus",
+      "n_values": 3,
+      "n_papers": 2,
+      "median_burst": 85.0
+    },
+    {
+      "host_family": "Rhizobiaceae",
+      "phage_group": "microvirus (ssDNA)",
+      "n_values": 3,
+      "n_papers": 1,
+      "median_burst": 669.0
+    },
+    {
+      "host_family": "Microbacteriaceae",
+      "phage_group": "siphovirus",
+      "n_values": 3,
+      "n_papers": 1,
+      "median_burst": 69.0
+    },
+    {
+      "host_family": "Synechococcaceae",
+      "phage_group": "myovirus",
+      "n_values": 3,
+      "n_papers": 2,
+      "median_burst": 30.0
+    },
+    {
+      "host_family": "Chromatiaceae",
+      "phage_group": "myovirus",
+      "n_values": 3,
+      "n_papers": 2,
+      "median_burst": 162.0
+    },
+    {
+      "host_family": "Sphingomonadaceae",
+      "phage_group": "siphovirus",
+      "n_values": 3,
+      "n_papers": 2,
+      "median_burst": 30.0
+    },
+    {
+      "host_family": "Alcaligenaceae",
+      "phage_group": "myovirus",
+      "n_values": 3,
+      "n_papers": 2,
+      "median_burst": 51.0
+    }
+  ],
+  "crosstab_host_x_ictv": [
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "Straboviridae",
+      "n_values": 49,
+      "n_papers": 31,
+      "median_burst": 100.0
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "Autographiviridae",
+      "n_values": 44,
+      "n_papers": 30,
+      "median_burst": 83.5
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "Drexlerviridae",
+      "n_values": 40,
+      "n_papers": 28,
+      "median_burst": 134.5
+    },
+    {
+      "host_family": "Moraxellaceae",
+      "phage_group": "Autographiviridae",
+      "n_values": 38,
+      "n_papers": 14,
+      "median_burst": 164.5
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "Demerecviridae",
+      "n_values": 21,
+      "n_papers": 16,
+      "median_burst": 82.0
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "Ackermannviridae",
+      "n_values": 20,
+      "n_papers": 14,
+      "median_burst": 97.0
+    },
+    {
+      "host_family": "Staphylococcaceae",
+      "phage_group": "Herelleviridae",
+      "n_values": 20,
+      "n_papers": 14,
+      "median_burst": 82.5
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "Casjensviridae",
+      "n_values": 15,
+      "n_papers": 5,
+      "median_burst": 35.0
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "Chaseviridae",
+      "n_values": 15,
+      "n_papers": 3,
+      "median_burst": 55.0
+    },
+    {
+      "host_family": "Pseudomonadaceae",
+      "phage_group": "Autographiviridae",
+      "n_values": 13,
+      "n_papers": 9,
+      "median_burst": 103.0
+    },
+    {
+      "host_family": "Vibrionaceae",
+      "phage_group": "Autographiviridae",
+      "n_values": 11,
+      "n_papers": 10,
+      "median_burst": 115.0
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "Leviviridae",
+      "n_values": 11,
+      "n_papers": 1,
+      "median_burst": 603.0
+    },
+    {
+      "host_family": "Flavobacteriaceae",
+      "phage_group": "Microviridae",
+      "n_values": 7,
+      "n_papers": 1,
+      "median_burst": 39.0
+    },
+    {
+      "host_family": "Pseudomonadaceae",
+      "phage_group": "Mesyanzhinovviridae",
+      "n_values": 7,
+      "n_papers": 7,
+      "median_burst": 104.0
+    },
+    {
+      "host_family": "Pseudomonadaceae",
+      "phage_group": "Inoviridae",
+      "n_values": 7,
+      "n_papers": 1,
+      "median_burst": 67.0
+    },
+    {
+      "host_family": "Staphylococcaceae",
+      "phage_group": "Rountreeviridae",
+      "n_values": 7,
+      "n_papers": 6,
+      "median_burst": 30.7
+    },
+    {
+      "host_family": "Enterococcaceae",
+      "phage_group": "Herelleviridae",
+      "n_values": 7,
+      "n_papers": 4,
+      "median_burst": 60.0
+    },
+    {
+      "host_family": "Moraxellaceae",
+      "phage_group": "Straboviridae",
+      "n_values": 6,
+      "n_papers": 4,
+      "median_burst": 237.5
+    },
+    {
+      "host_family": "Vibrionaceae",
+      "phage_group": "Straboviridae",
+      "n_values": 5,
+      "n_papers": 5,
+      "median_burst": 260.0
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "Schitoviridae",
+      "n_values": 5,
+      "n_papers": 4,
+      "median_burst": 106.0
+    },
+    {
+      "host_family": "Bacillaceae",
+      "phage_group": "Herelleviridae",
+      "n_values": 5,
+      "n_papers": 4,
+      "median_burst": 40.0
+    },
+    {
+      "host_family": "Hafniaceae",
+      "phage_group": "Autographiviridae",
+      "n_values": 4,
+      "n_papers": 1,
+      "median_burst": 9448.5
+    },
+    {
+      "host_family": "Burkholderiaceae",
+      "phage_group": "Schitoviridae",
+      "n_values": 4,
+      "n_papers": 1,
+      "median_burst": 215.0
+    },
+    {
+      "host_family": "Aeromonadaceae",
+      "phage_group": "Autographiviridae",
+      "n_values": 4,
+      "n_papers": 3,
+      "median_burst": 45.0
+    },
+    {
+      "host_family": "Pseudomonadaceae",
+      "phage_group": "Schitoviridae",
+      "n_values": 4,
+      "n_papers": 4,
+      "median_burst": 279.0
+    },
+    {
+      "host_family": "Rhizobiaceae",
+      "phage_group": "Microviridae",
+      "n_values": 3,
+      "n_papers": 1,
+      "median_burst": 669.0
+    },
+    {
+      "host_family": "Aeromonadaceae",
+      "phage_group": "Straboviridae",
+      "n_values": 3,
+      "n_papers": 3,
+      "median_burst": 50.0
+    },
+    {
+      "host_family": "Morganellaceae",
+      "phage_group": "Autographiviridae",
+      "n_values": 3,
+      "n_papers": 3,
+      "median_burst": 13.0
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "Herelleviridae",
+      "n_values": 3,
+      "n_papers": 1,
+      "median_burst": 60.0
+    },
+    {
+      "host_family": "Erwiniaceae",
+      "phage_group": "Autographiviridae",
+      "n_values": 3,
+      "n_papers": 2,
+      "median_burst": 76.8
+    },
+    {
+      "host_family": "Rhizobiaceae",
+      "phage_group": "Schitoviridae",
+      "n_values": 2,
+      "n_papers": 2,
+      "median_burst": 53.5
+    },
+    {
+      "host_family": "Streptococcaceae",
+      "phage_group": "Rountreeviridae",
+      "n_values": 2,
+      "n_papers": 1,
+      "median_burst": 282.9
+    },
+    {
+      "host_family": "Shewanellaceae",
+      "phage_group": "Schitoviridae",
+      "n_values": 2,
+      "n_papers": 1,
+      "median_burst": 24.0
+    },
+    {
+      "host_family": "Hafniaceae",
+      "phage_group": "Chaseviridae",
+      "n_values": 2,
+      "n_papers": 1,
+      "median_burst": 53.0
+    },
+    {
+      "host_family": "Vibrionaceae",
+      "phage_group": "Schitoviridae",
+      "n_values": 2,
+      "n_papers": 2,
+      "median_burst": 107.5
+    },
+    {
+      "host_family": "Aeromonadaceae",
+      "phage_group": "Peduoviridae",
+      "n_values": 2,
+      "n_papers": 2,
+      "median_burst": 295.5
+    },
+    {
+      "host_family": "Enterobacteriaceae",
+      "phage_group": "Zobellviridae",
+      "n_values": 2,
+      "n_papers": 2,
+      "median_burst": 82.0
+    },
+    {
+      "host_family": "Pseudomonadaceae",
+      "phage_group": "Cystoviridae",
+      "n_values": 2,
+      "n_papers": 2,
+      "median_burst": 62.5
+    },
+    {
+      "host_family": "Lysobacteraceae",
+      "phage_group": "Inoviridae",
+      "n_values": 2,
+      "n_papers": 1,
+      "median_burst": 53.5
+    },
+    {
+      "host_family": "Roseobacteraceae",
+      "phage_group": "Casjensviridae",
+      "n_values": 2,
+      "n_papers": 1,
+      "median_burst": 89.5
+    }
+  ]
+}
