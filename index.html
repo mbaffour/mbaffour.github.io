@@ -227,6 +227,42 @@
 }
     </script>
   <link rel="stylesheet" href="assets/css/search.css">
+<style>
+/* Add quick navigation without replacing the original homepage actions. */
+body.stage .quick-pill{display:flex;align-items:center;gap:2px;border-inline:1px solid #594829;padding:0 4px;white-space:nowrap}
+body.stage .quick-pill a{padding:0 13px}
+body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
+.quick-tight{display:none}
+#prologue .lx-start{margin:0 auto clamp(3rem,7vw,6rem);max-width:1160px}
+.lx-starthead{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.35rem}
+.lx-starthead h2{font:500 clamp(2.1rem,4vw,3.6rem)/1.05 var(--serif);color:var(--ink);margin:0}
+.lx-starthead p{font:500 .72rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0}
+.lx-startgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lx-path{display:flex;flex-direction:column;gap:.6rem;padding:1.25rem 1.35rem;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:14px;text-decoration:none;background:color-mix(in srgb,var(--ink) 3%,transparent);border-top:3px solid var(--path)}
+.lx-path:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent);text-decoration:none}
+.lx-path small{font:600 .7rem/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.lx-path strong{font:600 1.6rem/1.12 var(--serif)}
+.lx-path span{font-size:.94rem;line-height:1.5}
+.lx-path .lx-more{margin-top:auto;text-decoration:underline;text-underline-offset:4px;font-weight:600;padding-top:.3rem}
+.lx-path:focus-visible,.stage-hero .stage-proof a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+@media(max-width:760px){
+ body.stage .quick-pill .quick-wide{display:none}
+ body.stage .quick-pill .quick-tight{display:inline}
+ body.stage .quick-pill a{padding-inline:8px;letter-spacing:.055em}
+ body.stage .pill .pill-word{display:inline}
+ body.stage .pill :is(.pill-btn,.pill-mark){padding-inline:9px}
+ body.stage .pill .pill-mark{gap:4px}
+ .lx-starthead{display:block}
+ .lx-starthead p{margin-bottom:.5rem}
+ .lx-startgrid{grid-template-columns:1fr}
+}
+@media(max-width:340px){body.stage .pill{gap:1px}body.stage .pill .pill-btn{padding-inline:6px}}
+@media(max-width:760px){
+ body.stage .nav-links.menu{justify-content:flex-start;overscroll-behavior:contain}
+}
+
+</style>
 </head>
 <body class="stage">
     <!-- Preloader (stage.js). Hidden by CSS after a few seconds if scripts never run. -->
@@ -252,6 +288,12 @@
             <svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,4 25,9.5 25,19.5 16,25 7,19.5 7,9.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="25" x2="16" y2="29" stroke="currentColor" stroke-width="2"/></svg>
             <span>MBA</span>
         </a>
+        <nav class="quick-pill" aria-label="Quick navigation">
+            <a class="pill-btn quick-wide" href="#research">Research</a>
+            <a class="pill-btn" href="#publications">Papers</a>
+            <a class="pill-btn" href="#tools"><span class="quick-wide">Software</span><span class="quick-tight">Tools</span></a>
+            <a class="pill-btn quick-wide" href="#contact">Contact</a>
+        </nav>
         <button class="pill-btn nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
             <span class="pill-lines" aria-hidden="true"><i></i><i></i></span><span class="pill-word">Menu</span>
         </button>
@@ -311,6 +353,14 @@
          Underlined phrases carry a small picture; hovering or focusing one shows
          it larger (stage.js). The proof points and availability live here now. -->
     <section class="prologue paper" id="prologue" aria-label="Introduction">
+        <nav class="lx-start" aria-labelledby="lx-start-heading">
+            <div class="lx-starthead"><p>01 / Start here</p><h2 id="lx-start-heading">What brought you here?</h2></div>
+            <div class="lx-startgrid">
+                <a class="lx-path" style="--path:#b94746" href="#publications"><small>01 / Research</small><strong>Read the papers</strong><span>My co-first-author N4 paper, publications, and preprints.</span><span class="lx-more">Publications ↗</span></a>
+                <a class="lx-path" style="--path:#b88616" href="#tools"><small>02 / Software</small><strong>Find a tool</strong><span>Explore FigureLab and open research software.</span><span class="lx-more">Research software ↗</span></a>
+                <a class="lx-path" style="--path:#397c51" href="#contact"><small>03 / Contact</small><strong>Get in touch</strong><span>For research collaborations, roles, or questions about the tools.</span><span class="lx-more">Contact ↗</span></a>
+            </div>
+        </nav>
         <div class="pro-row">
             <p class="lbl">( Adsorption )</p>
             <p class="pro-text">I&rsquo;m Michael, a phage biologist in the
