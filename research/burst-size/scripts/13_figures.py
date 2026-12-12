@@ -390,11 +390,25 @@ def main(out, figdir):
         {"key": lambda r: r["morphotype"], "min": 4, "title": "Burst size by phage morphotype"},
         {"key": lambda r: r["lifestyle"], "min": 5, "title": "Burst size by phage lifestyle (as stated in the paper)"}],
         ref)
+    # viral family, same rule as 16_family_analysis.py: the family of the phage's own GenBank genome
+    # (data/genomic_family_by_row.csv, scripts 21-22), else the authors' label if still a current ICTV family
     abolished = {"siphoviridae", "myoviridae", "podoviridae"}
-    log["ictv"] = fig_strip(lab, figdir, "07_phage_family_ictv.png",
-                            lambda r: r["phage_family"].capitalize() if r["phage_family"] not in abolished else "",
-                            "Burst size by phage family (current ICTV families)", 6, ref,
-                            note=NOTE + " Abolished morphology families (Sipho-/Myo-/Podoviridae) are in the morphotype figure.")
+    gen = {int(g["row_index"]): g["genomic_family"]
+           for g in csv.DictReader(open(out / "genomic_family_by_row.csv", encoding="utf-8"))}
+    lmap = {m["paper_label"].lower(): m["current_ictv_taxon"]
+            for m in csv.DictReader(open(out / "ictv_label_map.csv", encoding="utf-8"))}
+    rowno = {id(r): i for i, r in enumerate(rows)}
+    def viral_family(r):
+        g = gen.get(rowno[id(r)], "")
+        if g and g != "unclassified":
+            return g
+        f = r["phage_family"].strip().lower()
+        cur = "" if f in abolished else lmap.get(f, "")
+        return cur if cur.endswith("viridae") else ""
+    log["ictv"] = fig_strip(lab, figdir, "07_phage_family_ictv.png", viral_family,
+                            "Burst size by viral family (ICTV, from the phage genome)", 6, ref,
+                            note=NOTE + " Family = the phage's own GenBank genome in NCBI Taxonomy, else the authors'"
+                                        " current ICTV family. Abolished Sipho-/Myo-/Podoviridae are in the morphotype figure.")
     fig_lab_vs_natural(rows, anchors, figdir)
     fig_heatmap(lab, figdir, lambda r: r["host_family"], "All summary metrics by host family", "09_metrics_by_family.png")
     fig_heatmap(lab, figdir, lambda r: r["host_genus"], "All summary metrics by host genus", "10_metrics_by_genus.png")

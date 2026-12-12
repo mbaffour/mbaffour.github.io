@@ -336,9 +336,10 @@
         <div class="imgwrap"><img loading="lazy" src="figures/06_phage_morphotype_lifestyle.png" alt="Burst size by phage morphotype and lifestyle"></div>
       </figure>
       <figure class="card">
-        <div class="meta"><div class="q">Viral family (genome-based)</div><h3>By current ICTV viral family</h3>
-          <figcaption>Families with ≥6 papers. Split by host family in the next section.</figcaption></div>
-        <div class="imgwrap"><img loading="lazy" src="figures/07_phage_family_ictv.png" alt="Burst size by current ICTV phage family"></div>
+        <div class="meta"><div class="q">Viral family (genome-based)</div><h3>By ICTV viral family, from the phage genome</h3>
+          <figcaption>Families with ≥6 papers. Family = the phage's own GenBank genome in NCBI Taxonomy, else the
+            authors' current ICTV family. Split by host family in the next section.</figcaption></div>
+        <div class="imgwrap"><img loading="lazy" src="figures/07_phage_family_ictv.png" alt="Burst size by genome-based ICTV viral family"></div>
       </figure>
     </div>
   </section>
@@ -442,24 +443,27 @@
   </section>
 
   <section class="band" id="families">
-    <div class="sechead"><h2>Host family × viral family</h2><span class="count">1 figure · 3 tables</span></div>
+    <div class="sechead"><h2>Host family × viral family</h2><span class="count">1 figure · 4 tables</span></div>
     <p class="secsub">Two taxonomies side by side: the <b>bacterial family of the host</b> (NCBI Taxonomy) and the
-      <b>viral family of the phage</b> by genetics, meaning the current ICTV families defined by genome phylogeny.
-      Crossing them shows how much each moves burst size with the other held fixed. The paper is the unit in every
-      cell.</p>
+      <b>viral family of the phage</b> by genetics: the ICTV family of the phage's own GenBank genome, looked up in
+      NCBI Taxonomy. Crossing them shows how much each moves burst size with the other held fixed. The paper is the
+      unit in every cell.</p>
 
     <div class="note warn"><!--BEGIN:fam-caveat--><h3>How viral family was assigned &mdash; read before using these numbers</h3>
         <ul>
-          <li><b>Genome-based families only.</b> The current ICTV families (e.g. <em>Straboviridae</em> = T4-like,
-            <em>Autographiviridae</em> = T7-like) are defined by genome phylogeny. 432 lab
-            values from 273 papers carry one, and only those are used here.</li>
-          <li><b>Morphology labels are excluded.</b> 767 values are labelled only
-            <em>Myo-/Sipho-/Podoviridae</em>. The ICTV abolished these in 2022: they describe tail shape, and a
-            &ldquo;siphovirus&rdquo; can belong to dozens of unrelated genomic families.</li>
-          <li><b>Named in the paper, not derived from the genome here.</b> The family is the current family name the
-            article mentions most. It is not matched to a GenBank accession, and it appears in the burst-size
-            sentence itself for only 3 of 145 labelled rows in the review sheet. Treat viral family
-            as the field that most needs human checking.</li>
+          <li><b>From the phage's own genome.</b> Every GenBank/ENA/DDBJ accession in each paper's full text was looked
+            up in NCBI, whose taxonomy follows the ICTV (release MSL41). The paper's own deposited genome was told
+            apart from reference genomes by its sentence (&ldquo;deposited under accession&hellip;&rdquo; vs
+            &ldquo;closest to&hellip;&rdquo;) and matched to the phage by name. <b>463 lab
+            values from 341 papers</b> get their family this way.</li>
+          <li><b>Otherwise, the authors' family.</b> 194 values from
+            118 papers use the family the paper names, if it is still a current ICTV
+            family. Those families are defined by genome comparison too, but these are not checked per phage here.</li>
+          <li><b>Morphology labels are not families.</b> 767 values carry only
+            <em>Myo-/Sipho-/Podoviridae</em>, which the ICTV abolished in 2022 (tail shape, not relatedness).
+            <b>246 of them now get a real family from their genome.</b></li>
+          <li><b>Not every genome has a family yet.</b> 456 linked genomes are in class
+            <em>Caudoviricetes</em> with no family assigned by ICTV, so they stay out of the family tables.</li>
           <li><b>Host family is solid.</b> It comes from NCBI Taxonomy of the stated host genus (all 79 genera
             resolve).</li>
         </ul><!--END:fam-caveat--></div>
@@ -471,9 +475,9 @@
             family&rsquo;s overall median and paper count. A cell is shown when at least 2 papers contribute; bold
             cells have 5 or more. Read along a row to see viral family with the host fixed, and down a column to see
             the host with the viral family fixed.</figcaption>
-          <ul class="findings"><!--BEGIN:fam-findings--><li><b>Genomic families separate what tail shape lumps together.</b> On one host, Enterobacteriaceae, viral families range from <b>32</b> (<em>Casjensviridae</em>) to <b>132</b> (<em>Drexlerviridae</em>), 4.0&times;. The three morphotypes on the same host span only 100&ndash;119 (1.2&times;).</li>
-          <li><b>The same viral family still shifts with the host.</b> <em>Straboviridae</em> runs <b>260</b> on Vibrionaceae vs <b>106</b> on Enterobacteriaceae (2.5&times;); <em>Autographiviridae</em> runs <b>164</b> on Moraxellaceae vs <b>84</b> on Pseudomonadaceae (2.0&times;).</li>
-          <li><b>Both axes matter, and the data can't rank them yet.</b> With the host fixed, viral family moves the median 1.2&ndash;4.0&times; (4 hosts); with the viral family fixed, the host moves it 2.0&ndash;2.5&times; (2 families). Only cells with &ge;5 papers are compared, and there are few of them.</li><!--END:fam-findings--></ul></div>
+          <ul class="findings"><!--BEGIN:fam-findings--><li><b>Genomic families separate what tail shape lumps together.</b> On one host, Enterobacteriaceae, viral families range from <b>72</b> (<em>Casjensviridae</em>) to <b>190</b> (<em>Autoscriptoviridae</em>), 2.7&times;. The three morphotypes on the same host span only 100&ndash;119 (1.2&times;).</li>
+          <li><b>The same viral family still shifts with the host.</b> <em>Straboviridae</em> runs <b>245</b> on Moraxellaceae vs <b>96</b> on Enterobacteriaceae (2.6&times;); <em>Autoscriptoviridae</em> runs <b>190</b> on Enterobacteriaceae vs <b>114</b> on Vibrionaceae (1.7&times;).</li>
+          <li><b>Both axes matter, and the data can't rank them yet.</b> With the host fixed, viral family moves the median 1.2&ndash;3.0&times; (5 hosts); with the viral family fixed, the host moves it 1.3&ndash;2.6&times; (4 families). Only cells with &ge;5 papers are compared, and there are few of them.</li><!--END:fam-findings--></ul></div>
         <div class="imgwrap"><a class="zoom" href="figures/17_host_x_viral_family.png" target="_blank" rel="noopener" title="Open full size"><img loading="lazy" src="figures/17_host_x_viral_family.png" alt="Heatmap of median burst size by host bacterial family and genome-based viral family"></a></div>
       </figure>
     </div>
@@ -481,51 +485,99 @@
     <div class="statgrid">
       <div class="statcard">
         <h3>By viral family (genome-based ICTV)</h3>
-        <div class="scroll"><table class="stat"><thead><tr><th>Viral family</th><th>papers</th><th>median</th><th>95% CI</th><th>IQR</th></tr></thead><tbody>
-<!--BEGIN:fam-viral--><tr><td class='lab'><em>Drexlerviridae</em></td><td>30</td><td class='num hl'>119</td><td class='num'>78&ndash;196</td><td class='num'>69&ndash;258</td></tr>
-<tr><td class='lab'><em>Straboviridae</em></td><td>44</td><td class='num hl'>118</td><td class='num'>81&ndash;165</td><td class='num'>58&ndash;269</td></tr>
-<tr><td class='lab'><em>Casjensviridae</em></td><td>9</td><td class='num hl'>110</td><td class='num'>26&ndash;286</td><td class='num'>32&ndash;234</td></tr>
-<tr><td class='lab'><em>Microviridae</em></td><td>4</td><td class='num hl'>110</td><td class='num'><span title='fewer than 5 papers'>&mdash;</span></td><td class='num'>32&ndash;302</td></tr>
-<tr><td class='lab'><em>Schitoviridae</em></td><td>14</td><td class='num hl'>108</td><td class='num'>83&ndash;215</td><td class='num'>82&ndash;207</td></tr>
-<tr><td class='lab'><em>Demerecviridae</em></td><td>16</td><td class='num hl'>104</td><td class='num'>52&ndash;189</td><td class='num'>50&ndash;170</td></tr>
-<tr><td class='lab'><em>Autographiviridae</em></td><td>75</td><td class='num hl'>100</td><td class='num'>77&ndash;134</td><td class='num'>50&ndash;176</td></tr>
-<tr><td class='lab'><em>Mesyanzhinovviridae</em></td><td>8</td><td class='num hl'>100</td><td class='num'>17&ndash;173</td><td class='num'>37&ndash;154</td></tr>
-<tr><td class='lab'><em>Rountreeviridae</em></td><td>7</td><td class='num hl'>91</td><td class='num'>23&ndash;167</td><td class='num'>27&ndash;145</td></tr>
-<tr><td class='lab'><em>Herelleviridae</em></td><td>24</td><td class='num hl'>82</td><td class='num'>50&ndash;138</td><td class='num'>40&ndash;158</td></tr>
-<tr><td class='lab'><em>Ackermannviridae</em></td><td>15</td><td class='num hl'>73</td><td class='num'>40&ndash;143</td><td class='num'>48&ndash;140</td></tr>
-<tr><td class='lab'><em>Zobellviridae</em></td><td>3</td><td class='num hl'>64</td><td class='num'><span title='fewer than 5 papers'>&mdash;</span></td><td class='num'>54&ndash;82</td></tr>
-<tr><td class='lab'><em>Inoviridae</em></td><td>4</td><td class='num hl'>60</td><td class='num'><span title='fewer than 5 papers'>&mdash;</span></td><td class='num'>43&ndash;120</td></tr>
-<tr><td class='lab'><em>Cystoviridae</em></td><td>3</td><td class='num hl'>60</td><td class='num'><span title='fewer than 5 papers'>&mdash;</span></td><td class='num'>52&ndash;62</td></tr>
-<tr><td class='lab'><em>Chaseviridae</em></td><td>6</td><td class='num hl'>56</td><td class='num'>31&ndash;165</td><td class='num'>46&ndash;90</td></tr>
-<tr><td class='lab'><em>Tectiviridae</em></td><td>3</td><td class='num hl'>23</td><td class='num'><span title='fewer than 5 papers'>&mdash;</span></td><td class='num'>14&ndash;115</td></tr><!--END:fam-viral-->
+        <div class="scroll"><table class="stat"><thead><tr><th>Viral family</th><th>papers</th><th title="papers whose family comes from their own GenBank genome">genome</th><th>median</th><th>95% CI</th><th>IQR</th></tr></thead><tbody>
+<!--BEGIN:fam-viral--><tr><td class='lab'><em>Andersonviridae</em></td><td>6</td><td>6</td><td class='num hl'>194</td><td class='num'>66&ndash;393</td><td class='num'>94&ndash;296</td></tr>
+<tr><td class='lab'><em>Hirszfeldviridae</em></td><td>13</td><td>13</td><td class='num hl'>158</td><td class='num'>154&ndash;280</td><td class='num'>154&ndash;280</td></tr>
+<tr><td class='lab'><em>Casjensviridae</em></td><td>16</td><td>8</td><td class='num hl'>145</td><td class='num'>90&ndash;228</td><td class='num'>75&ndash;230</td></tr>
+<tr><td class='lab'><em>Drexlerviridae</em></td><td>51</td><td>38</td><td class='num hl'>134</td><td class='num'>110&ndash;204</td><td class='num'>78&ndash;253</td></tr>
+<tr><td class='lab'><em>Demerecviridae</em></td><td>25</td><td>14</td><td class='num hl'>134</td><td class='num'>70&ndash;161</td><td class='num'>68&ndash;232</td></tr>
+<tr><td class='lab'><em>Autoscriptoviridae</em></td><td>32</td><td>32</td><td class='num hl'>122</td><td class='num'>80&ndash;166</td><td class='num'>69&ndash;232</td></tr>
+<tr><td class='lab'><em>Sarkviridae</em></td><td>22</td><td>22</td><td class='num hl'>116</td><td class='num'>100&ndash;155</td><td class='num'>94&ndash;161</td></tr>
+<tr><td class='lab'><em>Straboviridae</em></td><td>74</td><td>50</td><td class='num hl'>111</td><td class='num'>90&ndash;140</td><td class='num'>61&ndash;202</td></tr>
+<tr><td class='lab'><em>Schitoviridae</em></td><td>27</td><td>18</td><td class='num hl'>110</td><td class='num'>80&ndash;183</td><td class='num'>80&ndash;200</td></tr>
+<tr><td class='lab'><em>Peduoviridae</em></td><td>5</td><td>4</td><td class='num hl'>108</td><td class='num'>56&ndash;483</td><td class='num'>100&ndash;120</td></tr>
+<tr><td class='lab'><em>Rountreeviridae</em></td><td>16</td><td>13</td><td class='num hl'>106</td><td class='num'>50&ndash;148</td><td class='num'>45&ndash;153</td></tr>
+<tr><td class='lab'><em>Lindbergviridae</em></td><td>13</td><td>13</td><td class='num hl'>104</td><td class='num'>80&ndash;180</td><td class='num'>80&ndash;180</td></tr>
+<tr><td class='lab'><em>Autotranscriptaviridae</em></td><td>30</td><td>30</td><td class='num hl'>100</td><td class='num'>74&ndash;116</td><td class='num'>59&ndash;148</td></tr>
+<tr><td class='lab'><em>Ackermannviridae</em></td><td>17</td><td>8</td><td class='num hl'>96</td><td class='num'>68&ndash;143</td><td class='num'>68&ndash;143</td></tr>
+<tr><td class='lab'><em>Mesyanzhinovviridae</em></td><td>9</td><td>4</td><td class='num hl'>95</td><td class='num'>17&ndash;188</td><td class='num'>43&ndash;173</td></tr>
+<tr><td class='lab'><em>Herelleviridae</em></td><td>36</td><td>21</td><td class='num hl'>94</td><td class='num'>56&ndash;138</td><td class='num'>40&ndash;168</td></tr>
+<tr><td class='lab'><em>Autonotataviridae</em></td><td>6</td><td>6</td><td class='num hl'>85</td><td class='num'>30&ndash;510</td><td class='num'>51&ndash;314</td></tr>
+<tr><td class='lab'><em>Chimalliviridae</em></td><td>7</td><td>7</td><td class='num hl'>75</td><td class='num'>35&ndash;134</td><td class='num'>47&ndash;106</td></tr>
+<tr><td class='lab'><em>Mtkvariviridae</em></td><td>3</td><td>3</td><td class='num hl'>68</td><td class='num'><span title='fewer than 5 papers'>&mdash;</span></td><td class='num'>40&ndash;74</td></tr>
+<tr><td class='lab'><em>Zobellviridae</em></td><td>3</td><td>2</td><td class='num hl'>64</td><td class='num'><span title='fewer than 5 papers'>&mdash;</span></td><td class='num'>54&ndash;80</td></tr>
+<tr><td class='lab'><em>Cystoviridae</em></td><td>3</td><td>0</td><td class='num hl'>60</td><td class='num'><span title='fewer than 5 papers'>&mdash;</span></td><td class='num'>52&ndash;62</td></tr>
+<tr><td class='lab'><em>Inoviridae</em></td><td>4</td><td>1</td><td class='num hl'>56</td><td class='num'><span title='fewer than 5 papers'>&mdash;</span></td><td class='num'>43&ndash;114</td></tr>
+<tr><td class='lab'><em>Chaseviridae</em></td><td>6</td><td>1</td><td class='num hl'>56</td><td class='num'>31&ndash;165</td><td class='num'>46&ndash;90</td></tr>
+<tr><td class='lab'><em>Vandenendeviridae</em></td><td>12</td><td>12</td><td class='num hl'>52</td><td class='num'>24&ndash;148</td><td class='num'>29&ndash;132</td></tr>
+<tr><td class='lab'><em>Tectiviridae</em></td><td>3</td><td>2</td><td class='num hl'>23</td><td class='num'><span title='fewer than 5 papers'>&mdash;</span></td><td class='num'>14&ndash;115</td></tr><!--END:fam-viral-->
 </tbody></table></div>
-        <p class="cap">Families with &ge;3 papers. The interval is a cluster bootstrap over papers (shown from 5
-          papers). Intervals this wide mean most families can't be told apart yet.</p>
+        <p class="cap">Families with &ge;3 papers. <b>genome</b> = papers whose family comes from their own GenBank
+          genome; the rest use the family the authors name. The interval is a cluster bootstrap over papers (shown
+          from 5 papers). Intervals this wide mean most families can't be told apart yet.</p>
       </div>
       <div class="statcard">
         <h3>Same viral family, different hosts</h3>
         <div class="scroll"><table class="stat"><thead><tr><th>Viral family</th><th style="text-align:left">host family</th><th>papers</th><th>median</th><th>spread</th></tr></thead><tbody>
-<!--BEGIN:fam-pairs--><tr><td class='lab'><em>Autographiviridae</em></td><td class='rd'>Moraxellaceae</td><td>14</td><td class='num hl'>164</td><td class='num'>12.7&times;</td></tr>
-<tr><td class='lab'></td><td class='rd'>Vibrionaceae</td><td>10</td><td class='num hl'>114</td><td class='num'></td></tr>
-<tr><td class='lab'></td><td class='rd'>Enterobacteriaceae</td><td>30</td><td class='num hl'>88</td><td class='num'></td></tr>
-<tr><td class='lab'></td><td class='rd'>Pseudomonadaceae</td><td>9</td><td class='num hl'>84</td><td class='num'></td></tr>
-<tr><td class='lab'></td><td class='rd'>Erwiniaceae</td><td>2</td><td class='num hl'>83</td><td class='num'></td></tr>
-<tr><td class='lab'></td><td class='rd'>Aeromonadaceae</td><td>3</td><td class='num hl'>36</td><td class='num'></td></tr>
-<tr><td class='lab'></td><td class='rd'>Morganellaceae</td><td>3</td><td class='num hl'>13</td><td class='num'></td></tr>
-<tr class=grp><td class='lab'><em>Straboviridae</em></td><td class='rd'>Vibrionaceae</td><td>5</td><td class='num hl'>260</td><td class='num'>5.2&times;</td></tr>
-<tr><td class='lab'></td><td class='rd'>Moraxellaceae</td><td>4</td><td class='num hl'>246</td><td class='num'></td></tr>
-<tr><td class='lab'></td><td class='rd'>Enterobacteriaceae</td><td>31</td><td class='num hl'>106</td><td class='num'></td></tr>
-<tr><td class='lab'></td><td class='rd'>Aeromonadaceae</td><td>3</td><td class='num hl'>50</td><td class='num'></td></tr>
-<tr class=grp><td class='lab'><em>Herelleviridae</em></td><td class='rd'>Enterococcaceae</td><td>4</td><td class='num hl'>96</td><td class='num'>1.2&times;</td></tr>
-<tr><td class='lab'></td><td class='rd'>Staphylococcaceae</td><td>14</td><td class='num hl'>92</td><td class='num'></td></tr>
-<tr><td class='lab'></td><td class='rd'>Bacillaceae</td><td>4</td><td class='num hl'>78</td><td class='num'></td></tr>
-<tr class=grp><td class='lab'><em>Schitoviridae</em></td><td class='rd'>Pseudomonadaceae</td><td>4</td><td class='num hl'>279</td><td class='num'>5.2&times;</td></tr>
-<tr><td class='lab'></td><td class='rd'>Enterobacteriaceae</td><td>4</td><td class='num hl'>144</td><td class='num'></td></tr>
-<tr><td class='lab'></td><td class='rd'>Vibrionaceae</td><td>2</td><td class='num hl'>108</td><td class='num'></td></tr>
-<tr><td class='lab'></td><td class='rd'>Rhizobiaceae</td><td>2</td><td class='num hl'>54</td><td class='num'></td></tr><!--END:fam-pairs-->
+<!--BEGIN:fam-pairs--><tr><td class='lab'><em>Straboviridae</em></td><td class='rd'>Moraxellaceae</td><td>5</td><td class='num hl'>245</td><td class='num'>2.6&times;</td></tr>
+<tr><td class='lab'></td><td class='rd'>Vibrionaceae</td><td>8</td><td class='num hl'>188</td><td class='num'></td></tr>
+<tr><td class='lab'></td><td class='rd'>Aeromonadaceae</td><td>4</td><td class='num hl'>152</td><td class='num'></td></tr>
+<tr><td class='lab'></td><td class='rd'>Enterobacteriaceae</td><td>56</td><td class='num hl'>96</td><td class='num'></td></tr>
+<tr class=grp><td class='lab'><em>Herelleviridae</em></td><td class='rd'>Bacillaceae</td><td>8</td><td class='num hl'>135</td><td class='num'>1.6&times;</td></tr>
+<tr><td class='lab'></td><td class='rd'>Enterococcaceae</td><td>6</td><td class='num hl'>96</td><td class='num'></td></tr>
+<tr><td class='lab'></td><td class='rd'>Staphylococcaceae</td><td>20</td><td class='num hl'>84</td><td class='num'></td></tr>
+<tr class=grp><td class='lab'><em>Autoscriptoviridae</em></td><td class='rd'>Enterobacteriaceae</td><td>6</td><td class='num hl'>190</td><td class='num'>1.7&times;</td></tr>
+<tr><td class='lab'></td><td class='rd'>Pseudomonadaceae</td><td>4</td><td class='num hl'>140</td><td class='num'></td></tr>
+<tr><td class='lab'></td><td class='rd'>Moraxellaceae</td><td>15</td><td class='num hl'>129</td><td class='num'></td></tr>
+<tr><td class='lab'></td><td class='rd'>Vibrionaceae</td><td>6</td><td class='num hl'>114</td><td class='num'></td></tr>
+<tr class=grp><td class='lab'><em>Autotranscriptaviridae</em></td><td class='rd'>Hafniaceae</td><td>2</td><td class='num hl'>4,761</td><td class='num'>103.5&times;</td></tr>
+<tr><td class='lab'></td><td class='rd'>Pseudomonadaceae</td><td>2</td><td class='num hl'>102</td><td class='num'></td></tr>
+<tr><td class='lab'></td><td class='rd'>Enterobacteriaceae</td><td>19</td><td class='num hl'>100</td><td class='num'></td></tr>
+<tr><td class='lab'></td><td class='rd'>Aeromonadaceae</td><td>2</td><td class='num hl'>46</td><td class='num'></td></tr>
+<tr class=grp><td class='lab'><em>Schitoviridae</em></td><td class='rd'>Alcaligenaceae</td><td>2</td><td class='num hl'>4,595</td><td class='num'>85.9&times;</td></tr>
+<tr><td class='lab'></td><td class='rd'>Pseudomonadaceae</td><td>7</td><td class='num hl'>154</td><td class='num'></td></tr>
+<tr><td class='lab'></td><td class='rd'>Enterobacteriaceae</td><td>9</td><td class='num hl'>115</td><td class='num'></td></tr>
+<tr><td class='lab'></td><td class='rd'>Vibrionaceae</td><td>4</td><td class='num hl'>108</td><td class='num'></td></tr>
+<tr><td class='lab'></td><td class='rd'>Rhizobiaceae</td><td>2</td><td class='num hl'>54</td><td class='num'></td></tr>
+<tr class=grp><td class='lab'><em>Rountreeviridae</em></td><td class='rd'>Staphylococcaceae</td><td>13</td><td class='num hl'>103</td><td class='num'>1.3&times;</td></tr>
+<tr><td class='lab'></td><td class='rd'>Enterococcaceae</td><td>2</td><td class='num hl'>80</td><td class='num'></td></tr>
+<tr class=grp><td class='lab'><em>Casjensviridae</em></td><td class='rd'>Alcaligenaceae</td><td>2</td><td class='num hl'>1,542</td><td class='num'>21.6&times;</td></tr>
+<tr><td class='lab'></td><td class='rd'>Morganellaceae</td><td>2</td><td class='num hl'>352</td><td class='num'></td></tr>
+<tr><td class='lab'></td><td class='rd'>Enterobacteriaceae</td><td>6</td><td class='num hl'>72</td><td class='num'></td></tr>
+<tr class=grp><td class='lab'><em>Mesyanzhinovviridae</em></td><td class='rd'>Pseudomonadaceae</td><td>7</td><td class='num hl'>147</td><td class='num'>2.9&times;</td></tr>
+<tr><td class='lab'></td><td class='rd'>Lysobacteraceae</td><td>2</td><td class='num hl'>51</td><td class='num'></td></tr>
+<tr class=grp><td class='lab'><em>Chimalliviridae</em></td><td class='rd'>Enterobacteriaceae</td><td>3</td><td class='num hl'>134</td><td class='num'>2.4&times;</td></tr>
+<tr><td class='lab'></td><td class='rd'>Aeromonadaceae</td><td>2</td><td class='num hl'>57</td><td class='num'></td></tr>
+<tr class=grp><td class='lab'><em>Autonotataviridae</em></td><td class='rd'>Aeromonadaceae</td><td>2</td><td class='num hl'>374</td><td class='num'>1.7&times;</td></tr>
+<tr><td class='lab'></td><td class='rd'>Lysobacteraceae</td><td>2</td><td class='num hl'>220</td><td class='num'></td></tr>
+<tr class=grp><td class='lab'><em>Peduoviridae</em></td><td class='rd'>Aeromonadaceae</td><td>2</td><td class='num hl'>296</td><td class='num'>3.4&times;</td></tr>
+<tr><td class='lab'></td><td class='rd'>Burkholderiaceae</td><td>2</td><td class='num hl'>88</td><td class='num'></td></tr><!--END:fam-pairs-->
 </tbody></table></div>
         <p class="cap">Viral families seen on two or more host families (cells with &ge;2 papers). Spread = highest
           &divide; lowest host median.</p>
+      </div>
+      <div class="statcard full">
+        <h3>Do the papers' family labels match the genomes?</h3>
+<!--BEGIN:fam-genome--><p class="cap" style="margin-top:0">Where a value had both a current-family label from the paper and a classified
+          genome (144 values), they agree for <b>134 (93%)</b>: 93 exactly and
+          41 once ICTV renames are applied (e.g.
+          <em>Autographiviridae</em>, now an order, &rarr; the genome's <em>Autotranscriptaviridae</em>). The
+          9 phages that disagree:</p>
+        <div class="scroll"><table class="stat"><thead><tr><th>Paper</th><th style="text-align:left">phage (NCBI organism)</th>
+          <th style="text-align:left">paper's label</th><th style="text-align:left">genome family</th><th>accession</th></tr></thead><tbody>
+<tr><td class='lab'><a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC10673249/'>PMC10673249</a></td><td class='rd'>Aeromonas phage AerS_266</td><td class='rd'><em>Straboviridae</em></td><td class='rd'><em>Chimalliviridae</em></td><td class='num'><a href='https://www.ncbi.nlm.nih.gov/nuccore/OR496884.1'>OR496884.1</a></td></tr>
+<tr><td class='lab'><a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC10194406/'>PMC10194406</a></td><td class='rd'>Cronobacter phage EspYZU13</td><td class='rd'><em>Ackermannviridae</em></td><td class='rd'><em>Autonotataviridae</em></td><td class='num'><a href='https://www.ncbi.nlm.nih.gov/nuccore/OP819285.1'>OP819285.1</a></td></tr>
+<tr><td class='lab'><a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC12737672/'>PMC12737672</a></td><td class='rd'>Klebsiella phage Adeo</td><td class='rd'><em>Zobellviridae</em></td><td class='rd'><em>Autotranscriptaviridae</em></td><td class='num'><a href='https://www.ncbi.nlm.nih.gov/nuccore/OR855706.1'>OR855706.1</a></td></tr>
+<tr><td class='lab'><a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC11137056/'>PMC11137056</a></td><td class='rd'>Salmonella phage S4lw</td><td class='rd'><em>Ackermannviridae</em></td><td class='rd'><em>Sarkviridae</em></td><td class='num'><a href='https://www.ncbi.nlm.nih.gov/nuccore/OQ660438.1'>OQ660438.1</a></td></tr>
+<tr><td class='lab'><a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC10958429/'>PMC10958429</a></td><td class='rd'>Acinetobacter phage SHI</td><td class='rd'><em>Straboviridae</em></td><td class='rd'><em>Hirszfeldviridae</em></td><td class='num'><a href='https://www.ncbi.nlm.nih.gov/nuccore/ON480525.1'>ON480525.1</a></td></tr>
+<tr><td class='lab'><a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC13794172/'>PMC13794172</a></td><td class='rd'>Pseudomonas phage MC11</td><td class='rd'><em>Inoviridae</em></td><td class='rd'><em>Mesyanzhinovviridae</em></td><td class='num'><a href='https://www.ncbi.nlm.nih.gov/nuccore/PX789324.1'>PX789324.1</a></td></tr>
+<tr><td class='lab'><a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC12390725/'>PMC12390725</a></td><td class='rd'>Pseudomonas phage Banzai</td><td class='rd'><em>Mesyanzhinovviridae</em></td><td class='rd'><em>Lindbergviridae</em></td><td class='num'><a href='https://www.ncbi.nlm.nih.gov/nuccore/PV661111.1'>PV661111.1</a></td></tr>
+<tr><td class='lab'><a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC12846349/'>PMC12846349</a></td><td class='rd'>Pseudomonas phage Adele</td><td class='rd'><em>Straboviridae</em></td><td class='rd'><em>Vandenendeviridae</em></td><td class='num'><a href='https://www.ncbi.nlm.nih.gov/nuccore/PV469300.1'>PV469300.1</a></td></tr>
+<tr><td class='lab'><a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC9966536/'>PMC9966536</a></td><td class='rd'>Vibrio phage fNo16</td><td class='rd'><em>Corticoviridae</em></td><td class='rd'><em>Asemoviridae</em></td><td class='num'><a href='https://www.ncbi.nlm.nih.gov/nuccore/MH730557.1'>MH730557.1</a></td></tr>
+</tbody></table></div><!--END:fam-genome-->
+        <p class="cap">Each conflict was read against the paper's own sentence naming the accession. The genome
+          family is used. Every row's accession, NCBI organism and evidence sentence is in
+          <a href="data/genomic_family_by_row.csv">genomic_family_by_row.csv</a>.</p>
       </div>
       <div class="statcard full">
         <h3>By host bacterial family</h3>
@@ -557,8 +609,9 @@
 <tr><td class='lab'>Synechococcaceae</td><td class='rd'>&minus;</td><td>5</td><td class='num hl'>20</td><td class='num'>1&ndash;315</td><td class='num'>19</td><td class='num'>11&ndash;32</td></tr><!--END:fam-host-->
 </tbody></table></div>
         <p class="cap">All lab values for host families with &ge;5 papers, whatever the phage label. Every table here
-          is in <a href="data/family_host.csv">family_host.csv</a>, <a href="data/family_ictv.csv">family_ictv.csv</a>
-          and <a href="data/crosstab_host_x_ictv.csv">crosstab_host_x_ictv.csv</a>; the method is in
+          is in <a href="data/family_host.csv">family_host.csv</a>, <a href="data/family_viral.csv">family_viral.csv</a>
+          (genome-only version: <a href="data/family_viral_genome_only.csv">family_viral_genome_only.csv</a>)
+          and <a href="data/crosstab_host_x_viral.csv">crosstab_host_x_viral.csv</a>; the method is in
           <a href="FAMILY_ANALYSIS.md">FAMILY_ANALYSIS.md</a>.</p>
       </div>
     </div>
@@ -626,7 +679,7 @@
   </section>
 
   <section class="band" id="verify">
-    <div class="sechead"><h2>Verification &amp; ground truth</h2><span class="count">independent audit · <!--BEGIN:review-n-->195<!--END:review-n-->-row review sheet</span></div>
+    <div class="sechead"><h2>Verification &amp; ground truth</h2><span class="count">independent audit · <!--BEGIN:review-n-->241<!--END:review-n-->-row review sheet</span></div>
     <p class="secsub">What has been checked, by whom, and what still needs a person. A separately written audit
       reproduced the headline from the same pinned data file (identical SHA-256), and it was re-run on
       12 Dec 2026 with byte-identical output.</p>
@@ -666,14 +719,16 @@
         <h3>Ground-truth review sheet</h3>
         <table class="stat"><thead><tr><th>Group</th><th>rows</th><th style="text-align:left">what to check</th></tr></thead><tbody>
 <!--BEGIN:review--><tr><td class='lab'>Literature anchors</td><td>19</td><td class='rd'>classic phages (T4, T7, &lambda;, MS2&hellip;) and published in-situ means: does our record match the source?</td></tr>
-<tr><td class='lab'>Highest values</td><td>15</td><td class='rd'>is each a real burst size, or a titre / calculation artefact?</td></tr>
+<tr><td class='lab'>Highest values</td><td>13</td><td class='rd'>is each a real burst size, or a titre / calculation artefact?</td></tr>
 <tr><td class='lab'>Lowest values</td><td>7</td><td class='rd'>real small bursts, or per-phage ratios and parse errors?</td></tr>
 <tr><td class='lab'>Host-family sample</td><td>100</td><td class='rd'>4 random values from each of 25 host families: value + host correct?</td></tr>
-<tr><td class='lab'>Viral-family sample</td><td>54</td><td class='rd'>up to 3 values from each of 22 viral families: is the family right for that phage?</td></tr><!--END:review-->
+<tr><td class='lab'>Viral-family sample</td><td>93</td><td class='rd'>up to 3 values from each of 41 viral families, with the GenBank accession and NCBI link: is the family right for that phage?</td></tr>
+<tr><td class='lab'>Label vs genome conflicts</td><td>9</td><td class='rd'>the paper's family label disagrees with its own genome: confirm the genome is that phage's</td></tr><!--END:review-->
 </tbody></table>
         <p class="cap">Each row links the source paper and quotes the sentence. A reviewer fills
           <code class="k">VERDICT_value</code>, <code class="k">VERDICT_host_family</code>,
-          <code class="k">VERDICT_phage_family</code> and <code class="k">NOTES</code>.</p>
+          <code class="k">VERDICT_viral_family</code> and <code class="k">NOTES</code>. Viral-family rows also carry
+          the GenBank accession, the NCBI organism, the paper's sentence naming it and an NCBI link.</p>
         <a class="dl" href="data/ground_truth_review.csv">&darr; ground_truth_review.csv</a>
         <span class="sub" id="dlMsg" role="status" aria-live="polite" style="margin-left:10px"></span>
       </div>
@@ -687,12 +742,13 @@
             are rounding.</li>
           <li><b>The headline.</b> Median 100 (96&ndash;109) reproduced to the decimal by independent code.</li>
           <li><b>Host taxonomy.</b> Every host genus resolves to a family through NCBI Taxonomy.</li>
+          <li><b>Viral family, where a genome was found.</b> <!--BEGIN:solid-genome-->463 values have their family from the phage's own GenBank genome via NCBI Taxonomy; the papers' own labels agree with it 134/144 times.<!--END:solid-genome--></li>
         </ul>
       </div>
       <div class="note warn" style="margin-bottom:0">
         <h3>Still needs a person</h3>
         <ul>
-          <li><b>Viral family per phage.</b> Named in the paper, not verified against a genome accession.</li>
+          <li><b>Viral family without a genome.</b> <!--BEGIN:need-genome-->194 values rest on the family the authors name, and 386 values come from papers with no genome accession in the text at all. The 9 label conflicts are flagged in the review sheet.<!--END:need-genome--></li>
           <li><b>Recall.</b> Validation sampled extracted values, so it measures precision only. Missed values
             need a blind two-reader review of screened papers, including ones that yielded nothing.</li>
           <li><b>Search flow.</b> The README's hit counts (2,576 / 1,357) exceed the screened frame's (2,540 /
@@ -718,8 +774,9 @@
           <li><b>Precision 0.98.</b> A fresh sample of 104 values was hand-checked; all 73 main-text values were
             correct. Host taxonomy, Gram stain, latent period and morphotype are reliable; genome size, MOI,
             temperature and medium are heuristic filter-only fields and are not plotted.</li>
-          <li><b>Viral family is the weak field.</b> It is the genome-based ICTV family the paper names, not verified
-            per phage; see <a href="#verify">Verification</a>.</li>
+          <li><b>Viral family is checked where possible.</b> It is the ICTV family of the phage's own GenBank genome
+            (NCBI Taxonomy) when the paper gives one, else the family the authors name; about a third of family
+            values rest on the authors' label alone. See <a href="#verify">Verification</a>.</li>
         </ul>
       </div>
       <div class="note" style="border-left-color: var(--accent);">
@@ -728,8 +785,10 @@
           <a href="data/master_burst_sizes.csv"><span class="fn">master_burst_sizes.csv</span><span class="fd">1,853 values, one per row, with full metadata, host taxonomy, and PMC / DOI / PubMed links</span></a>
           <a href="data/analytics_by_group.csv"><span class="fn">analytics_by_group.csv</span><span class="fd">every grouped statistic as a flat table</span></a>
           <a href="data/burst_size_leaderboard.csv"><span class="fn">burst_size_leaderboard.csv</span><span class="fd">all 1,428 phages ranked highest→lowest, with source links and sentences</span></a>
-          <a href="data/ground_truth_review.csv"><span class="fn">ground_truth_review.csv</span><span class="fd">195 rows for a person to verify against the source, with verdict columns</span></a>
-          <a href="data/crosstab_host_x_ictv.csv"><span class="fn">crosstab_host_x_ictv.csv</span><span class="fd">every host family × viral family cell (paper-weighted)</span></a>
+          <a href="data/ground_truth_review.csv"><span class="fn">ground_truth_review.csv</span><span class="fd"><!--BEGIN:review-n2-->241<!--END:review-n2--> rows for a person to verify against the source, with verdict columns</span></a>
+          <a href="data/genomic_family_by_row.csv"><span class="fn">genomic_family_by_row.csv</span><span class="fd">per value: the phage's GenBank accession, NCBI organism, genome family, the paper's sentence naming it, and how the old label compares</span></a>
+          <a href="data/genbank_records.csv"><span class="fn">genbank_records.csv</span><span class="fd">every accession found in the papers, with its NCBI record and full taxonomy lineage</span></a>
+          <a href="data/crosstab_host_x_viral.csv"><span class="fn">crosstab_host_x_viral.csv</span><span class="fd">every host family × viral family cell (paper-weighted)</span></a>
           <a href="FAMILY_ANALYSIS.md"><span class="fn">FAMILY_ANALYSIS.md</span><span class="fd">host family × viral family analysis and its caveats</span></a>
           <a href="PROVENANCE.md"><span class="fn">PROVENANCE.md</span><span class="fd">tool versions, seeds, pipeline, field confidence, audit reconciliation</span></a>
           <a href="SOURCES.md"><span class="fn">SOURCES.md</span><span class="fd">each headline claim mapped to its primary source</span></a>

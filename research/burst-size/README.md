@@ -101,7 +101,7 @@ with the statistics tables, is in [`dashboard.html`](dashboard.html).
 | [`04_host_species`](figures/04_host_species.png) | … by host species (≥10 papers)? |
 | [`05_gram_and_phylum`](figures/05_gram_and_phylum.png) | … by Gram stain, phylum and class? |
 | [`06_phage_morphotype_lifestyle`](figures/06_phage_morphotype_lifestyle.png) | … by phage morphotype (myo/sipho/podo …) and lytic vs temperate? |
-| [`07_phage_family_ictv`](figures/07_phage_family_ictv.png) | … by current ICTV phage family? |
+| [`07_phage_family_ictv`](figures/07_phage_family_ictv.png) | … by viral family (ICTV, from the phage's own GenBank genome where available)? |
 | [`08_lab_vs_natural`](figures/08_lab_vs_natural.png) | How do lab values compare with in-situ values and the classic reference phages? |
 | [`09_metrics_by_family`](figures/09_metrics_by_family.png) | Every summary metric (5th pct … max) for each host family, as a table |
 | [`10_metrics_by_genus`](figures/10_metrics_by_genus.png) | The same for each host genus |

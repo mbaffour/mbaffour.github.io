@@ -4,6 +4,7 @@ Each region is delimited in the HTML by  <!--BEGIN:name--> ... <!--END:name-->  
 replaced wholesale on every run (idempotent). Everything else in the page is left alone.
 
 Reads : data/family_analytics.json      (16_family_analysis.py)
+        data/genomic_family_summary.json, data/genomic_family_by_row.csv  (22_genomic_family.py)
         data/master_burst_sizes.csv     (headline recomputation, host Gram stain)
         data/validation_sample.csv      (hand-validation verdicts)
         data/ground_truth_review.csv    (17_review_sheet.py)
@@ -18,6 +19,8 @@ import numpy as np
 
 PAGE = sys.argv[1] if len(sys.argv) > 1 else "dashboard.html"
 A = json.load(open("data/family_analytics.json"))
+G = json.load(open("data/genomic_family_summary.json"))
+GR = list(csv.DictReader(open("data/genomic_family_by_row.csv")))
 AUD = json.load(open("../burst-size-independent-audit/results.json"))
 MINP = 5
 
@@ -71,36 +74,63 @@ def span(d):
     lo, hi = min(d, key=d.get), max(d, key=d.get)
     return lo, d[lo], hi, d[hi], d[hi] / d[lo]
 
-GV, GM = grid("crosstab_host_x_ictv"), grid("crosstab_host_x_morphotype")
+GV, GM = grid("crosstab_host_x_viral"), grid("crosstab_host_x_morphotype")
 hfv, pfv = spread(GV)
 hfm, _ = spread(GM)
 S = A["summary"]
-ictv_rows = [r for r in lab if r["phage_family"].strip().lower().endswith("viridae")
-             and r["phage_family"].strip().lower() not in ("siphoviridae", "myoviridae", "podoviridae")]
-ictv_papers = len({r["pmcid"] for r in ictv_rows})
-
 rev = list(csv.DictReader(open("data/ground_truth_review.csv")))
-lab_rev = [r for r in rev if r["phage_family_status"] in ("current-ICTV", "abolished-morph")]
-in_sent = sum(1 for r in lab_rev if r["family_name_in_sentence"] == "yes")
+comp, ok = G["label_comparable_rows"], G["label_exact_or_consistent"]
+LA = G["label_agreement"]
 
 B = {}
 
 # ---- caveat note
 B["fam-caveat"] = f"""<h3>How viral family was assigned &mdash; read before using these numbers</h3>
         <ul>
-          <li><b>Genome-based families only.</b> The current ICTV families (e.g. <em>Straboviridae</em> = T4-like,
-            <em>Autographiviridae</em> = T7-like) are defined by genome phylogeny. {S['phage_family_current_ictv']:,} lab
-            values from {ictv_papers:,} papers carry one, and only those are used here.</li>
-          <li><b>Morphology labels are excluded.</b> {S['phage_family_abolished_morph']:,} values are labelled only
-            <em>Myo-/Sipho-/Podoviridae</em>. The ICTV abolished these in 2022: they describe tail shape, and a
-            &ldquo;siphovirus&rdquo; can belong to dozens of unrelated genomic families.</li>
-          <li><b>Named in the paper, not derived from the genome here.</b> The family is the current family name the
-            article mentions most. It is not matched to a GenBank accession, and it appears in the burst-size
-            sentence itself for only {in_sent} of {len(lab_rev)} labelled rows in the review sheet. Treat viral family
-            as the field that most needs human checking.</li>
+          <li><b>From the phage's own genome.</b> Every GenBank/ENA/DDBJ accession in each paper's full text was looked
+            up in NCBI, whose taxonomy follows the ICTV (release MSL41). The paper's own deposited genome was told
+            apart from reference genomes by its sentence (&ldquo;deposited under accession&hellip;&rdquo; vs
+            &ldquo;closest to&hellip;&rdquo;) and matched to the phage by name. <b>{S['viral_family_from_genome_rows']:,} lab
+            values from {S['viral_family_from_genome_papers']} papers</b> get their family this way.</li>
+          <li><b>Otherwise, the authors' family.</b> {S['viral_family_from_label_rows']} values from
+            {S['viral_family_from_label_papers']} papers use the family the paper names, if it is still a current ICTV
+            family. Those families are defined by genome comparison too, but these are not checked per phage here.</li>
+          <li><b>Morphology labels are not families.</b> {S['phage_family_abolished_morph']:,} values carry only
+            <em>Myo-/Sipho-/Podoviridae</em>, which the ICTV abolished in 2022 (tail shape, not relatedness).
+            <b>{G['morphology_rows_gaining_family']} of them now get a real family from their genome.</b></li>
+          <li><b>Not every genome has a family yet.</b> {G['rows_genome_unclassified']} linked genomes are in class
+            <em>Caudoviricetes</em> with no family assigned by ICTV, so they stay out of the family tables.</li>
           <li><b>Host family is solid.</b> It comes from NCBI Taxonomy of the stated host genus (all 79 genera
             resolve).</li>
         </ul>"""
+
+# ---- labels vs genomes
+conf, seen = [], set()
+for d in GR:
+    if d["label_agreement"] == "conflict" and (d["pmcid"], d["accession"]) not in seen:
+        seen.add((d["pmcid"], d["accession"]))
+        conf.append(d)
+B["fam-genome"] = (
+    f"""<p class="cap" style="margin-top:0">Where a value had both a current-family label from the paper and a classified
+          genome ({comp} values), they agree for <b>{ok} ({100 * ok / comp:.0f}%)</b>: {LA.get('exact', 0)} exactly and
+          {LA.get('consistent (label renamed or less specific)', 0)} once ICTV renames are applied (e.g.
+          <em>Autographiviridae</em>, now an order, &rarr; the genome's <em>Autotranscriptaviridae</em>). The
+          {len(conf)} phages that disagree:</p>
+        <div class="scroll"><table class="stat"><thead><tr><th>Paper</th><th style="text-align:left">phage (NCBI organism)</th>
+          <th style="text-align:left">paper's label</th><th style="text-align:left">genome family</th><th>accession</th></tr></thead><tbody>
+"""
+    + "\n".join(
+        f"<tr><td class='lab'><a href='https://pmc.ncbi.nlm.nih.gov/articles/{esc(d['pmcid'])}/'>{esc(d['pmcid'])}</a></td>"
+        f"<td class='rd'>{esc(d['ncbi_organism'])}</td><td class='rd'><em>{esc(d['paper_label'].capitalize())}</em></td>"
+        f"<td class='rd'><em>{esc(d['genomic_family'])}</em></td>"
+        f"<td class='num'><a href='https://www.ncbi.nlm.nih.gov/nuccore/{esc(d['accession'])}'>{esc(d['accession'])}</a></td></tr>"
+        for d in conf)
+    + "\n</tbody></table></div>")
+B["solid-genome"] = (f"{S['viral_family_from_genome_rows']:,} values have their family from the phage's own GenBank "
+                     f"genome via NCBI Taxonomy; the papers' own labels agree with it {ok}/{comp} times.")
+B["need-genome"] = (f"{S['viral_family_from_label_rows']} values rest on the family the authors name, and "
+                    f"{G['unassigned_reason'].get('no viral accession in text', 0)} values come from papers with no "
+                    f"genome accession in the text at all. The {len(conf)} label conflicts are flagged in the review sheet.")
 
 # ---- findings
 fl = []
@@ -113,7 +143,7 @@ if "Enterobacteriaceae" in hfv:
               f"{r:.1f}&times;. The three morphotypes on the same host span only {f0(min(em))}&ndash;{f0(max(em))} "
               f"({max(em) / min(em):.1f}&times;).</li>")
 pairs = []
-for p in ("Straboviridae", "Autographiviridae"):
+for p in ("Straboviridae", "Drexlerviridae", "Autotranscriptaviridae", "Autoscriptoviridae"):
     if p in pfv:
         lo, lv, hi, hv, r = span(pfv[p])
         pairs.append(f"<em>{p}</em> runs <b>{f0(hv)}</b> on {hi} vs <b>{f0(lv)}</b> on {lo} ({r:.1f}&times;)")
@@ -131,9 +161,9 @@ def ci_cell(d):
     return (f"{f0(d['ci_low'])}&ndash;{f0(d['ci_high'])}" if d.get("ci_low") is not None
             else "<span title='fewer than 5 papers'>&mdash;</span>")
 B["fam-viral"] = "\n".join(
-    f"<tr><td class='lab'><em>{esc(d['group'])}</em></td><td>{d['n_papers']}</td>"
+    f"<tr><td class='lab'><em>{esc(d['group'])}</em></td><td>{d['n_papers']}</td><td>{d['n_papers_genome']}</td>"
     f"<td class='num hl'>{f0(d['median'])}</td><td class='num'>{ci_cell(d)}</td>"
-    f"<td class='num'>{f0(d['p25'])}&ndash;{f0(d['p75'])}</td></tr>" for d in A["ictv_family"])
+    f"<td class='num'>{f0(d['p25'])}&ndash;{f0(d['p75'])}</td></tr>" for d in A["viral_family"])
 
 # ---- same viral family on different hosts (cells with >= 2 papers; families with >= 2 such hosts)
 byf = defaultdict(list)
@@ -210,17 +240,18 @@ B["robust"] = "\n".join(f"<tr><td class='lab'>{a}</td><td class='num hl' style='
 # ---- review sheet composition
 cat = Counter(r["category"].split(":")[0] for r in rev)
 nhost = len({r["category"] for r in rev if r["category"].startswith("host_family:")})
-nvir = len({r["category"] for r in rev if r["category"].startswith("ictv_family:")})
+nvir = len({r["category"] for r in rev if r["category"].startswith("viral_family:")})
 desc = {
     "anchor": ("Literature anchors", "classic phages (T4, T7, &lambda;, MS2&hellip;) and published in-situ means: does our record match the source?"),
     "extreme_high": ("Highest values", "is each a real burst size, or a titre / calculation artefact?"),
     "extreme_low": ("Lowest values", "real small bursts, or per-phage ratios and parse errors?"),
     "host_family": ("Host-family sample", f"4 random values from each of {nhost} host families: value + host correct?"),
-    "ictv_family": ("Viral-family sample", f"up to 3 values from each of {nvir} viral families: is the family right for that phage?"),
+    "viral_family": ("Viral-family sample", f"up to 3 values from each of {nvir} viral families, with the GenBank accession and NCBI link: is the family right for that phage?"),
+    "label_conflict": ("Label vs genome conflicts", "the paper's family label disagrees with its own genome: confirm the genome is that phage's"),
 }
 B["review"] = "\n".join(f"<tr><td class='lab'>{desc[k][0]}</td><td>{cat[k]}</td><td class='rd'>{desc[k][1]}</td></tr>"
-                        for k in ("anchor", "extreme_high", "extreme_low", "host_family", "ictv_family"))
-B["review-n"] = str(len(rev))
+                        for k in ("anchor", "extreme_high", "extreme_low", "host_family", "viral_family", "label_conflict"))
+B["review-n"] = B["review-n2"] = str(len(rev))
 
 # ---------------------------------------------------------------- splice
 html = open(PAGE, encoding="utf-8").read()
@@ -233,4 +264,5 @@ open(PAGE, "w", encoding="utf-8").write(html)
 print(f"filled {len(B)} regions in {PAGE}")
 print(f"recomputed: median {ours['median']}, CI {ours['ci'][0]:.1f}-{ours['ci'][1]:.1f}, IQR {ours['iqr']}, "
       f"geomean {ours['geomean']:.2f}, mean {ours['mean']:.2f}, row median {ours['rowmed']}")
-print(f"viral-family values {S['phage_family_current_ictv']} from {ictv_papers} papers; in-sentence {in_sent}/{len(lab_rev)}")
+print(f"viral-family values {S['viral_family_rows']} from {S['viral_family_papers']} papers "
+      f"({S['viral_family_from_genome_rows']} from genomes); labels agree {ok}/{comp}")

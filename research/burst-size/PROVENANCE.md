@@ -26,6 +26,8 @@ do not depend on a SciPy version. Fonts: Inter / Space Grotesk (figures and dash
 | Europe PMC (REST) + PMC Open Access | paper discovery and full-text JATS XML | public API |
 | PMC Open Access subset (AWS S3) | supplementary files | public bucket |
 | NCBI E-utilities (esearch/efetch, Taxonomy) | host genus → family/order/class/phylum, Gram | public API; genus lookups restricted to the Bacteria (txid2) and Archaea (txid2157) subtrees to avoid animal-genus homonyms |
+| NCBI E-utilities (esummary db=nuccore, efetch db=taxonomy) | each GenBank/ENA/DDBJ/RefSeq accession found in a paper → organism, length, taxid → full lineage incl. ICTV realm/class/order/family/genus | public API, retrieved **2026-12-12**; requests send `tool=burst-size-compilation` and no contact details; raw responses cached so reruns are offline and byte-identical |
+| ICTV ontology on EBI OLS4 (`ontology=ictv`) | map each family label used in the papers to its current ICTV taxon | public API, retrieved 2026-12-12; ICTV release **MSL41** |
 | Crossref | DOI verification for reference values | public API |
 | LPSN | manual fill for a few genera NCBI returned no family for | manual |
 
@@ -67,7 +69,12 @@ are not independent.
 | 17 | `review_sheet.py` | human ground-truth review sheet (`ground_truth_review.csv`) |
 | 18 | `family_report.py` | generate `FAMILY_ANALYSIS.md` from `family_analytics.json` |
 | 19 | `family_figure.py` | host family × genome-based viral family heatmap (`figures/17_host_x_viral_family.png`) |
-| 20 | `dashboard_tables.py` | fill the data-driven tables in `dashboard.html` (family tables, audit reconciliation, robustness, review-sheet summary) from the data; idempotent |
+| 20 | `dashboard_tables.py` | fill the data-driven tables in `dashboard.html` (family tables, labels-vs-genomes, audit reconciliation, robustness, review-sheet summary) from the data; idempotent |
+| 21 | `genbank_accessions.py XML_DIR CACHE_DIR` | find every nucleotide accession in each paper's JATS full text (reference list removed), flag its sentence as *deposit* vs *comparison*, resolve through NCBI nuccore + taxonomy, map paper labels to current ICTV taxa via OLS (`genbank_mentions.csv`, `genbank_records.csv`, `ictv_label_map.csv`) |
+| 22 | `genomic_family.py` | link each lab row to the paper's own genome and score the old label against it (`genomic_family_by_row.csv`, `genomic_family_summary.json`); writes a join table keyed by master row number, so the audit-pinned `master_burst_sizes.csv` is untouched |
+
+Run order for the family work: 21 → 22 → 16 → 13 (figure 07 only changes) → 17 → 18 → 19 → 20.
+Scripts 16, 17, 18, 13 (figure 07), 19 and 20 all read the genome join table.
 
 ## Ground-truth status of each field (what a human should trust vs check)
 
@@ -77,12 +84,14 @@ are not independent.
 | `host_genus` → `host_family`/order/class/phylum/`gram` | NCBI Taxonomy of the stated host genus | **High** | all 79 genera well-formed; 0 rows missing a family |
 | `host_species` | binomial regex on text | Medium | 27 parse artifacts blanked (script 15); some remain (display only) |
 | `latent_period_min` | regex near "latent period" | Medium–High | 14/14 hand-checked correct in earlier pass |
-| `phage_family` | **most-frequent ICTV family name in the whole article text** (08_metadata.py) — paper-level, not per-phage | **Low–Medium — priority to review** | the family name appears in the captured burst-size sentence for only ~1–6% of rows (it is stated elsewhere in the paper). It can misfire when a paper names another family more often, or studies several phages of different families under one label. Also, 767 rows carry ICTV-**abolished** morphology labels (sipho/myo/podoviridae), which are morphotypes, not families |
+| `phage_family` (master column, unchanged) | **most-frequent ICTV family name in the whole article text** (08_metadata.py) — paper-level, not per-phage | Low–Medium | superseded for analysis by the genome-based viral family below. Where it can be compared with a classified genome (144 rows) it agrees 134/144 times; 767 rows carry ICTV-**abolished** morphology labels (sipho/myo/podoviridae), which are morphotypes, not families |
+| viral family (`genomic_family_by_row.csv` + rule in 16) | the ICTV family of the paper's **own GenBank genome** in NCBI Taxonomy; else the authors' label if still a current ICTV family | **High** where genome-linked (463 rows / 341 papers); Medium for label-only (194 rows / 118 papers) | link rules and audit below; every row carries its accession, NCBI organism and the paper's own sentence naming the accession |
 | `morphotype` | most-frequent morphotype word in the article | Medium | same paper-level heuristic; the myo/sipho/podo split is usually clear in the text |
 | `lifestyle`, `genome_kb`, `moi`, `temperature_c`, `medium` | heuristic regex | Low (filter-only) | not used for headline statistics; genome/MOI/temperature are not plotted |
 
-**Bottom line for human review:** the *numbers* and the *host* taxonomy are solid; the
-*phage-family* labels are the weak link and are the focus of `ground_truth_review.csv`.
+**Bottom line for human review:** the *numbers* and the *host* taxonomy are solid. Viral
+family is genome-verified for about two-thirds of the values that have one; the label-only
+remainder and the label-vs-genome conflicts are the focus of `ground_truth_review.csv`.
 
 ## Independent audit reconciliation
 
@@ -140,10 +149,13 @@ diff -u research/burst-size-independent-audit/results.json /tmp/audit.json   # n
 
 **Open items both reviews agree on** (needed before calling anything "ground truth"):
 
-1. **Phage-family labels are not verified.** The audit independently notes that the README's
-   prominent table groups by *bacterial host* family and that legacy morphotypes are not
-   verified viral families. `FAMILY_ANALYSIS.md` provides the viral-family comparison, but
-   per-phage assignment still needs human checking (`ground_truth_review.csv`).
+1. **Phage-family labels: now checked against genomes where possible (2026-12-12).** The audit
+   noted that legacy morphotypes are not verified viral families. Viral family now comes from
+   each phage's own GenBank genome for 463 lab values
+   (341 papers; see "Genome-verified viral family" below).
+   194 values still rest on the authors' label, and
+   386 come from papers with no
+   accession in the text; these, and the 10 conflicting rows, need a person.
 2. **Recall is unmeasured.** The 104-row validation sampled *extracted* values, so it measures
    precision only. Estimating recall needs a stratified sample of screened papers, including
    papers that contributed no values, reviewed blind by two readers and then adjudicated.
@@ -172,7 +184,63 @@ now byte-identical, and its CSVs are written with LF line endings.
 **Viral family means genome-based ICTV families.** The family comparison crosses host
 (bacterial) family with the current ICTV viral families, which are defined by genome
 phylogeny. The abolished morphology labels (Myo-/Sipho-/Podoviridae) are not used as a
-family axis. The ICTV label is the family *named in the paper*, not one derived here from a
-genome accession. (The family CIs here can differ by ±1 in the last digit from
+family axis. (Superseded the same day: viral family is now taken from each phage's own
+GenBank genome where possible; see "Genome-verified viral family" below.) (The family CIs here can differ by ±1 in the last digit from
 `analytics_by_group.csv` because they come from separate bootstrap runs: seed 20261210
 there, 20261212 here.)
+
+## Genome-verified viral family (2026-12-12)
+
+**Why.** `phage_family` was the most-mentioned family name in each article, which can be the
+family of a *related* phage the paper compares against. Families since the 2022 ICTV
+reorganisation are defined by genome phylogeny, so the reliable source is the phage's own
+genome record.
+
+**How (scripts 21–22).**
+
+1. *Find accessions.* Regex over each paper's JATS full text with the reference list removed:
+   INSDC nucleotide accessions (1 letter + 5 digits, 2 letters + 6 or 8 digits) and RefSeq
+   `NC_`; protein IDs ignored. 5,686 paper–accession mentions in 919 papers; 4,806 unique
+   accessions, of which NCBI knows 4,591, 3,713 are viral and 2,147 viral records have a family.
+2. *Deposit vs comparison.* Each mention's sentence (sentences also end at paragraph/cell
+   boundaries and numbered headings, but not after "no.", "Fig.", "et al.") is flagged
+   *deposit* ("deposited in GenBank under accession…", "available under…") unless it also reads
+   as comparison ("similar", "identity", "compar…", BLAST, phylogeny, "reference", "belongs to").
+3. *Link to the row* (first rule that applies):
+   `name`: the row's phage name is a whole token of the NCBI title/organism (φ/ϕ → phi; a
+   `vB_XxxY_` prefix may be dropped); `paper-single`: the paper's only own genome (deposit
+   sentence, not a RefSeq `NC_` copy, not in a sentence that also lists RefSeq reference genomes,
+   organism named after the paper's host genus or another genus of the same host family);
+   `paper-unanimous`: several own genomes that all share one family (family verified; the
+   accession shown is one of them). A genome name-matched to a different phage in the same
+   paper is never given to another row. Otherwise unassigned; nothing is guessed.
+4. *Family* = NCBI Taxonomy family of the record's taxid. NCBI follows ICTV; current release
+   MSL41 (checked via the ICTV ontology on OLS). Renames that matter here: *Autographiviridae*
+   → order *Autographivirales* (T7 now in *Autotranscriptaviridae*; also *Autoscriptoviridae*),
+   *Microviridae* → class *Microviricetes*, *Leviviridae* → *Fiersviridae*; λ is now in
+   *Zimmerviridae*.
+
+**Results.** 919 of 1,683 lab rows (671 papers) link to their own viral
+genome (`name` 174, `paper-single` 511, `paper-unanimous` 234);
+463 rows (341 papers) get an ICTV family, and 456 link to genomes ICTV has
+not yet placed in a family. Unassigned: no viral accession in text 386; no own genome
+identified 224; paper deposited genomes of different families and the row could not be
+told apart 152.
+
+**Old labels vs genomes.** Exact 93; consistent after renames 41; conflict
+10 (9 phages, listed in `FAMILY_ANALYSIS.md`; genome family used); morphology-only label
+437 (of which 246 gain a real family); no label 214.
+
+**Matcher audit.** All conflicts and a random sample of 24 links were read against the
+paper's own sentence. Two failure modes were found and fixed: an accession in an endolysin
+comparison sentence ("By comparing the amino acid sequences of endolysins…") was counted as a
+deposit because "comparing" was not a comparison cue, and a figure-legend list of reference
+genomes ("accession numbers were as follows: T5 (NC_005859), Bf23 (OR083247)…") was treated
+as the paper's own. The 28 links whose organism names another genus of the same host family
+(e.g. a Salmonella-named phage tested on *E. coli*) were all the paper's own deposited phage.
+With the cache, scripts 21 and 22 rerun byte-identically.
+
+**Not changed.** `master_burst_sizes.csv` and `validation_sample.csv` are untouched (their
+SHA-256 are pinned by the independent audit). `analytics_by_group.csv` / the workbook's
+`lab_by_phage_family` dimension still group by the paper's text label; the genome-based
+tables are `family_viral.csv` and `family_viral_genome_only.csv`.

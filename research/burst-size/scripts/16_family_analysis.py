@@ -1,5 +1,15 @@
-"""Families-vs-families analytics: burst size by host bacterial family, by current
-ICTV phage family, by phage morphotype, and the two cross-tabulations.
+"""Families-vs-families analytics: burst size by host (bacterial) family, by genome-based
+viral family, by phage morphotype, and the cross-tabulations.
+
+Viral family (genome-based): for each row, in order of preference
+  1. genome   the family of the paper's own GenBank genome in NCBI Taxonomy (which follows
+              ICTV, MSL41), from data/genomic_family_by_row.csv (scripts 21-22);
+  2. label    otherwise the family the authors assigned in the paper, renamed to the current
+              ICTV taxon (data/ictv_label_map.csv), but only if that taxon is still a FAMILY:
+              post-2022 phage families are defined by genome comparison, so such a label is
+              itself genome-based. Autographiviridae (now an order) and Microviridae (now a
+              class) are no longer families and are left out unless a genome gives one.
+A genome-only table (rule 1 alone) is written as a sensitivity check.
 
 Taxonomy note (important): the master `phage_family` column mixes two schemes. The
 labels siphoviridae / myoviridae / podoviridae are morphology groups that the ICTV
@@ -7,8 +17,7 @@ ABOLISHED in 2022 -- they are morphotypes, not families, and a phage so labelled
 belong to any of dozens of current families. We therefore:
   * treat those three labels as UNKNOWN current family (excluded from the ICTV table),
   * use the `morphotype` column for the morphology axis,
-  * use only genuine current ICTV families (every other *-viridae label) for the
-    family axis.
+  * use the genome-based viral family above for the family axis.
 Host families come from NCBI Taxonomy (09_taxonomy.py) and are used as-is.
 
 Unit of analysis: the PAPER. Each paper contributes the median of the values it reports
@@ -17,8 +26,10 @@ for the group, so several phages/conditions in one study are not counted as inde
 
 Usage: python 16_family_analysis.py data OUTDIR
   reads  data/master_burst_sizes.csv
-  writes OUTDIR/family_host.csv, family_ictv.csv, family_morphotype.csv,
-         crosstab_host_x_morphotype.csv, crosstab_host_x_ictv.csv, family_analytics.json
+         data/genomic_family_by_row.csv, data/ictv_label_map.csv
+  writes OUTDIR/family_host.csv, family_viral.csv, family_viral_genome_only.csv,
+         family_morphotype.csv, crosstab_host_x_morphotype.csv, crosstab_host_x_viral.csv,
+         family_analytics.json
 """
 import csv, sys, json, math, random
 from collections import defaultdict
@@ -29,7 +40,12 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else "data"
 ABOLISHED = {"siphoviridae", "myoviridae", "podoviridae"}   # ICTV-abolished morphology groups
 
 rows = list(csv.DictReader(open(f"{DATA}/master_burst_sizes.csv")))
+for i, r in enumerate(rows):
+    r["_i"] = i                                        # master row number = join key
 LAB = [r for r in rows if r["source"] == "lab"]
+GEN = {int(g["row_index"]): g for g in csv.DictReader(open(f"{DATA}/genomic_family_by_row.csv"))}
+LMAP = {m["paper_label"].lower(): m["current_ictv_taxon"]
+        for m in csv.DictReader(open(f"{DATA}/ictv_label_map.csv"))}
 
 def val(r):
     try:
@@ -72,11 +88,24 @@ def cluster_ci(byp, n=4000):
         meds.append(median(pool))
     return (pct(meds, 2.5), pct(meds, 97.5))
 
-def ictv_family(r):
+def genome_family(r):
+    """family of the paper's own genome in NCBI Taxonomy, or None"""
+    f = GEN.get(r["_i"], {}).get("genomic_family", "")
+    return f if f and f != "unclassified" else None
+
+def label_family(r):
+    """the authors' family label under its current ICTV name, if that is still a family"""
     f = r["phage_family"].strip().lower()
-    if not f or f in ABOLISHED or not f.endswith("viridae"):
+    if not f or f in ABOLISHED:
         return None
-    return f[:1].upper() + f[1:]                # Capitalize for display
+    cur = LMAP.get(f, "")
+    return cur if cur.endswith("viridae") else None
+
+def viral_family(r):
+    return genome_family(r) or label_family(r)
+
+def viral_source(r):
+    return "genome" if genome_family(r) else "label" if label_family(r) else None
 
 def table(group_fn, subset, min_papers=5):
     buckets = defaultdict(list)
@@ -104,12 +133,18 @@ def write_csv(path, recs, cols):
 
 # ---- one-dimension tables -------------------------------------------------------------
 host = table(lambda r: r["host_family"].strip() or None, LAB, min_papers=5)
-ictv = table(ictv_family, LAB, min_papers=3)
+viral = table(viral_family, LAB, min_papers=3)
+for d in viral:                                       # how much of each family is genome-verified
+    rs = [r for r in LAB if viral_family(r) == d["group"] and val(r) is not None]
+    d["n_values_genome"] = sum(1 for r in rs if viral_source(r) == "genome")
+    d["n_papers_genome"] = len({r["pmcid"] for r in rs if viral_source(r) == "genome"})
+viral_g = table(genome_family, LAB, min_papers=3)
 morph = table(lambda r: r["morphotype"].strip() or None, LAB, min_papers=3)
 
 COLS = ["group", "n_papers", "n_values", "median", "geomean", "p25", "p75", "ci_low", "ci_high"]
 write_csv(f"{OUT}/family_host.csv", host, COLS)
-write_csv(f"{OUT}/family_ictv.csv", ictv, COLS)
+write_csv(f"{OUT}/family_viral.csv", viral, COLS + ["n_values_genome", "n_papers_genome"])
+write_csv(f"{OUT}/family_viral_genome_only.csv", viral_g, COLS)
 write_csv(f"{OUT}/family_morphotype.csv", morph, COLS)
 
 # ---- cross-tabs -----------------------------------------------------------------------
@@ -136,29 +171,37 @@ def crosstab(row_fn, col_fn, subset, min_cell=1):
 
 cx_morph = crosstab(lambda r: r["host_family"].strip() or None,
                     lambda r: r["morphotype"].strip() or None, LAB, min_cell=3)
-cx_ictv = crosstab(lambda r: r["host_family"].strip() or None, ictv_family, LAB, min_cell=2)
+cx_viral = crosstab(lambda r: r["host_family"].strip() or None, viral_family, LAB, min_cell=2)
 
 write_csv(f"{OUT}/crosstab_host_x_morphotype.csv", cx_morph,
           ["host_family", "phage_group", "n_values", "n_papers", "median_burst"])
-write_csv(f"{OUT}/crosstab_host_x_ictv.csv", cx_ictv,
+write_csv(f"{OUT}/crosstab_host_x_viral.csv", cx_viral,
           ["host_family", "phage_group", "n_values", "n_papers", "median_burst"])
 
 # ---- coverage / provenance counts -----------------------------------------------------
 n_abol = sum(1 for r in LAB if r["phage_family"].strip().lower() in ABOLISHED)
-n_ictv = sum(1 for r in LAB if ictv_family(r))
 n_pf = sum(1 for r in LAB if r["phage_family"].strip())
+VV = [r for r in LAB if val(r) is not None]
+src = lambda s: [r for r in VV if viral_source(r) == s]
 summary = {
     "lab_rows": len(LAB),
     "phage_family_labelled": n_pf,
     "phage_family_abolished_morph": n_abol,
-    "phage_family_current_ictv": n_ictv,
-    "host_family_tables": len(host), "ictv_family_tables": len(ictv),
+    "viral_family_rows": len(src("genome")) + len(src("label")),
+    "viral_family_papers": len({r["pmcid"] for r in src("genome") + src("label")}),
+    "viral_family_from_genome_rows": len(src("genome")),
+    "viral_family_from_genome_papers": len({r["pmcid"] for r in src("genome")}),
+    "viral_family_from_label_rows": len(src("label")),
+    "viral_family_from_label_papers": len({r["pmcid"] for r in src("label")}),
+    "host_family_tables": len(host), "viral_family_tables": len(viral),
+    "viral_family_genome_only_tables": len(viral_g),
     "morphotype_tables": len(morph),
-    "host_x_morph_cells": len(cx_morph), "host_x_ictv_cells": len(cx_ictv),
+    "host_x_morph_cells": len(cx_morph), "host_x_viral_cells": len(cx_viral),
 }
-json.dump({"summary": summary, "host_family": host, "ictv_family": ictv,
+json.dump({"summary": summary, "host_family": host, "viral_family": viral,
+           "viral_family_genome_only": viral_g,
            "morphotype": morph, "crosstab_host_x_morphotype": cx_morph,
-           "crosstab_host_x_ictv": cx_ictv},
+           "crosstab_host_x_viral": cx_viral},
           open(f"{OUT}/family_analytics.json", "w"), indent=2)
 
 print(json.dumps(summary, indent=2))
@@ -166,8 +209,12 @@ print("\nHOST FAMILY (top 10):")
 for d in host[:10]:
     print(f"  {d['group']:<22} papers={d['n_papers']:>3} median={d['median']:>6} "
           f"CI {d['ci_low']}-{d['ci_high']} geomean={d['geomean']}")
-print("\nCURRENT ICTV PHAGE FAMILY:")
-for d in ictv:
+print("\nVIRAL FAMILY (genome, else authors' current-ICTV family label):")
+for d in viral:
+    print(f"  {d['group']:<22} papers={d['n_papers']:>3} (genome {d['n_papers_genome']:>3}) "
+          f"median={d['median']:>6} geomean={d['geomean']}")
+print("\nVIRAL FAMILY, GENOME ONLY:")
+for d in viral_g:
     print(f"  {d['group']:<22} papers={d['n_papers']:>3} median={d['median']:>6} geomean={d['geomean']}")
 print("\nMORPHOTYPE:")
 for d in morph:

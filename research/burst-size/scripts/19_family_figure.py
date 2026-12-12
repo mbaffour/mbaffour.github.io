@@ -1,7 +1,8 @@
 """Heatmap: host (bacterial) family × viral family (current, genome-based ICTV families).
 Cell = median of per-paper medians; annotated with n papers. Reads data/family_analytics.json
-(from 16_family_analysis.py). Abolished morphology "families" are not a viral-family axis
-and are excluded upstream.
+(from 16_family_analysis.py). Viral family = ICTV family of the phage's own GenBank genome,
+else the current ICTV family the authors name. Abolished morphology "families" are not a
+viral-family axis and are excluded upstream.
 
 Usage: python 19_family_figure.py data figures   -> figures/17_host_x_viral_family.png
 """
@@ -21,10 +22,11 @@ MIN_PAPERS_CELL = 2     # show a cell only if >= 2 papers contribute (paper is t
 MINP = 5                # "well sampled" threshold for the spread comparison in the footnote
 
 cell = defaultdict(dict)
-for c in A["crosstab_host_x_ictv"]:
+for c in A["crosstab_host_x_viral"]:
     if c["n_papers"] >= MIN_PAPERS_CELL:
         cell[c["host_family"]][c["phage_group"]] = c
-fam_overall = {d["group"]: d for d in A["ictv_family"]}
+fam_overall = {d["group"]: d for d in A["viral_family"]}
+S = A["summary"]
 host_overall = {d["group"]: d for d in A["host_family"]}
 
 # columns: viral families present, ordered by overall family median (desc)
@@ -62,11 +64,11 @@ ax.set_yticks(range(len(hosts))); ax.set_yticklabels([hlab(h) for h in hosts], f
 ax.set_xticks(np.arange(-.5, len(fams), 1), minor=True)
 ax.set_yticks(np.arange(-.5, len(hosts), 1), minor=True)
 ax.grid(which="minor", color=SURF, linewidth=2); ax.tick_params(which="minor", length=0)
-ax.set_title("Median burst size: host family × viral family (genome-based ICTV)", fontsize=11,
+ax.set_title("Median burst size: host family × viral family (from phage genomes)", fontsize=11,
              fontweight="semibold", loc="left", color=INK, pad=10)
 ax.set_ylabel("Host bacterial family (overall median · papers)", fontsize=8, color=INK2)
 
-cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
+cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, extend="both")
 cb.set_label("median burst (log)", fontsize=8, color=INK2)
 cb.set_ticks([12, 20, 30, 50, 100, 200, 300])
 cb.set_ticklabels(["12", "20", "30", "50", "100", "200", "300"])
@@ -84,8 +86,9 @@ cr = sorted(max(v) / min(v) for v in byf.values() if len(v) >= 2)
 fig.text(0.01, -0.02, (
     "Columns: viral family (overall median · papers). Lab values, paper as unit: cell = median of "
     f"per-paper medians, n = papers; blank = fewer than {MIN_PAPERS_CELL} papers. Bold = ≥{MINP} papers.\n"
-    "Viral family = current ICTV family (genome-based) as named in the paper, not verified per phage; "
-    "rows with only Myo-/Sipho-/Podoviridae labels are excluded.\n"
+    f"Viral family = ICTV family of the phage's own GenBank genome (NCBI Taxonomy, ICTV MSL41) for "
+    f"{S['viral_family_from_genome_rows']} of {S['viral_family_rows']} values; otherwise the current ICTV "
+    "family named by the authors. Abolished Myo-/Sipho-/Podoviridae labels are not used.\n"
     f"Well-sampled cells (≥{MINP} papers): host fixed, viral family shifts the median "
     f"{rr[0]:.1f}–{rr[-1]:.1f}×; viral family fixed, host shifts it {cr[0]:.1f}–{cr[-1]:.1f}×."),
     fontsize=6.9, color=INK2, linespacing=1.4, va="top")
