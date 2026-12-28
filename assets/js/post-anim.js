@@ -914,6 +914,35 @@
         var d = el('defs', {}, svg), p = el('pattern', { id: 'pa-speck-' + uid, width: 18, height: 18, patternUnits: 'userSpaceOnUse' }, d), r = rng(5);
         for (var i = 0; i < 16; i++) el('circle', { cx: (r() * 18).toFixed(1), cy: (r() * 18).toFixed(1), r: (0.5 + r() * 0.7).toFixed(2), 'class': 'pa-speck' }, p);
         svg.insertBefore(d, svg.firstChild);
+        material(svg, d);
+    }
+    // glass, agar, lawn, colonies and plaques lit as real ones, from the upper left
+    function material(svg, d) {
+        function grad(k, tag, at, stops) {
+            at.id = 'pa-' + k + '-' + uid; var g = el(tag, at, d);
+            stops.forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] == null ? 1 : s[2] }, g); });
+            return 'url(#' + at.id + ')';
+        }
+        var R = 'radialGradient', L = 'linearGradient', lit = { cx: 0.36, cy: 0.3, r: 0.85 }, across = { x1: 0, x2: 1, y1: 0, y2: 0 }, down = { x1: 0.15, x2: 0.85, y1: 0, y2: 1 };
+        function c(o) { var q = {}; for (var k in o) q[k] = o[k]; return q; }
+        var F = {
+            'pa-dish': grad('dish', L, c(down), [[0, '#d9dcd6', 0.85], [0.3, '#6d6f68', 0.55], [0.7, '#2b2a24', 0.7], [1, '#b9bbb2', 0.75]]),
+            'pa-agar': grad('agar', R, c(lit), [[0, '#d2a45c'], [0.55, '#a8762f'], [0.93, '#7a5019'], [1, '#4d300d']]),
+            'pa-lawn': grad('lawn', R, c(lit), [[0, '#efe4bf'], [0.55, '#d3c291'], [0.93, '#a8965f'], [1, '#6f6138']]),
+            'pa-colony': grad('col', R, { cx: 0.36, cy: 0.3, r: 0.75 }, [[0, '#fffdf2'], [0.3, '#f6e9c0'], [0.8, '#cdb77c'], [1, '#8f7a45']]),
+            'pa-plaque': grad('plq', R, { cx: 0.5, cy: 0.5, r: 0.5 }, [[0, '#5d4a24'], [0.62, '#6b572d'], [0.85, '#94804c', 0.85], [1, '#c4b27d', 0.1]]),
+            'pa-liq': grad('liq', L, c(across), [[0, '#8a5f1c', 0.85], [0.25, '#e3b45f', 0.6], [0.55, '#c4903a', 0.55], [1, '#6f4710', 0.85]]),
+            'pa-glass': grad('gls', L, c(across), [[0, '#ffffff', 0.3], [0.16, '#ffffff', 0.06], [0.24, '#ffffff', 0.55], [0.32, '#ffffff', 0.05], [0.8, '#ffffff', 0.02], [1, '#ffffff', 0.25]]),
+            'pa-body': grad('bod', L, c(across), [[0, '#8f949a'], [0.28, '#f7f8f8'], [0.55, '#c3c8cc'], [1, '#676c72']]),
+            'pa-tip': grad('tip', L, c(across), [[0, '#ffffff', 0.35], [0.35, '#ffffff', 0.7], [1, '#9aa0a6', 0.35]])
+        };
+        for (var k in F) [].forEach.call(svg.querySelectorAll('.' + k), function (e) { e.style.fill = F[k]; });
+        // the lid's reflection and a shadow under the dish
+        [].forEach.call(svg.querySelectorAll('.pa-dish'), function (e) {
+            var x = +e.getAttribute('cx'), y = +e.getAttribute('cy'), q = +e.getAttribute('r'), sh = grad('sh' + x, R, { cx: 0.5, cy: 0.5, r: 0.5 }, [[0, '#000', 0.5], [0.8, '#000', 0.32], [1, '#000', 0]]);
+            var s = el('ellipse', { cx: x + 4, cy: y + 8, rx: q * 1.1, ry: q * 1.08, fill: sh }); e.parentNode.insertBefore(s, e);
+            var a = q - 9; el('path', { d: 'M' + (x - a * 0.94) + ',' + (y - a * 0.1) + ' A' + a + ',' + a + ' 0 0 1 ' + (x - a * 0.1) + ',' + (y - a * 0.94), 'class': 'pa-gloss' }, svg);
+        });
     }
 
     function wire(fig) {

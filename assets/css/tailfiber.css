@@ -538,7 +538,7 @@ body.tf-locked { overflow: hidden; }
 
 .tf-toast {
             position: absolute;
-            bottom: 0.8rem;
+            bottom: 6.2rem; /* clear of the fiber buttons */
             left: 50%;
             transform: translate(-50%, 18px);
             background: rgba(10, 8, 2, 0.85);
@@ -576,6 +576,7 @@ body.tf-locked { overflow: hidden; }
 /* responsive */
 @media (hover: none), (pointer: coarse) {
 .tf-joystick { display: block; }
+.tf-toast { bottom: auto; top: 7.9rem; } /* the joystick is where it would sit */
 }
 
 @media (max-width: 820px) {

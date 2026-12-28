@@ -79,50 +79,25 @@
     ro.observe(canvas);
     resize();
 
-    const PAL = ['244, 196, 48', '26, 128, 64', '196, 30, 58'];
+    // real particles (micro.js), the nearer ones larger and slightly out of focus
+    const PAL = [[244, 196, 48], [92, 176, 122], [226, 104, 118]], KINDS = ['n4', 'n4', 't4', 'lambda', 'icp1'];
     const phages = [];
     for (let i = 0; i < 18; i++) {
         phages.push({
             x: Math.random() * w,
             y: Math.random() * h,
-            size: 10 + Math.random() * 14,
+            size: 7 + Math.pow(Math.random(), 2) * 15,
+            kind: KINDS[i % KINDS.length], v: i,
             vx: (Math.random() - 0.5) * 0.18,
             vy: (Math.random() - 0.5) * 0.18,
             rot: Math.random() * Math.PI * 2,
             rotSpeed: (Math.random() - 0.5) * 0.008,
-            opacity: 0.18 + Math.random() * 0.18,
-            color: PAL[Math.floor(Math.random() * PAL.length)]
+            opacity: 0.4 + Math.random() * 0.3,
+            color: PAL[i % 3 ? 0 : 1 + i % 2]
         });
     }
     function draw(p) {
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.strokeStyle = `rgba(${p.color}, ${p.opacity})`;
-        ctx.fillStyle = `rgba(${p.color}, ${p.opacity})`;
-        ctx.lineWidth = 1.1;
-        const s = p.size;
-        ctx.beginPath();
-        for (let i = 0; i < 6; i++) {
-            const a = (Math.PI * 2 / 6) * i - Math.PI / 2;
-            const px = Math.cos(a) * s * 0.5;
-            const py = Math.sin(a) * s * 0.5;
-            i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(0, s * 0.5);
-        ctx.lineTo(0, s * 1.3);
-        ctx.stroke();
-        for (let i = -1; i <= 1; i += 2) {
-            ctx.beginPath();
-            ctx.moveTo(0, s * 1.3);
-            ctx.quadraticCurveTo(i * s * 0.3, s * 1.45, i * s * 0.5, s * 1.7);
-            ctx.stroke();
-        }
-        ctx.restore();
+        window.Micro.phage(ctx, p.kind, p.x, p.y, p.rot, p.size, { tint: p.color, alpha: p.opacity, v: p.v, blur: p.size > 14 ? p.size * 0.12 : p.size < 9 ? 1 : 0 });
     }
     let cVisible = false, cLooping = false;
     function tick() {

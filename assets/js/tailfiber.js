@@ -2,13 +2,14 @@
    TAILFIBER — playable mini-game v2
    Real-phage character select, duration choice, 4 receptors,
    difficulty levels, stats tracking, biology results screen,
-   virtual joystick for touch.
+   virtual joystick for touch. The particles and cells are drawn by micro.js.
 =============================================================== */
 (function() {
     const wrap = document.getElementById('tfWrap');
     if (!wrap) return;
     const canvas = document.getElementById('tfCanvas');
     const ctx = canvas.getContext('2d');
+    const Mi = window.Micro;
     const overlay = document.getElementById('tfOverlay');
     const overlayCard = document.getElementById('tfOverlayCard');
     const scoreEl = document.getElementById('tfScore');
@@ -71,6 +72,9 @@
             lore: 'ICP1: myovirus that infects Vibrio cholerae O1 by binding the O-antigen of LPS. Carries anti-CRISPR genes — takes less damage from host defenses.'
         }
     };
+    const LYSE = 0.42;   // seconds from a good dock to the burst
+    const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    Object.values(RECEPTORS).forEach(r => { r.rgb = rgb(r.color); });
     const PHAGE_KEYS = ['generic', 't4', 'lambda', 'n4', 'icp1'];
 
     const DURATIONS = [
@@ -163,8 +167,8 @@
                 tone(f, 0.16, { type: 'triangle', vol: 0.32 });
                 tone(f * 2, 0.1, { type: 'sine', vol: 0.12, at: 0.03 });
                 // the lysis: a wet splash, then progeny popping out
-                noise(0.35, { freq: 2600, to: 500, q: 0.9, vol: 0.2, at: 0.05 });
-                for (let i = 0; i < 6; i++) tone(900 + Math.random() * 1400, 0.05, { vol: 0.07, at: 0.1 + i * 0.035 + Math.random() * 0.02 });
+                noise(0.4, { freq: 2600, to: 400, q: 0.9, vol: 0.24, at: LYSE });
+                for (let i = 0; i < 6; i++) tone(900 + Math.random() * 1400, 0.05, { vol: 0.07, at: LYSE + 0.05 + i * 0.035 + Math.random() * 0.02 });
             },
             wrong()  { tone(180, 0.18, { type: 'square', to: 90, vol: 0.13 }); noise(0.08, { freq: 400, q: 2, vol: 0.12 }); },
             hurt()   { tone(220, 0.22, { type: 'sawtooth', to: 70, vol: 0.16 }); noise(0.18, { freq: 900, to: 200, vol: 0.2 }); },
@@ -210,7 +214,8 @@
     })();
     const BUZZ = { dock: 18, combo: [14, 30, 22], wrong: 45, hurt: [70, 40, 70], engulf: [160, 60, 90], fiber: 8, level: [20, 50, 20, 50, 40], warn: [30, 80, 30], beat: [35, 120, 25], over: [120, 70, 220] };
 
-    let W, H, dpr;
+    let W, H, dpr, U = 1, backdrop = null;
+    let lysing = [], fragments = [], stuck = [], motes = null, clockT = 0;
     let state = 'setup'; // setup | playing | paused | over
     let player, bacteria, antibodies, macrophages, particles;
     let score, hp, lyses, missed, neutralized, macHits, dockAttempts, timeLeft, elapsed;
@@ -229,11 +234,15 @@
     const hapticBtn = document.getElementById('tfHapticBtn');
 
     function resize() {
-        dpr = devicePixelRatio || 1;
+        dpr = Math.min(2, devicePixelRatio || 1);
         const r = canvas.getBoundingClientRect();
         W = r.width; H = r.height;
         canvas.width = W * dpr; canvas.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        Mi.dpr = Math.min(2, dpr);
+        U = Math.max(0.8, Math.min(1.45, Math.sqrt(W * H) / 540));   // drawn size follows the field
+        backdrop = null;
+        if (state !== 'playing' && W) render();
     }
 
     function rand(min, max) { return min + Math.random() * (max - min); }
@@ -245,10 +254,10 @@
         return {
             x: W / 2, y: H / 2,
             vx: 0, vy: 0,
-            size: 11,
+            size: 11 * U,
             speed: 0.42 * p.speed,
             friction: 0.92,
-            rot: 0,
+            rot: -Math.PI / 2, ang: Math.PI / 2,
             invuln: 0
         };
     }
@@ -258,18 +267,22 @@
         if (level === 2) return ['lps', 'ompc', 'lamb', 'pili'];
         return ['lps', 'ompc', 'lamb', 'pili', 'nfra'];
     }
+    const TOP = () => Math.min(W < 480 ? 165 : 130, H * 0.3), LOW = () => Math.min(105, H * 0.22);
     function makeBacterium() {
         const margin = 60;
-        const x = rand(margin, W - margin);
-        const y = rand(margin, H - margin);
+        let x = rand(margin, W - margin);
+        let y = rand(TOP(), H - LOW());   // clear of the HUD and the fiber buttons
+        // not on top of the player or another cell, if there is room elsewhere
+        for (let k = 0; k < 14 && ((player && Math.hypot(x - player.x, y - player.y) < 110 * U) || bacteria.some(b => Math.hypot(x - b.x, y - b.y) < 85 * U)); k++) { x = rand(margin, W - margin); y = rand(TOP(), H - LOW()); }
         const pool = activeReceptorsForLevel();
         const receptor = pool[Math.floor(Math.random() * pool.length)];
         return {
             x, y,
             vx: rand(-0.06, 0.06),
             vy: rand(-0.06, 0.06),
-            len: rand(34, 46),
-            rad: 12,
+            len: rand(66, 80) * U,
+            rad: 15 * U,
+            v: Math.floor(Math.random() * 3), age: 0,
             rot: rand(0, Math.PI * 2),
             rotSpeed: rand(-0.002, 0.002),
             receptor,
@@ -285,12 +298,12 @@
         else if (side === 1) { x = W + 20;  y = rand(0, H); vx = -sp; vy = rand(-0.1, 0.1); }
         else if (side === 2) { x = rand(0, W); y = -20;     vx = rand(-0.1, 0.1); vy = sp; }
         else                 { x = rand(0, W); y = H + 20;  vx = rand(-0.1, 0.1); vy = -sp; }
-        return { x, y, vx, vy, size: 10, rot: rand(0, Math.PI * 2), rotSpeed: rand(-0.02, 0.02) };
+        return { x, y, vx, vy, size: 11 * U, rot: rand(0, Math.PI * 2), rotSpeed: rand(-0.02, 0.02) };
     }
     function makeMacrophage() {
         const x = Math.random() < 0.5 ? -40 : W + 40;
         const y = rand(40, H - 40);
-        return { x, y, vx: 0, vy: 0, size: 28, speed: 0.16 + level * 0.02, wobble: 0 };
+        return { x, y, vx: 0, vy: 0, size: 30 * U, speed: 0.16 + level * 0.02, wobble: 0 };
     }
     function makeParticle(x, y, color, opts = {}) {
         return {
@@ -301,7 +314,8 @@
             color,
             life: opts.life ?? rand(0.6, 1.2),
             age: 0,
-            kind: opts.kind || 'spark'
+            kind: opts.kind || 'spark',
+            ang: rand(0, Math.PI * 2), spin: rand(-5, 5), v: Math.floor(Math.random() * 3), rgb: opts.rgb
         };
     }
 
@@ -501,6 +515,7 @@
         player = makePlayer();
         const p = PHAGES[chosenPhage];
         bacteria = []; antibodies = []; macrophages = []; particles = [];
+        lysing = []; fragments = []; stuck = [];
         score = 0; hp = p.hpMax; lyses = 0;
         missed = 0; neutralized = 0; macHits = 0; dockAttempts = 0;
         timeLeft = chosenDuration; elapsed = 0;
@@ -617,13 +632,18 @@
         if (Math.abs(player.vx) > 0.05 || Math.abs(player.vy) > 0.05) {
             player.rot = Math.atan2(player.vy, player.vx);
         }
+        // the tail leads, and swings round to face a cell that is close enough to dock
+        let face = player.rot, near = 90 * U;
+        bacteria.forEach(b => { const d = Math.hypot(b.x - player.x, b.y - player.y); if (d < near) { near = d; face = Math.atan2(b.y - player.y, b.x - player.x); } });
+        const turn = Math.atan2(Math.sin(face + Math.PI - player.ang), Math.cos(face + Math.PI - player.ang));
+        player.ang += turn * Math.min(1, dt * 11);
         player.invuln = Math.max(0, player.invuln - dt);
 
         // Bacteria: drift, gentle attraction toward player when near
         bacteria.forEach(b => {
             b.x += b.vx; b.y += b.vy; b.rot += b.rotSpeed; b.pulse += dt * 2;
             if (b.x < 20 || b.x > W - 20) b.vx *= -1;
-            if (b.y < 20 || b.y > H - 20) b.vy *= -1;
+            if (b.y < TOP()) b.vy = Math.abs(b.vy); else if (b.y > H - LOW()) b.vy = -Math.abs(b.vy);
             const px = player.x - b.x, py = player.y - b.y;
             const d = Math.hypot(px, py);
             if (d < 70 && d > 0) {
@@ -631,8 +651,12 @@
                 b.vy += (py / d) * 0.004;
             }
             // Collision
-            const r = (player.size + b.rad) * 0.95;
-            if (dist2(player, b) < r * r) {
+            b.age += dt;
+            // distance to the rod's surface, so the phage docks wherever it touches
+            const hl = Math.max(0, b.len / 2 - b.rad), bc = Math.cos(b.rot), bs = Math.sin(b.rot);
+            const along = Math.max(-hl, Math.min(hl, px * bc + py * bs));
+            const sx = b.x + along * bc, sy = b.y + along * bs;
+            if (Math.hypot(player.x - sx, player.y - sy) < player.size * 0.8 + b.rad) {
                 dockAttempts++;
                 if (b.receptor === currentFiber) {
                     const p = PHAGES[chosenPhage];
@@ -651,18 +675,15 @@
                     scoreEl.textContent = score;
                     lysesEl.textContent = lyses;
                     hp = Math.min(p.hpMax, hp + 6); updateHP();
-                    const c = RECEPTORS[b.receptor].color;
                     const burstCount = 18 + Math.min(20, Math.floor(p.burstBonus / 5));
-                    for (let i = 0; i < burstCount; i++) {
-                        particles.push(makeParticle(b.x, b.y, c, { life: rand(0.5, 1.0), kind: 'phage', size: rand(2, 4) }));
-                    }
+                    lysing.push({ b, t: 0, n: burstCount, along, th: Math.atan2(player.y - sy, player.x - sx) - b.rot });
                     b.hp = 0;
                     if (lyses === 3) showToast('Tip: swap fibers with 1/2/3/4.', 2400);
                     if (lyses === 6) showToast('Tip: avoid the Y-shaped antibodies.', 2400);
                     if (lyses === 10) showToast('Excellent adsorption efficiency!', 2400);
                 } else {
                     missed++;
-                    const a = Math.atan2(player.y - b.y, player.x - b.x);
+                    const a = Math.atan2(player.y - sy, player.x - sx);
                     player.vx += Math.cos(a) * 2.2;
                     player.vy += Math.sin(a) * 2.2;
                     if (player.invuln <= 0) {
@@ -675,6 +696,11 @@
             }
         });
         bacteria = bacteria.filter(b => b.hp > 0);
+        // cells are solid: they nudge each other apart instead of overlapping
+        for (let i = 0; i < bacteria.length; i++) for (let j = i + 1; j < bacteria.length; j++) {
+            const a = bacteria[i], b = bacteria[j], ex = b.x - a.x, ey = b.y - a.y, d = Math.hypot(ex, ey) || 1, gap = (a.len + b.len) * 0.52 - d;
+            if (gap > 0) { const k = Math.min(1.2, gap * 0.03); a.x -= ex / d * k; a.y -= ey / d * k; b.x += ex / d * k; b.y += ey / d * k; }
+        }
 
         // Spawn bacteria
         spawnT -= dt;
@@ -697,7 +723,7 @@
             if (dist2(player, a) < r * r) {
                 hurt(12, 'antibody');
                 a.dead = true;
-                for (let i = 0; i < 6; i++) particles.push(makeParticle(a.x, a.y, '#c4a8ff', { life: 0.5 }));
+                stuck.push({ a: Math.atan2(a.y - player.y, a.x - player.x), t: 0 });
             }
         });
         antibodies = antibodies.filter(a => !a.dead && a.x > -60 && a.x < W + 60 && a.y > -60 && a.y < H + 60);
@@ -731,8 +757,9 @@
         particles.forEach(p => {
             p.age += dt;
             p.x += p.vx; p.y += p.vy;
-            p.vx *= 0.96; p.vy *= 0.96;
+            p.vx *= 0.96; p.vy *= 0.96; p.ang += p.spin * dt; p.spin *= 0.985;
         });
+        stepLysis(dt);
         particles = particles.filter(p => p.age < p.life);
 
         // Cycling tips
@@ -756,176 +783,157 @@
         floats = floats.filter(f => f.age < f.life);
     }
 
+    /* A good dock plays out as a real infection, sped up: the genome goes in, the
+       rod rounds up as its wall is cut, then it tears and the progeny come out. */
+    function stepLysis(dt) {
+        lysing.forEach(l => {
+            l.t += dt; l.b.x += l.b.vx * 0.5; l.b.y += l.b.vy * 0.5;
+            if (l.t < LYSE || l.done) return;
+            l.done = true;
+            const b = l.b, tint = PHAGE_LOOK[chosenPhage].tint;
+            for (let i = 0; i < l.n; i++) {
+                const a = rand(0, Math.PI * 2), sp = rand(0.8, 4.4) * U, r0 = rand(0, b.rad * 0.8);
+                particles.push(makeParticle(b.x + Math.cos(a) * r0, b.y + Math.sin(a) * r0, '', { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rand(1.0, 2.1), kind: 'phage', size: rand(4.2, 5.4) * U, rgb: tint }));
+            }
+            for (let i = 0; i < 9; i++) {
+                const a = i / 9 * Math.PI * 2 + rand(-0.25, 0.25);
+                fragments.push({ x: b.x + Math.cos(a) * b.rad, y: b.y + Math.sin(a) * b.rad, a, vx: Math.cos(a) * rand(0.8, 2.4) * U, vy: Math.sin(a) * rand(0.8, 2.4) * U, spin: rand(-2.5, 2.5), r: b.rad * rand(0.7, 1.05), len: rand(0.25, 0.55), t: 0, life: rand(0.9, 1.6) });
+            }
+        });
+        lysing = lysing.filter(l => l.t < LYSE + 1.1);
+        fragments.forEach(f => { f.t += dt; f.x += f.vx; f.y += f.vy; f.vx *= 0.955; f.vy *= 0.955; f.a += f.spin * dt; });
+        fragments = fragments.filter(f => f.t < f.life);
+        stuck.forEach(q => { q.t += dt; });
+        stuck = stuck.filter(q => q.t < 2.2).slice(-5);
+    }
+
     // ===== Render =====
+    const CELL = [132, 146, 104];
+    // head colour, and head radius relative to the player's size
+    const PHAGE_LOOK = {
+        generic: { tint: [232, 200, 120], k: 0.86 }, t4: { tint: [244, 196, 48], k: 0.74 }, lambda: { tint: [226, 176, 120], k: 0.84 },
+        n4: { tint: [246, 190, 62], k: 1.08 }, icp1: { tint: [216, 202, 150], k: 0.8 }
+    };
+
+    /* The field: a slide of medium with other cells far out of focus, darkening
+       toward the edge of the lens. Painted once per size; it slides a little as you swim. */
+    function makeBackdrop() {
+        const q = 0.75, pad = 24, w = W + pad * 2, h = H + pad * 2, c = document.createElement('canvas'), g = c.getContext('2d');
+        let k = 11; const seeded = () => (k = (k * 1664525 + 1013904223) >>> 0) / 4294967296;
+        c.width = w * q; c.height = h * q; g.scale(q, q);
+        g.fillStyle = '#060d0b'; g.fillRect(0, 0, w, h);
+        Mi.glow(g, w * 0.36, h * 0.24, Math.max(w, h) * 0.72, [58, 104, 88], 0.62);
+        Mi.glow(g, w * 0.86, h * 0.86, Math.max(w, h) * 0.5, [96, 84, 40], 0.3);
+        for (let L = 0; L < 2; L++) {
+            const n = Math.round((L ? 7 : 13) * Math.max(0.6, W * H / 330000));
+            for (let i = 0; i < n; i++) {
+                const r = (L ? 24 : 15) * U * (0.8 + seeded() * 0.5);
+                Mi.rod(g, seeded() * w, seeded() * h, seeded() * 6.28, r * 1.5, r, { tint: L ? [92, 122, 92] : [62, 92, 80], blur: r * (L ? 0.36 : 0.5), alpha: L ? 0.26 : 0.34, v: i });
+            }
+        }
+        const v = g.createRadialGradient(w / 2, h * 0.46, Math.min(w, h) * 0.36, w / 2, h / 2, Math.hypot(w, h) * 0.56);
+        v.addColorStop(0, 'rgba(2,5,4,0)'); v.addColorStop(1, 'rgba(2,5,4,0.72)');
+        g.fillStyle = v; g.fillRect(0, 0, w, h);
+        motes = Array.from({ length: 34 }, () => ({ x: seeded(), y: seeded(), z: 0.3 + seeded() * 0.7, p: seeded() * 6.28 }));
+        return { c, pad };
+    }
+    function drawBackdrop() {
+        if (!backdrop) backdrop = makeBackdrop();
+        const mx = player ? player.x / W - 0.5 : 0, my = player ? player.y / H - 0.5 : 0, P = backdrop.pad, k = reduceMotion ? 0 : 24;
+        ctx.drawImage(backdrop.c, -P - mx * k, -P - my * k, W + P * 2, H + P * 2);
+        motes.forEach(m => {
+            const x = ((m.x * W + clockT * 7 * m.z + Math.sin(clockT * 0.5 + m.p) * 9 - mx * 60 * m.z) % W + W) % W, y = ((m.y * H + Math.cos(clockT * 0.4 + m.p) * 12 - my * 60 * m.z) % H + H) % H;
+            Mi.glow(ctx, x, y, (2 + 5 * (1 - m.z)) * U, [206, 226, 190], 0.16 + 0.24 * m.z);
+        });
+    }
+    const shadow = (x, y, r, a) => Mi.glow(ctx, x + 5 * U, y + 8 * U, r, [0, 4, 3], a);
+
     function drawPlayer() {
-        const c = RECEPTORS[currentFiber].color;
-        ctx.save();
-        ctx.translate(player.x, player.y);
-        ctx.rotate(player.rot + Math.PI / 2);
-        const s = player.size;
-        ctx.beginPath();
-        for (let i = 0; i < 6; i++) {
-            const a = (Math.PI * 2 / 6) * i - Math.PI / 2;
-            const px = Math.cos(a) * s * 0.7;
-            const py = Math.sin(a) * s * 0.7;
-            i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fillStyle = `${c}cc`; ctx.fill();
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = c;
-        ctx.shadowColor = c;
-        ctx.shadowBlur = player.invuln > 0 ? 0 : 8;
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-        if (chosenPhage === 'n4') {
-            // N4 is a podovirus: short, stubby non-contractile tail, no baseplate
-            // or long tail fibers — just a stub with a couple of short fiber tips.
-            ctx.beginPath();
-            ctx.moveTo(0, s * 0.7); ctx.lineTo(0, s * 0.95);
-            ctx.lineWidth = 2.2; ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(-s * 0.12, s * 0.88); ctx.lineTo(-s * 0.32, s * 1.02);
-            ctx.moveTo(s * 0.12, s * 0.88); ctx.lineTo(s * 0.32, s * 1.02);
-            ctx.lineWidth = 1.3; ctx.stroke();
-        } else {
-            ctx.beginPath();
-            ctx.moveTo(0, s * 0.7); ctx.lineTo(0, s * 1.6);
-            ctx.lineWidth = 1.5; ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(-s * 0.4, s * 1.5); ctx.lineTo(s * 0.4, s * 1.5);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(0, s * 1.6); ctx.lineTo(-s * 0.8, s * 2.2);
-            ctx.moveTo(0, s * 1.6); ctx.lineTo(s * 0.8, s * 2.2);
-            ctx.lineWidth = 1.4; ctx.stroke();
-        }
-        if (player.invuln > 0 && Math.floor(player.invuln * 20) % 2 === 0) {
-            ctx.globalAlpha = 0.3;
-            ctx.fillStyle = '#fff';
-            ctx.beginPath();
-            ctx.arc(0, 0, s * 0.7, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.globalAlpha = 1;
+        const look = PHAGE_LOOK[chosenPhage], R = player.size * look.k, tip = Mi.tip(chosenPhage) * R;
+        const c = RECEPTORS[currentFiber].rgb, ux = Math.cos(player.ang), uy = Math.sin(player.ang);
+        // the hit point sits between head and tail tip, so the whole particle feels solid
+        const hx = player.x + ux * tip * 0.42, hy = player.y + uy * tip * 0.42;
+        shadow(player.x, player.y, tip * 0.95, 0.55);
+        Mi.glow(ctx, player.x, player.y, tip * 1.25, look.tint, 0.13);
+        Mi.glow(ctx, hx - ux * tip, hy - uy * tip, R * 1.7, c, 0.5 + 0.12 * Math.sin(clockT * 6));
+        const blink = player.invuln > 0 && Math.floor(player.invuln * 20) % 2 === 0;
+        Mi.phage(ctx, chosenPhage, hx, hy, player.ang + (reduceMotion ? 0 : Math.sin(clockT * 5) * 0.05), R, { tint: look.tint, tip: c, alpha: blink ? 0.45 : 1 });
+        // antibodies that hit stay on the capsid for a while
+        stuck.forEach(q => { const a = q.a; Mi.igg(ctx, hx + Math.cos(a) * R * 1.75, hy + Math.sin(a) * R * 1.75, a, 9 * U, { alpha: 1 - Math.max(0, q.t - 1.4) / 0.8 }); });
+    }
+
+    function drawPili(b, half) {
+        const c = RECEPTORS.pili.rgb;
+        ctx.save(); ctx.lineCap = 'round';
+        for (let i = 0; i < 12; i++) {
+            const top = i % 2 ? 1 : -1, u = (i / 11) * 2 - 1, bx = u * (half + b.rad * 0.5), by = top * b.rad * Math.sqrt(Math.max(0.1, 1 - Math.pow(Math.max(0, Math.abs(bx) - half) / b.rad, 2)));
+            const L = (13 + (i * 7 % 9)) * U, w = Math.sin(clockT * 2.2 + i * 1.7 + b.pulse * 0.2) * 5 * U;
+            for (let k = 0; k < 2; k++) {
+                ctx.strokeStyle = k ? `rgba(${c.map(v => Math.round(v * 0.5 + 127)).join()},0.75)` : `rgba(${c.join()},0.8)`; ctx.lineWidth = (k ? 0.6 : 1.7) * U;
+                ctx.beginPath(); ctx.moveTo(bx, by * 0.92); ctx.quadraticCurveTo(bx + u * 5 * U, by + top * L * 0.5, bx + u * 9 * U + w, by + top * L); ctx.stroke();
+            }
         }
         ctx.restore();
     }
-
     function drawBacterium(b) {
-        const rec = RECEPTORS[b.receptor];
-        ctx.save();
-        ctx.translate(b.x, b.y);
-        ctx.rotate(b.rot);
-        const len = b.len, rad = b.rad;
-        const grd = ctx.createLinearGradient(-len/2, 0, len/2, 0);
-        grd.addColorStop(0, 'rgba(26, 128, 64, 0.25)');
-        grd.addColorStop(1, 'rgba(26, 128, 64, 0.10)');
-        ctx.beginPath();
-        ctx.moveTo(-len/2 + rad, -rad);
-        ctx.lineTo(len/2 - rad, -rad);
-        ctx.arc(len/2 - rad, 0, rad, -Math.PI/2, Math.PI/2);
-        ctx.lineTo(-len/2 + rad, rad);
-        ctx.arc(-len/2 + rad, 0, rad, Math.PI/2, Math.PI*1.5);
-        ctx.closePath();
-        ctx.fillStyle = grd; ctx.fill();
-        ctx.strokeStyle = '#1a8040'; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.shadowColor = rec.glow;
-        ctx.shadowBlur = 12 + Math.sin(b.pulse) * 3;
-        ctx.fillStyle = rec.color;
-        for (let i = -1; i <= 1; i++) {
-            ctx.beginPath();
-            ctx.arc(i * (len/3 - 4), 0, 3.2, 0, Math.PI * 2);
-            ctx.fill();
-        }
-        // Pili decoration if this is a pili bacterium
-        if (b.receptor === 'pili') {
-            ctx.shadowBlur = 0;
-            ctx.strokeStyle = rec.color;
-            ctx.lineWidth = 1;
-            for (let i = -1; i <= 1; i++) {
-                ctx.beginPath();
-                ctx.moveTo(i * (len/3 - 4), -rad);
-                ctx.lineTo(i * (len/3 - 4) + (i || 1) * 4, -rad - 6);
-                ctx.stroke();
-                ctx.beginPath();
-                ctx.moveTo(i * (len/3 - 4), rad);
-                ctx.lineTo(i * (len/3 - 4) + (i || 1) * 4, rad + 6);
-                ctx.stroke();
-            }
-        }
-        ctx.shadowBlur = 0;
+        const rec = RECEPTORS[b.receptor], half = Math.max(0, b.len / 2 - b.rad), pop = Math.min(1, (b.age ?? 1) / 0.6);
+        ctx.save(); ctx.globalAlpha = pop;
+        shadow(b.x, b.y, b.len * 0.72, 0.6);
+        Mi.glow(ctx, b.x, b.y, b.len * 0.92, rec.rgb, 0.2 + 0.05 * Math.sin(b.pulse));
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot);
+        Mi.flagella(ctx, -half - b.rad * 0.85, 0, Math.PI, b.len * 0.85, 4.2 * U, clockT + b.pulse * 0.1, 1.1 * U, 'rgba(188,198,150,0.42)');
+        if (b.receptor === 'pili') drawPili(b, half);
         ctx.restore();
-        ctx.save();
-        ctx.font = 'bold 9px JetBrains Mono, monospace';
-        ctx.fillStyle = rec.color;
-        ctx.textAlign = 'center';
-        ctx.globalAlpha = 0.85;
-        ctx.fillText(rec.name, b.x, b.y - rad - 10);
+        Mi.rod(ctx, b.x, b.y, b.rot, half, b.rad, { tint: Mi.mix(CELL, rec.rgb, 0.14), rec: b.receptor, dot: rec.rgb, v: b.v });
+        label(rec.name, b.x, b.y - b.rad - (Math.abs(Math.sin(b.rot)) * half) - 9, rec.color);
         ctx.restore();
+    }
+    function label(t, x, y, c) {
+        ctx.font = `600 ${Math.round(10 * Math.min(1.15, U + 0.1))}px JetBrains Mono, monospace`; ctx.textAlign = 'center';
+        ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(4,9,7,0.8)';
+        ctx.strokeText(t, x, y); ctx.fillStyle = c; ctx.fillText(t, x, y);
+    }
+    function drawLysing(l) {
+        const b = l.b, rec = RECEPTORS[b.receptor], look = PHAGE_LOOK[chosenPhage], k = Math.min(1, l.t / LYSE), half = Math.max(0, b.len / 2 - b.rad);
+        if (k < 1) {
+            // rounding up, with progeny showing through as the envelope thins
+            const e = k * k * (3 - 2 * k), h = half * (1 - e), r = b.rad * (1 + 0.42 * e), jit = reduceMotion ? 0 : k * 1.3 * U;
+            const x = b.x + (Math.random() - 0.5) * jit, y = b.y + (Math.random() - 0.5) * jit;
+            shadow(x, y, b.len * 0.7, 0.6);
+            Mi.glow(ctx, x, y, r * (1.8 + e), [255, 196, 110], 0.3 + 0.5 * e);
+            Mi.rod(ctx, x, y, b.rot, h, r, { tint: Mi.mix(CELL, [120, 60, 50], 0.3), v: b.v, alpha: 1 - e * 0.55 });
+            for (let i = 0; i < 9 * e; i++) { const a = i * 2.4, q = Math.sqrt((i + 0.5) / 9) * r * 0.66; Mi.phage(ctx, 'n4', x + Math.cos(a) * q + Math.cos(b.rot) * h * Math.cos(a), y + Math.sin(a) * q + Math.sin(b.rot) * h * Math.cos(a), a * 3, 3.6 * U, { tint: look.tint, v: i }); }
+            Mi.rod(ctx, x, y, b.rot, h, r, { tint: Mi.mix(CELL, [244, 150, 110], 0.4), rec: b.receptor, dot: rec.rgb, v: b.v, glass: 0.16 });
+            // the phage that did it, its capsid emptying
+            const sx = b.x + Math.cos(b.rot) * l.along * (1 - e), sy = b.y + Math.sin(b.rot) * l.along * (1 - e), th = l.th + b.rot, R = player.size * look.k;
+            Mi.phage(ctx, chosenPhage, sx + Math.cos(th) * r, sy + Math.sin(th) * r, th, R, { at: 'tip', tint: look.tint, tip: rec.rgb, ghost: k > 0.35 });
+        } else {
+            // cytoplasm spilling out, and the pressure front ahead of it
+            const u = (l.t - LYSE) / 1.1, o = 1 - Math.pow(1 - u, 3);
+            Mi.glow(ctx, b.x, b.y, b.rad * (2 + 6.5 * o), [255, 224, 160], 0.85 * Math.pow(1 - u, 3));
+            Mi.glow(ctx, b.x - 6 * U, b.y + 4 * U, b.rad * (1.8 + 3.6 * o), [168, 150, 96], 0.42 * (1 - u));
+            Mi.glow(ctx, b.x + 9 * U, b.y - 5 * U, b.rad * (1.5 + 3 * o), [132, 128, 84], 0.36 * (1 - u));
+            if (!reduceMotion) { ctx.strokeStyle = `rgba(255,240,205,${(0.26 * Math.pow(1 - u, 2)).toFixed(3)})`; ctx.lineWidth = 5 * U * (1 - u) + 0.5; ctx.beginPath(); ctx.arc(b.x, b.y, b.rad * (1.3 + 5.2 * o), 0, Math.PI * 2); ctx.stroke(); }
+        }
     }
 
     function drawAntibody(a) {
-        ctx.save();
-        ctx.translate(a.x, a.y);
-        ctx.rotate(a.rot);
-        ctx.strokeStyle = '#c4a8ff'; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
-        const s = a.size;
-        ctx.beginPath();
-        ctx.moveTo(0, s); ctx.lineTo(0, -s * 0.2);
-        ctx.moveTo(0, -s * 0.2); ctx.lineTo(-s * 0.7, -s);
-        ctx.moveTo(0, -s * 0.2); ctx.lineTo(s * 0.7, -s);
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(196, 168, 255, 0.4)';
-        ctx.beginPath();
-        ctx.arc(-s * 0.7, -s, 1.6, 0, Math.PI * 2);
-        ctx.arc(s * 0.7, -s, 1.6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        shadow(a.x, a.y, a.size * 1.5, 0.5);
+        Mi.glow(ctx, a.x, a.y, a.size * 2, [178, 150, 246], 0.16);
+        Mi.igg(ctx, a.x, a.y, a.rot, a.size);
     }
 
     function drawMacrophage(m) {
-        ctx.save();
-        ctx.translate(m.x, m.y);
-        const s = m.size + Math.sin(m.wobble) * 1.5;
-        ctx.fillStyle = 'rgba(196, 30, 58, 0.18)';
-        ctx.beginPath(); ctx.arc(0, 0, s + 4, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(196, 30, 58, 0.42)';
-        ctx.beginPath(); ctx.arc(0, 0, s, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(196, 30, 58, 0.55)'; ctx.lineWidth = 1;
-        for (let i = 0; i < 6; i++) {
-            const a = (Math.PI * 2 / 6) * i + m.wobble * 0.2;
-            ctx.beginPath();
-            ctx.moveTo(Math.cos(a) * s, Math.sin(a) * s);
-            ctx.lineTo(Math.cos(a) * (s + 6), Math.sin(a) * (s + 6));
-            ctx.stroke();
-        }
-        ctx.restore();
+        const s = m.size * (1 + 0.03 * Math.sin(m.wobble));
+        shadow(m.x, m.y, s * 2, 0.75);
+        Mi.glow(ctx, m.x, m.y, s * 2.2, [196, 50, 66], 0.22);
+        Mi.macrophage(ctx, m.x, m.y, m.wobble * 0.06, s, clockT);
     }
 
     function drawParticle(p) {
-        const t = 1 - p.age / p.life;
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = t;
-        if (p.kind === 'phage') {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size * t, 0, Math.PI * 2);
-            ctx.fill();
-        } else {
-            ctx.fillRect(p.x - p.size/2, p.y - p.size/2, p.size, p.size);
-        }
-        ctx.globalAlpha = 1;
-    }
-
-    function drawGrid() {
-        ctx.strokeStyle = 'rgba(244, 196, 48, 0.04)';
-        ctx.lineWidth = 1;
-        const step = 30;
-        for (let x = 0; x < W; x += step) {
-            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-        }
-        for (let y = 0; y < H; y += step) {
-            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-        }
+        const t = p.age / p.life, a = 1 - Math.pow(t, 3);
+        if (p.kind === 'phage') Mi.phage(ctx, chosenPhage, p.x, p.y, p.ang, p.size * PHAGE_LOOK[chosenPhage].k, { tint: p.rgb, alpha: a, v: p.v });
+        else Mi.glow(ctx, p.x, p.y, p.size * 2, [255, 230, 170], a);
     }
 
     function render() {
@@ -937,16 +945,23 @@
         const sx = shake > 0 ? (Math.random() - 0.5) * shake * 14 : 0;
         const sy = shake > 0 ? (Math.random() - 0.5) * shake * 14 : 0;
         ctx.setTransform(dpr, 0, 0, dpr, sx * dpr, sy * dpr);
-        ctx.clearRect(0, 0, W, H);
-        drawGrid();
-        macrophages.forEach(drawMacrophage);
+        ctx.imageSmoothingQuality = 'high';
+        drawBackdrop();
+        if (state === 'setup' || !player) { DECOR.forEach(d => drawBacterium({ ...d, x: d.x * W, y: d.y * H, len: 74 * U, rad: 15 * U })); return; }
+        lysing.forEach(drawLysing);
         bacteria.forEach(drawBacterium);
+        fragments.forEach(f => Mi.shard(ctx, f.x, f.y, f.a, f.r, f.len, [150, 158, 112], 1 - f.t / f.life));
+        macrophages.forEach(drawMacrophage);
         antibodies.forEach(drawAntibody);
         particles.forEach(drawParticle);
         drawPlayer();
         floats.forEach(drawFloat);
         if (combo >= 2 && comboT > 0) drawChain();
     }
+    const DECOR = [
+        { x: 0.24, y: 0.2, rot: 0.2, pulse: 0, receptor: 'lps', v: 0 }, { x: 0.78, y: 0.16, rot: -0.4, pulse: 1, receptor: 'ompc', v: 1 },
+        { x: 0.8, y: 0.88, rot: 0.6, pulse: 2, receptor: 'lamb', v: 2 }, { x: 0.18, y: 0.86, rot: 0.3, pulse: 1.5, receptor: 'pili', v: 1 }
+    ];
     function drawFloat(f) {
         const t = f.age / f.life, a = t < 0.15 ? t / 0.15 : 1 - Math.max(0, (t - 0.55) / 0.45);
         ctx.save();
@@ -963,9 +978,9 @@
         const k = Math.max(0, comboT / 3.2), c = RECEPTORS[currentFiber].color;
         ctx.save();
         ctx.strokeStyle = c; ctx.globalAlpha = 0.75; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(player.x, player.y, player.size * 2.4, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(player.x, player.y, player.size * 3, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); ctx.stroke();
         ctx.globalAlpha = 1; ctx.font = '700 11px JetBrains Mono, monospace'; ctx.textAlign = 'center';
-        ctx.fillStyle = c; ctx.fillText('×' + combo, player.x, player.y - player.size * 2.4 - 6);
+        ctx.fillStyle = c; ctx.fillText('×' + combo, player.x, player.y - player.size * 3 - 6);
         ctx.restore();
     }
 
@@ -973,6 +988,7 @@
         if (state !== 'playing') return;
         const dt = Math.min(0.05, (t - lastT) / 1000);
         lastT = t;
+        clockT += dt;
         update(dt);
         render();
         rafId = requestAnimationFrame(tick);
@@ -1171,17 +1187,4 @@
     renderSetup();
     syncFeel();
 
-    // Decorative idle render so the canvas isn't blank
-    function idleFrame() {
-        ctx.clearRect(0, 0, W, H);
-        drawGrid();
-        const decor = [
-            { x: W * 0.30, y: H * 0.42, len: 36, rad: 11, rot: 0.2, pulse: 0, receptor: 'lps' },
-            { x: W * 0.70, y: H * 0.58, len: 38, rad: 12, rot: -0.4, pulse: 1.0, receptor: 'ompc' },
-            { x: W * 0.50, y: H * 0.30, len: 32, rad: 10, rot: 0.6, pulse: 2.0, receptor: 'lamb' },
-            { x: W * 0.30, y: H * 0.74, len: 34, rad: 11, rot: 0.3, pulse: 1.5, receptor: 'pili' }
-        ];
-        decor.forEach(drawBacterium);
-    }
-    idleFrame();
 })();

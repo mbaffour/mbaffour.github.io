@@ -197,129 +197,38 @@
         if (glow) ctx.restore();
     }
 
-    // small hexagon (virion)
-    // N4, a podophage, with its appendage tips at (x, y) and its head along (ux, uy):
-    // flat-based head, short wide tail block, two short appendages
-    function podophage(x, y, ux, uy, r, colour) {
-        ctx.save();
-        ctx.translate(x, y); ctx.rotate(Math.atan2(uy, ux));
-        ctx.fillStyle = ctx.strokeStyle = colour; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        ctx.beginPath(); ctx.moveTo(r * 0.3, -r * 0.3); ctx.lineTo(r * 0.86, -r * 0.4); ctx.lineTo(r * 0.86, r * 0.4); ctx.lineTo(r * 0.3, r * 0.3); ctx.closePath(); ctx.fill();
-        ctx.lineWidth = Math.max(1, r * 0.2);
-        ctx.beginPath(); ctx.moveTo(r * 0.3, -r * 0.3); ctx.lineTo(0, -r * 0.62); ctx.moveTo(r * 0.3, r * 0.3); ctx.lineTo(0, r * 0.62); ctx.stroke();
-        ctx.beginPath();
-        for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; k ? ctx.lineTo(r * 1.72 + r * Math.cos(a), r * Math.sin(a)) : ctx.moveTo(r * 1.72 + r * Math.cos(a), r * Math.sin(a)); }
-        ctx.closePath(); ctx.fill();
-        ctx.restore();
-    }
-    // Rod-shaped (capsule) E. coli body. Holin puncturing the membrane doesn't
-    // change the cell's shape — only endolysin digesting the wall does, right
-    // before spanins complete lysis. So only the true burst frame is rounded.
-    function cellBodyPath(cx, cy, R, rounded) {
-        ctx.beginPath();
-        if (rounded) {
-            ctx.arc(cx, cy, R, 0, Math.PI * 2);
-        } else {
-            const w = R * 2.3, h = R * 1.15, rr = h / 2;
-            const x = cx - w / 2, y = cy - h / 2;
-            ctx.moveTo(x + rr, y);
-            ctx.lineTo(x + w - rr, y);
-            ctx.arc(x + w - rr, y + rr, rr, -Math.PI / 2, Math.PI / 2);
-            ctx.lineTo(x + rr, y + h);
-            ctx.arc(x + rr, y + rr, rr, Math.PI / 2, Math.PI * 1.5);
-            ctx.closePath();
-        }
-    }
-    // Comic "pow" starburst, drawn behind the cell at the moment of rupture
-    function drawBurstStar(cx, cy, r) {
-        const spikes = 8;
-        ctx.beginPath();
-        for (let i = 0; i < spikes * 2; i++) {
-            const ang = (Math.PI / spikes) * i - Math.PI / 2;
-            const rr = i % 2 === 0 ? r : r * 0.5;
-            const px = cx + Math.cos(ang) * rr, py = cy + Math.sin(ang) * rr;
-            i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(244,196,48,0.22)';
-        ctx.fill();
-    }
-    // One jagged half of the cracked cell, offset outward from center
-    function drawCellHalf(cx, cy, R, side, offX, offY, fillColor) {
-        const s = R / 26;
-        const zig = [[4, 18], [-4, 10], [4, 2], [-4, -6], [4, -14], [-4, -22]];
-        ctx.save();
-        ctx.translate(cx + offX, cy + offY);
-        ctx.beginPath();
-        ctx.moveTo(0, -26 * s);
-        ctx.arc(0, 0, 26 * s, -Math.PI / 2, Math.PI / 2, side === 'left');
-        for (const [zx, zy] of zig) ctx.lineTo((side === 'left' ? zx : -zx) * s, zy * s);
-        ctx.closePath();
-        ctx.fillStyle = fillColor;
-        ctx.fill();
-        ctx.lineWidth = 1.8;
-        ctx.strokeStyle = '#0a1f0f';
-        ctx.stroke();
-        ctx.restore();
-    }
-    // The round, wall-less cell splitting in two — this is what endolysin + spanins
-    // actually do at rupture (the shape holins alone never touch).
-    function drawCrackedCell(cx, cy, R) {
-        const s = R / 26;
-        drawCellHalf(cx, cy, R, 'left', -5 * s, -3 * s, '#166b34');
-        drawCellHalf(cx, cy, R, 'right', 5 * s, 3 * s, '#2bb35f');
-    }
-    function drawBurstDroplets(cx, cy, R) {
-        const s = R / 26;
-        ctx.fillStyle = 'rgba(26,128,64,0.85)';
-        [[0, 32, 3.4], [10, 36, 2.2], [-12, 34, 1.9]].forEach(([dx, dy, r]) => {
-            ctx.beginPath(); ctx.arc(cx + dx * s, cy + dy * s, r * s, 0, Math.PI * 2); ctx.fill();
-        });
-    }
-    // micro cell-state scene in the top-left of the plot
+    /* The cell in the corner of the plot, one frame per stage, drawn by micro.js.
+       The rod keeps its shape until endolysin has cut the wall, so only the
+       burst shows it coming apart. */
+    const Mi = window.Micro;
     function drawCellScene(stage) {
-        const bx = pad.left + 14, by = pad.top + 12, R = 22, cx = bx + R, cy = by + R;
-        ctx.save();
-        const isBurst = stage === 4 && state.mode === 'normal';
-        if (isBurst) drawBurstStar(cx, cy, R * 1.9);
-        // cell body — round only once endolysin has actually acted (the burst frame),
-        // drawn as two cracked halves rather than a plain circle
+        const R = W < 420 ? 17 : 28, h = R * 1.5, cx = pad.left + (W - pad.left - pad.right) * (W < 420 ? 0.32 : 0.27), cy = pad.top + (W < 420 ? 48 : 42) + R, A = -0.12;   // between the two lysis markers
+        const gold = [244, 196, 48], VS = R * 0.2, isBurst = stage === 4 && state.mode === 'normal';
+        Mi.dpr = Math.min(2, dpr);
+        ctx.save(); ctx.imageSmoothingQuality = 'high';
+        const N4 = (x, y, a, o) => Mi.phage(ctx, 'n4', x, y, a, VS, Object.assign({ tint: gold }, o));
+        const surf = (f, side) => { const x = f * h, y = side * R; return [cx + x * Math.cos(A) - y * Math.sin(A), cy + x * Math.sin(A) + y * Math.cos(A), A + side * Math.PI / 2]; };
         if (isBurst) {
-            drawCrackedCell(cx, cy, R);
+            Mi.glow(ctx, cx, cy, R * 3.1, gold, 0.5); Mi.glow(ctx, cx, cy, R * 1.7, [255, 236, 195], 0.8);
+            for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2 + 0.2; Mi.shard(ctx, cx + Math.cos(a) * R * 1.45, cy + Math.sin(a) * R * 1.2, a + (i % 2 ? 0.5 : -0.4), R * 0.8, 0.28 + 0.05 * (i % 3), [150, 170, 118], 0.95); }
+            for (let i = 0; i < 17; i++) { const a = i * 2.4, q = R * (0.35 + 1.75 * Math.sqrt((i + 0.5) / 17)); N4(cx + Math.cos(a) * q * 1.25, cy + Math.sin(a) * q * 0.92, a * 1.7, { v: i }); }
         } else {
-            cellBodyPath(cx, cy, R, false);
-            ctx.fillStyle = 'rgba(26,128,64,0.12)';
-            ctx.fill();
-            ctx.lineWidth = 1.6;
-            ctx.strokeStyle = 'rgba(245,237,216,0.55)';
-            if (stage === 3) ctx.setLineDash([3, 3]);
-            ctx.stroke(); ctx.setLineDash([]);
-        }
-        // Every N4 in the icon, whether landing, built inside, released or
-        // superinfecting, is the same virion: one podophage, one size, one colour.
-        const gold = '#f4c430', VS = 3;
-        const top = cy - R * 0.575;                       // the envelope's top edge
-        const virion = (x, y, ang) => podophage(x - Math.cos(ang) * VS * 1.36, y - Math.sin(ang) * VS * 1.36, Math.cos(ang), Math.sin(ang), VS, gold);
-        // packed in one interleaved row, heads alternately up and down, so they never overlap
-        const SLOTS = [0, -6.4, 6.4, -12.8, 12.8, -19.2, 19.2];
-        const packed = n => SLOTS.slice(0, n).forEach(dx => { const up = Math.round(dx / 6.4) % 2 === 0; virion(cx + dx, cy + (up ? 1 : -1), up ? -Math.PI / 2 : Math.PI / 2); });
-        if (stage === 0) {                       // N4 docking on the envelope
-            podophage(cx, top - 0.5, 0, -1, VS, gold);
-        } else if (stage === 1) {                // DNA squiggle
-            ctx.strokeStyle = gold; ctx.lineWidth = 1.6; ctx.beginPath();
-            for (let i = 0; i <= 20; i++) { const t = i / 20; const px = cx - 11 + t * 22; const py = cy + Math.sin(t * Math.PI * 4) * 6; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
-            ctx.stroke();
-        } else if (stage === 2 || stage === 3) {  // virions filling
-            packed(stage === 2 ? 3 : 5);
-        } else if (isBurst) {  // burst: virions spraying out on speed lines, membrane droplets
-            const n = 9;
-            ctx.strokeStyle = gold; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
-            for (let i = 0; i < n; i++) { const ang = i / n * Math.PI * 2; const rr = R + 4; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr); ctx.stroke(); }
-            for (let i = 0; i < n; i++) { const ang = i / n * Math.PI * 2; const rr = R + 10; virion(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr, ang); }
-            drawBurstDroplets(cx, cy, R);
-        } else if (stage === 4) {                 // N4 held: packed with virions, and more of the same virion docked outside
-            packed(7);
-            [-1, 1].forEach(sx => podophage(cx + sx * 12, top - 0.5, 0, -1, VS, gold));
+            const full = stage >= 2, warm = stage / 4;
+            Mi.glow(ctx, cx, cy, h + R * 2, full ? [220, 130, 90] : [120, 170, 110], 0.28);
+            Mi.rod(ctx, cx, cy, A, h, R, { tint: Mi.mix([70, 92, 62], [116, 66, 50], warm), alpha: 0.95, v: 1 });
+            ctx.save(); ctx.globalAlpha = 0.5; Mi.rod(ctx, cx, cy, A, h * 0.96, R * 0.88, { tint: [22, 18, 12], v: 2 }); ctx.restore();
+            if (stage === 1) {                       // the genome going in
+                const [sx, sy] = surf(0, -1);
+                [[3, 'rgba(90,62,12,0.8)'], [1.5, '#f4c430'], [0.6, '#fff4cc']].forEach(q => {
+                    ctx.lineWidth = q[0]; ctx.strokeStyle = q[1]; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sx, sy);
+                    for (let i = 1; i <= 50; i++) { const t = i / 50; ctx.lineTo(sx + Math.sin(t * 13) * t * R * 0.95, sy + t * R * 1.35 + Math.cos(t * 17) * R * 0.14); } ctx.stroke();
+                });
+            }
+            const n = stage === 2 ? 7 : stage === 3 ? 14 : stage === 4 ? 22 : 0;   // progeny filling the cell
+            for (let i = 0; i < n; i++) { const g = i * 2.4, q = Math.sqrt((i + 0.5) / n), u = Math.cos(g) * q, w = Math.sin(g) * q * 1.15, x = u * (h + R * 0.35), y = w * R * 0.58; N4(cx + x * Math.cos(A) - y * Math.sin(A), cy + x * Math.sin(A) + y * Math.cos(A), i * 2.1, { v: i }); }
+            Mi.rod(ctx, cx, cy, A, h, R, { tint: Mi.mix([196, 214, 160], [244, 150, 120], warm), glass: 0.08, v: 1 });
+            if (stage <= 1) { const q = surf(0, -1); N4(q[0], q[1], q[2], { at: 'tip', ghost: stage === 1 }); }
+            if (stage === 4) [-0.75, 0.1, 0.8].forEach((f, i) => { const q = surf(f, i === 1 ? 1 : -1); N4(q[0], q[1], q[2], { at: 'tip', ghost: true }); });   // held: superinfecting phages outside
         }
         ctx.restore();
     }

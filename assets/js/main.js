@@ -123,15 +123,23 @@ const SVG_PREVIEWS = {
         </g>
     </svg>`,
     plaque: `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <rect width="320" height="160" fill="#0d1409"/>
-        <circle cx="158" cy="78" r="82" fill="rgba(26,128,64,0.16)" stroke="#1f9249" stroke-width="2"/>
-        <g fill="#0d1409" stroke="#f4c430" stroke-width="1.3" stroke-opacity="0.85">
-            <circle cx="126" cy="52" r="12"/><circle cx="188" cy="60" r="8"/>
-            <circle cx="150" cy="96" r="15"/><circle cx="204" cy="98" r="9"/>
-            <circle cx="112" cy="90" r="7"/><circle cx="176" cy="122" r="6"/>
-            <circle cx="210" cy="70" r="6"/><circle cx="138" cy="122" r="5"/>
+        <defs>
+            <radialGradient id="pvLawn" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#e9ddb4"/><stop offset=".6" stop-color="#c2b07a"/><stop offset=".94" stop-color="#87764a"/><stop offset="1" stop-color="#4c4126"/></radialGradient>
+            <radialGradient id="pvClear"><stop offset="0" stop-color="#3a2f18"/><stop offset=".66" stop-color="#4a3d20"/><stop offset=".86" stop-color="#8a7a4c" stop-opacity=".8"/><stop offset="1" stop-color="#c2b07a" stop-opacity="0"/></radialGradient>
+            <radialGradient id="pvBench" cx=".45" cy=".4" r=".8"><stop offset="0" stop-color="#2b2a22"/><stop offset="1" stop-color="#0c0d09"/></radialGradient>
+        </defs>
+        <rect width="320" height="160" fill="url(#pvBench)"/>
+        <ellipse cx="166" cy="90" rx="96" ry="94" fill="#000" opacity=".35"/>
+        <circle cx="158" cy="78" r="90" fill="#8d9088" fill-opacity=".35" stroke="#dfe2da" stroke-opacity=".55" stroke-width="1.2"/>
+        <circle cx="158" cy="78" r="83" fill="url(#pvLawn)"/>
+        <g fill="url(#pvClear)">
+            <circle cx="126" cy="52" r="15"/><circle cx="188" cy="58" r="11"/>
+            <circle cx="150" cy="96" r="18"/><circle cx="204" cy="98" r="12"/>
+            <circle cx="108" cy="90" r="10"/><circle cx="178" cy="120" r="9"/>
+            <circle cx="213" cy="66" r="9"/><circle cx="160" cy="30" r="8"/>
         </g>
-        <rect x="14" y="132" width="176" height="16" rx="3" fill="rgba(244,196,48,0.10)"/>
+        <path d="M82,66 A78,78 0 0 1 146,2" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+        <rect x="14" y="132" width="176" height="16" rx="3" fill="#0c0d09" fill-opacity=".82"/>
         <text x="22" y="144" font-family="JetBrains Mono" font-size="9" fill="#f4c430">8 plaques · titer 4.2e8 pfu/mL</text>
     </svg>`,
     hmm: `<svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
@@ -159,15 +167,21 @@ const SVG_PREVIEWS = {
         <rect x="120" y="120" width="128" height="10" rx="5" fill="#f4c430"/>
     </svg>`,
     cellmorph: `<svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
-        <rect width="320" height="160" fill="#071428"/>
+        <defs>
+            <radialGradient id="cmBg" cx=".45" cy=".4" r=".8"><stop offset="0" stop-color="#11283f"/><stop offset="1" stop-color="#040a14"/></radialGradient>
+            <radialGradient id="cmHalo"><stop offset=".7" stop-color="#ffe9a8" stop-opacity=".34"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+            <radialGradient id="cmBody" cx=".4" cy=".34" r=".75"><stop offset="0" stop-color="#7fae8c" stop-opacity=".75"/><stop offset=".7" stop-color="#2f6f56" stop-opacity=".8"/><stop offset="1" stop-color="#123c31"/></radialGradient>
+            <radialGradient id="cmNuc" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#b9dcff"/><stop offset=".6" stop-color="#4f86d6"/><stop offset="1" stop-color="#1c3b80"/></radialGradient>
+        </defs>
+        <rect width="320" height="160" fill="url(#cmBg)"/>
         <g>
-            <ellipse cx="80" cy="60" rx="35" ry="22" fill="rgba(244,196,48,0.18)" stroke="#f4c430" stroke-width="1.5"/>
-            <ellipse cx="180" cy="55" rx="25" ry="20" fill="rgba(244,196,48,0.18)" stroke="#f4c430" stroke-width="1.5"/>
-            <ellipse cx="245" cy="80" rx="30" ry="18" fill="rgba(244,196,48,0.18)" stroke="#f4c430" stroke-width="1.5"/>
-            <ellipse cx="100" cy="120" rx="28" ry="20" fill="rgba(244,196,48,0.18)" stroke="#f4c430" stroke-width="1.5"/>
-            <ellipse cx="200" cy="125" rx="32" ry="15" fill="rgba(244,196,48,0.18)" stroke="#f4c430" stroke-width="1.5"/>
-            <line x1="115" y1="60" x2="155" y2="55" stroke="#1f9249" stroke-width="1" stroke-dasharray="2 2"/>
-            <text x="120" y="50" font-family="JetBrains Mono" font-size="7" fill="#1f9249">42μm</text>
+            <g transform="rotate(-8 80 60)"><ellipse cx="80" cy="60" rx="40" ry="27" fill="url(#cmHalo)"/><ellipse cx="80" cy="60" rx="35" ry="22" fill="url(#cmBody)" stroke="#f4c430" stroke-width="1"/><ellipse cx="83" cy="61" rx="12.6" ry="9.7" fill="url(#cmNuc)"/></g>
+            <g transform="rotate(12 180 55)"><ellipse cx="180" cy="55" rx="30" ry="25" fill="url(#cmHalo)"/><ellipse cx="180" cy="55" rx="25" ry="20" fill="url(#cmBody)" stroke="#f4c430" stroke-width="1"/><ellipse cx="183" cy="56" rx="9.0" ry="8.8" fill="url(#cmNuc)"/></g>
+            <g transform="rotate(-20 245 82)"><ellipse cx="245" cy="82" rx="35" ry="23" fill="url(#cmHalo)"/><ellipse cx="245" cy="82" rx="30" ry="18" fill="url(#cmBody)" stroke="#f4c430" stroke-width="1"/><ellipse cx="248" cy="83" rx="10.8" ry="7.9" fill="url(#cmNuc)"/></g>
+            <g transform="rotate(10 100 122)"><ellipse cx="100" cy="122" rx="33" ry="24" fill="url(#cmHalo)"/><ellipse cx="100" cy="122" rx="28" ry="19" fill="url(#cmBody)" stroke="#f4c430" stroke-width="1"/><ellipse cx="103" cy="123" rx="10.1" ry="8.4" fill="url(#cmNuc)"/></g>
+            <g transform="rotate(4 200 125)"><ellipse cx="200" cy="125" rx="37" ry="20" fill="url(#cmHalo)"/><ellipse cx="200" cy="125" rx="32" ry="15" fill="url(#cmBody)" stroke="#f4c430" stroke-width="1"/><ellipse cx="203" cy="126" rx="11.5" ry="6.6" fill="url(#cmNuc)"/></g>
+            <line x1="115" y1="60" x2="155" y2="55" stroke="#5fd08c" stroke-width="1" stroke-dasharray="2 2"/>
+            <text x="120" y="48" font-family="JetBrains Mono" font-size="7" fill="#5fd08c">42μm</text>
         </g>
     </svg>`,
     structure: `<svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">

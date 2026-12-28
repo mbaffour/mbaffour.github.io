@@ -17,7 +17,9 @@
    Everything is computed from a handful of numbers (cell half-length and
    radius, how released the endolysin is, how burst the cell is, ...) that
    ease between steps, so the cell morphs continuously and every protein rides
-   on the membrane as it changes shape. Without JS the page shows a static
+   on the membrane as it changes shape. micro.js paints the cell itself (cut
+   open: two lipid bilayers, the wall between them, the phages inside) on a
+   canvas behind the SVG, which carries the lysis proteins and labels. Without JS the page shows a static
    picture of the rod (the <noscript> image). */
 (function () {
     'use strict';
@@ -83,9 +85,78 @@
     }
     function place(g, p, rotDeg) { g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ') rotate(' + rotDeg.toFixed(1) + ')'); }
 
+    var uid = 0;
+    function mixHex(a, b, t) {
+        if (b.length === 4) b = '#' + b[1] + b[1] + b[2] + b[2] + b[3] + b[3];
+        return '#' + [1, 3, 5].map(function (i) { return ('0' + Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16)).slice(-2); }).join('');
+    }
+    /* ---------- the painted layer ---------- */
+    var Mi = window.Micro, GOLD = [244, 196, 48];
+    function h1(i, k) { var q = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return q - Math.floor(q); }
+    function capsulePath(c, L, R) { c.beginPath(); c.arc(CX + L, CY, R, -Math.PI / 2, Math.PI / 2); c.arc(CX - L, CY, R, Math.PI / 2, Math.PI * 1.5); c.closePath(); }
+    // one membrane, cut: two rows of lipid heads with their tails between
+    function bilayer(c, L, R, col, b, seed) {
+        var n = Math.round((4 * L + 2 * Math.PI * R) / 4.6), i, p, q, d;
+        c.save(); c.globalAlpha = 1 - 0.9 * b * b;
+        c.lineWidth = 5; c.strokeStyle = 'rgba(' + col.map(function (x) { return Math.round(x * 0.42); }).join() + ',' + (1 - b).toFixed(2) + ')';
+        if (b < 1) { capsulePath(c, L, R); c.stroke(); }
+        for (i = 0; i < n; i++) {
+            d = b * (18 + 95 * h1(i, seed)); p = onCell(i / n, L, R, 2.6 + d); q = onCell(i / n, L, R, -2.6 + d * 0.92);
+            var jx = b * (h1(i, seed + 2) - 0.5) * 50, jy = b * (h1(i, seed + 5) - 0.5) * 50;
+            Mi.ball(c, q.x + jx, q.y + jy, 2.3, col); Mi.ball(c, p.x + jx, p.y + jy, 2.3, col);
+        }
+        c.restore();
+    }
+    function paint(g, v, L, R, now) {
+        var w = g.host.clientWidth; if (!w) return;
+        var dpr = Math.min(2, window.devicePixelRatio || 1), k = w / W * dpr, cv = g.cv, c = cv.getContext('2d'), b = v.burst, i, p;
+        if (cv.width !== Math.round(W * k)) { cv.width = Math.round(W * k); cv.height = Math.round(H * k); }
+        Mi.dpr = Math.max(1, k);                                  // sprites are sized in figure units
+        c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H); c.imageSmoothingQuality = 'high';
+        var RO = R + OM;
+        c.save(); c.globalAlpha = 1 - b;
+        Mi.glow(c, CX + 6, CY + 22, L + RO * 1.5, [20, 12, 6], 0.4);
+        Mi.rod(c, CX, CY, 0, L, RO + 3, { tint: [150, 128, 92], v: 1 });   // the outer surface, seen past the cut
+        c.restore();
+        // periplasm, then cytoplasm: darker with depth, warmer once infected
+        c.save(); c.globalAlpha = 1 - b;
+        capsulePath(c, L, RO); c.fillStyle = 'rgba(58,44,24,0.94)'; c.fill();
+        capsulePath(c, L, R);
+        var gr = c.createLinearGradient(0, CY - R, 0, CY + R); gr.addColorStop(0, '#170d0a'); gr.addColorStop(0.55, '#33201a'); gr.addColorStop(1, '#4a2f24');
+        c.fillStyle = gr; c.fill(); c.clip();
+        for (i = 0; i < 260; i++) Mi.ball(c, CX + (h1(i, 3) * 2 - 1) * (L + R), CY + (h1(i, 7) * 2 - 1) * R, 1 + h1(i, 9) * 1.7, i % 3 ? [92, 62, 48] : [116, 84, 54]);   // crowded cytoplasm
+        c.restore();
+        // the wall: a net of glycan strands, thinning as gp61 cuts it
+        var wall = (1 - 0.85 * v.rel) * (1 - b);
+        if (wall > 0.02) {
+            var n = Math.round((4 * L + 2 * Math.PI * R) / 5), a;
+            c.lineWidth = 1.1; c.globalAlpha = wall;
+            for (a = 0; a < 2; a++) { c.strokeStyle = a ? '#d9c48e' : '#a98f58'; c.beginPath(); for (i = 0; i <= n; i++) { p = onCell(i / n, L, R, PERI + ((i + a) % 2 ? 1.9 : -1.9)); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); } c.stroke(); }
+            c.globalAlpha = 1;
+        }
+        if (b > 0 && b < 1) { Mi.glow(c, CX, CY, R + b * 230, GOLD, 0.5 * (1 - b)); Mi.glow(c, CX, CY, R * (1 + b), [255, 238, 200], 0.8 * Math.pow(1 - b, 3)); }
+        g.phages.forEach(function (f) { Mi.phage(c, 'n4', f.x, f.y, f.a, 8, { tint: [236, 184, 62], v: f.v }); });
+        bilayer(c, L, R, v.pins * (1 - v.rel) > 0.5 ? [206, 168, 128] : [214, 160, 108], b, 1);
+        bilayer(c, L, RO, [196, 178, 132], b, 4);
+        // gp61: an enzyme on a leash; let go, its cleft opens and it starts cutting
+        var chomp = v.rel > 0.5 ? (reduce ? 0.8 : 0.25 + 0.75 * Math.abs(Math.sin(now / 160))) : 0;
+        if (b < 1) { c.globalAlpha = 1 - b; T_LYS.forEach(function (t, i) { p = onCell(t, L, R, 6 + 2 * v.rel); Mi.enzyme(c, p.x, p.y, p.deg * Math.PI / 180 + (v.rel && !reduce ? Math.sin(now / 420 + i * 2) * 0.5 * v.rel : 0), 6.6, chomp, GOLD); }); c.globalAlpha = 1; }
+        if (v.sin > 0) T_SIN.forEach(function (t, i) { p = onCell(t, L, R, OM + 3 + (1 - v.sin) * 46 + b * 70); Mi.phage(c, 'n4', p.x, p.y, Math.atan2(p.ny, p.nx), 8.5, { at: 'tip', tint: [225, 214, 190], ghost: v.held > 0.9, alpha: v.sin * (1 - b), v: i }); });
+    }
+
     function build(host) {
         var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-hidden': 'true', focusable: 'false' });
-        var g = {};
+        var g = { host: host, phages: [], cv: document.createElement('canvas') };
+        host.style.position = 'relative'; svg.style.position = 'relative';
+        g.cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';
+        host.appendChild(g.cv);
+        // proteins get a rounded, lit look in their own colours
+        var defs = el('defs', {}, svg);
+        [['pin', '#1f9249'], ['g62', '#c41e3a']].forEach(function (q) {
+            var lg = el('linearGradient', { id: 'sar-' + q[0] + '-' + (++uid), x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+            [[0, 0.45, '#fff'], [0.35, 0, '#fff'], [1, 0.55, '#000']].forEach(function (z) { el('stop', { offset: z[0], 'stop-color': z[1] ? mixHex(q[1], z[2], z[1]) : q[1] }, lg); });
+            g[q[0] + 'Fill'] = 'url(#' + lg.id + ')';
+        });
         g.peri = el('path', { class: 'sar-peri' }, svg);           // periplasm band (outer membrane → inner membrane)
         g.cyto = el('path', { class: 'sar-cyto' }, svg);
         g.om = el('path', { class: 'sar-om' }, svg);
@@ -123,6 +194,13 @@
             el('path', { d: 'M6 -10.3 L3 -5.1 L-3 -5.1 L-6 -10.3 L-3 -15.5 L3 -15.5 Z M-2.3 -5.1 L-1.8 -1.8 L1.8 -1.8 L2.3 -5.1 M-1.8 -1.8 l-2.1 1.8 M1.8 -1.8 l2.1 1.8', class: 'sar-sinphage' }, m);
         });
         g.tag = el('text', { class: 'sym sar-stage', x: W / 2, y: H - 10, 'text-anchor': 'middle' }, svg);
+        // painted on the canvas instead
+        [g.peri, g.cyto, g.om, g.pg, g.im].concat(g.progeny).forEach(function (e) { e.style.display = 'none'; });
+        g.sin.forEach(function (m) { m.g.style.display = 'none'; });
+        g.lys.forEach(function (m) { m.g.querySelector('.sar-lys-body').style.display = 'none'; });
+        [].forEach.call(svg.querySelectorAll('.sar-pin,.sar-pin-held'), function (e) { e.style.fill = g.pinFill; });
+        [].forEach.call(svg.querySelectorAll('.sar-g62'), function (e) { e.style.fill = g.g62Fill; });
+        [].forEach.call(svg.querySelectorAll('.sar-span'), function (e) { e.style.stroke = '#f2e6c4'; });
         host.appendChild(svg);
         return g;
     }
@@ -182,11 +260,13 @@
             var a = Math.atan2(w, u * 1.4), k = 1 + (i % 3) * 0.08;
             var ox = CX + Math.cos(a) * 255 * k, oy = CY + Math.sin(a) * 118 * k;
             var t = ease(Math.min(1, Math.max(0, b * 1.25 - (i % 5) * 0.05)));
+            g.phages[i] = { x: lerp(ix, ox, t), y: lerp(iy, oy, t), a: i * 2.1 + t * (i % 2 ? 2.4 : -2.4), v: i };
             m.setAttribute('transform', 'translate(' + lerp(ix, ox, t).toFixed(1) + ',' + lerp(iy, oy, t).toFixed(1) + ') rotate(' + (t * (i % 2 ? 40 : -40)).toFixed(1) + ')');
         });
 
         // superinfecting phages dock on the outer membrane, tails toward the cell
         g.sin.forEach(function (m) { var p = onCell(m.t, L, R, OM); place(m.g, p, p.deg + 90); m.g.style.opacity = v.sin * (1 - b); });
+        paint(g, v, L, R, now);
     }
 
     function wire(f) {
@@ -237,6 +317,7 @@
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); }).observe(f);
         }
+        window.addEventListener('resize', kick);
         function next() { step = (step + 1) % PATHS[mode].length; go(PATHS[mode][step], step === 0); }
         modes.forEach(function (m) {
             m.addEventListener('click', function () { mode = m.getAttribute('data-mode'); step = 0; go(PATHS[mode][0], true); });

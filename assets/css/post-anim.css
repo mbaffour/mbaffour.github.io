@@ -55,19 +55,20 @@
 .pa-axis { stroke: var(--pa-ink-3); stroke-width: 1; }
 
 /* dishes */
-.pa-dish   { fill: #0d0b06; stroke: #6b5a33; stroke-width: 1.5; }
+.pa-dish   { fill: #0d0b06; stroke: #b9bbb2; stroke-opacity: 0.55; stroke-width: 1; }
+.pa-gloss  { fill: none; stroke: #fff; stroke-opacity: 0.38; stroke-width: 3; stroke-linecap: round; pointer-events: none; }
 .pa-agar   { fill: #3a2b10; }
 .pa-lawn   { fill: #cfbf8f; }
 .pa-speck  { fill: #a8986a; }
-.pa-colony { fill: #f3e6bd; stroke: #b9a46c; stroke-width: 0.6; }
-.pa-plaque { fill: #2a2112; stroke: #e6d8ac; stroke-width: 1; }
+.pa-colony { fill: #f3e6bd; stroke: none; }
+.pa-plaque { fill: #5d4a24; stroke: #f3e9c8; stroke-opacity: 0.35; stroke-width: 0.6; }
 .pa-spread { fill: #f3e6bd; }
 .pa-spot   { fill: none; stroke: #8a7a4e; stroke-width: 1.2; stroke-dasharray: 3 3; }
 
 /* dilution */
-.pa-liq   { fill: var(--pa-ink); opacity: 0.1; }
-.pa-glass { fill: none; stroke: var(--pa-ink-2); stroke-width: 1.6; }
-.pa-cell  { fill: var(--pa-hot); }
+.pa-liq   { fill: #c4903a; }
+.pa-glass { fill: none; stroke: var(--pa-ink-2); stroke-opacity: 0.7; stroke-width: 1.1; }
+.pa-cell  { fill: #fff3cf; stroke: #6b4a12; stroke-width: 0.4; }
 .pa-tip   { fill: none; stroke: var(--pa-ink-2); stroke-width: 1.2; }
 .pa-body  { fill: var(--pa-card); stroke: var(--pa-ink-2); stroke-width: 1.2; }
 .pa-load  { fill: var(--pa-hot); }
