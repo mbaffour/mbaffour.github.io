@@ -122,6 +122,9 @@
         .scene { margin: 24px 0 20px; border: 1px solid var(--border);
                  border-radius: 14px; overflow: hidden; background: var(--bg-card); }
         .scene svg { display: block; width: 100%; height: auto; }
+        .scene-canvas { display: block; width: 100%; aspect-ratio: 2.35; margin-top: 10px; background: #0b0a08; }
+        .scene-canvas ~ .fig-ctl { padding-top: 11px; }
+        @media (max-width: 560px) { .scene-canvas { aspect-ratio: 1.45; } }
         .scene figcaption { padding: 11px 15px 13px; border-top: 1px solid var(--border);
                             font-size: .82rem; line-height: 1.58; color: var(--ink-2); }
         .scene figcaption b { color: var(--gold); font-weight: 600; }
@@ -400,7 +403,7 @@
         <div class="chapter-body">
             <h2 id="ch1">Biochemistry, and a question about fruit</h2>
 
-            <figure class="scene">
+            <figure class="scene" data-scene="coast">
               <div class="fig-lbl" aria-hidden="true"><span>Fig 1</span><span>Cape Coast</span></div>
               <svg viewBox="0 0 800 250" role="img" aria-hidden="true" focusable="false">
 
@@ -411,7 +414,7 @@
                 <!-- headland rising from the left, castle standing on it -->
                 <path class="land" d="M0 138 q120 -46 260 -30 L300 138 Z" opacity=".5"/>
                 <path class="ink-shape" opacity=".14" d="M0 138 q120 -46 260 -30 L300 138 Z"/>
-                <g transform="translate(96,74)">
+                <g transform="translate(96,104)">
                   <path class="ink-shape" d="M0 0 h24 v-26 h-24 Z M24 8 h64 v-20 h-64 Z M88 0 h24 v-26 h-24 Z" opacity=".9"/>
                   <path class="gold-shape" d="M8 -26 h8 v-8 h-8 Z M96 -26 h8 v-8 h-8 Z" opacity=".8"/>
                 </g>
@@ -461,7 +464,7 @@
         <div class="chapter-body">
             <h2 id="ch2">Seven courses, and what teaching does to you</h2>
 
-            <figure class="scene">
+            <figure class="scene" data-scene="drum">
               <div class="fig-lbl" aria-hidden="true"><span>Fig 2</span><span>Adinkrahene &amp; drum</span></div>
               <svg viewBox="0 0 800 250" role="img" aria-hidden="true" focusable="false">
                 <path class="hill" d="M0 250 V168 q200 -34 400 -12 t400 -16 V250 Z"/>
@@ -526,7 +529,7 @@
         <div class="chapter-body">
             <h2 id="ch3">Ramsey Lab, and the Center for Phage Technology</h2>
 
-            <figure class="scene">
+            <figure class="scene" data-scene="texas">
               <div class="fig-lbl" aria-hidden="true"><span>Fig 3</span><span>Brazos Valley</span></div>
               <svg viewBox="0 0 800 250" role="img" aria-hidden="true" focusable="false">
 
@@ -580,7 +583,7 @@
         <div class="chapter-body">
             <h2 id="ch4">Delaying the inevitable</h2>
 
-            <figure class="scene" data-fig="lin">
+            <figure class="scene" data-fig="lin" data-scene="lin">
               <div class="fig-lbl" aria-hidden="true"><span>Fig 4</span><span>Lysis inhibition</span></div>
               <svg viewBox="0 0 800 250" role="img" aria-hidden="true" focusable="false">
                 <!-- one bacterium, drawn large; phages adsorbed outside -->
@@ -651,7 +654,7 @@
         <div class="chapter-body">
             <h2 id="ch5">A phage named after my grandmother</h2>
 
-            <figure class="scene">
+            <figure class="scene" data-scene="kente">
               <div class="fig-lbl" aria-hidden="true"><span>Fig 5</span><span>Kente</span></div>
               <svg viewBox="0 0 800 250" role="img" aria-hidden="true" focusable="false">
                 <!-- kente: warp and weft in the flag's three colours -->
@@ -754,7 +757,7 @@
         <div class="chapter-body">
             <h2 id="ch7">The tools were self-defence first</h2>
 
-            <figure class="scene" data-fig="curve">
+            <figure class="scene" data-fig="curve" data-scene="curve">
               <div class="fig-lbl" aria-hidden="true"><span>Fig 7</span><span>Lysis curve</span></div>
               <svg viewBox="0 0 800 250" role="img" aria-hidden="true" focusable="false">
                 <!-- a terminal window -->
@@ -812,7 +815,7 @@
         <div class="chapter-body">
             <h2 id="ch8">The Patterson Fellowship</h2>
 
-            <figure class="scene">
+            <figure class="scene" data-scene="flag">
               <div class="fig-lbl" aria-hidden="true"><span>Fig 8</span><span>Black Star</span></div>
               <svg viewBox="0 0 800 250" role="img" aria-hidden="true" focusable="false">
 
@@ -877,7 +880,7 @@
         <div class="chapter-body">
             <h2 id="ch9">What I'm looking for next</h2>
 
-            <figure class="scene">
+            <figure class="scene" data-scene="road">
               <div class="fig-lbl" aria-hidden="true"><span>Fig 9</span><span>Still open</span></div>
               <svg viewBox="0 0 800 250" role="img" aria-hidden="true" focusable="false">
                 <circle class="sun drift" cx="400" cy="118" r="34"/>
@@ -1002,111 +1005,8 @@
         setTimeout(revealAll, 2500);
     }
 
-    /* ── Interactive figures ───────────────────────────────────────────
-       fig(name, init): init builds one figure's behaviour and returns the
-       function a click runs. The control row is un-hidden only once that
-       succeeds, and the button is the keyboard route; the drawing itself is
-       also clickable, as a convenience for pointers. */
-    var NS = 'http://www.w3.org/2000/svg';
-    function fig(name, init) {
-        var f = document.querySelector('.scene[data-fig="' + name + '"]');
-        if (!f) return;
-        var btn = f.querySelector('.fig-act'), st = f.querySelector('.fig-status');
-        var ui = { svg: f.querySelector('svg'),
-                   set: function (hint, status) { btn.textContent = hint; st.textContent = status; } };
-        var step = init(ui);
-        btn.addEventListener('click', step);
-        ui.svg.addEventListener('click', step);
-        f.querySelector('.fig-ctl').hidden = false;
-    }
-
-    /* Fig 4. Each click lands a superinfecting phage on the membrane and moves
-       the clock on: the cell is held, still building. After five, the next
-       click lets it lyse; the one after resets. */
-    fig('lin', function (ui) {
-        var svg = ui.svg, out = svg.querySelector('.lin-out'),
-            cell = svg.querySelector('.lin-cell'), hand = svg.querySelector('.lin-hand'),
-            virions = Array.prototype.slice.call(svg.querySelectorAll('.lin-in path'));
-        var SITES = [200, 330, 105, 25, 250];   // landing angles round the ellipse
-        var n = 0, burst = false;
-
-        function land(deg) {
-            var a = deg * Math.PI / 180,
-                mx = 400 + 170 * Math.cos(a), my = 130 + 72 * Math.sin(a),
-                dx = 400 - mx, dy = 130 - my, l = Math.sqrt(dx * dx + dy * dy);
-            dx /= l; dy /= l;
-            // tail (+y in the phage's own frame) points at the cell centre
-            var g = document.createElementNS(NS, 'g');
-            g.setAttribute('transform', 'translate(' + (mx - dx * 25).toFixed(1) + ',' +
-                (my - dy * 25).toFixed(1) + ') rotate(' + (Math.atan2(-dx, dy) * 180 / Math.PI).toFixed(1) + ')');
-            var inner = document.createElementNS(NS, 'g');
-            var p = document.createElementNS(NS, 'path');
-            p.setAttribute('d', 'M10 4.9 L5 13.6 L-5 13.6 L-10 4.9 L-5 -3.8 L5 -3.8 Z M-3.8 13.6 L-3 19.1 L3 19.1 L3.8 13.6 M-3 19.1 l-3.5 3 M3 19.1 l3.5 3');
-            inner.appendChild(p); g.appendChild(inner); out.appendChild(g);
-            inner.style.transform = 'translate(0,-34px)'; inner.style.opacity = '0';
-            requestAnimationFrame(function () { requestAnimationFrame(function () {
-                inner.style.transform = ''; inner.style.opacity = '';
-            }); });
-        }
-
-        return function () {
-            if (burst) {
-                burst = false; n = 0;
-                while (out.firstChild) out.removeChild(out.firstChild);
-                cell.classList.remove('burst');
-                virions.forEach(function (v) { v.style.transform = ''; v.style.opacity = ''; });
-                hand.setAttribute('transform', '');
-                ui.set('Add a phage', 'infected · building');
-            } else if (n === SITES.length) {
-                burst = true;
-                cell.classList.add('burst');
-                virions.forEach(function (v) {
-                    var b = v.getBBox(), dx = b.x + b.width / 2 - 400, dy = b.y + b.height / 2 - 130,
-                        l = Math.sqrt(dx * dx + dy * dy) || 1;
-                    v.style.transform = 'translate(' + (dx / l * 175).toFixed(1) + 'px,' + (dy / l * 85).toFixed(1) + 'px)';
-                    v.style.opacity = '.6';
-                });
-                ui.set('Reset', 'lysed · progeny released');
-            } else {
-                land(SITES[n]); n++;
-                hand.setAttribute('transform', 'rotate(' + n * 50 + ')');
-                ui.set(n === SITES.length ? 'Let it lyse' : 'Add a phage',
-                       'held · ' + n + ' phage' + (n > 1 ? 's' : '') + ' outside');
-            }
-        };
-    });
-
-    /* Fig 6 (the N4 lysis machinery) is wired by assets/js/lysis-fig.js,
-       shared with the homepage. */
-
-    /* Fig 7. Runs the "script": its lines type out, then the curve draws and
-       the peak marks where OD turns. Counts runs, because the essay says the
-       twelfth time is when it became a tool. */
-    fig('curve', function (ui) {
-        var svg = ui.svg, lines = Array.prototype.slice.call(svg.querySelectorAll('.curve-code path')),
-            curve = svg.querySelector('.curve-line'), peak = svg.querySelector('.curve-peak');
-        var runs = 0, timer = null, k = reduce ? 0 : 1;
-        return function () {
-            clearTimeout(timer); runs++;
-            lines.concat([curve]).forEach(function (p) {
-                p.style.transition = 'none'; p.style.strokeDashoffset = '1';
-            });
-            peak.style.opacity = '0';
-            svg.getBoundingClientRect();   // commit the reset before transitioning back
-            lines.forEach(function (p, i) {
-                p.style.transition = 'stroke-dashoffset ' + .35 * k + 's linear ' + i * .35 * k + 's';
-                p.style.strokeDashoffset = '0';
-            });
-            curve.style.transition = 'stroke-dashoffset ' + 1.4 * k + 's ease-in-out ' + 1.4 * k + 's';
-            curve.style.strokeDashoffset = '0';
-            ui.set('Running…', 'run #' + runs + ' · plotting');
-            timer = setTimeout(function () {
-                peak.style.opacity = '';
-                ui.set('Run it again', runs === 12 ? 'run #12 · time to automate'
-                                                   : 'run #' + runs + ' · plotted');
-            }, 2900 * k);
-        };
-    });
+    /* The figures move in assets/js/journey-scenes.js (Fig 6 in lysis-fig.js,
+       shared with the homepage). */
 
     /* ── Chapter tracker ───────────────────────────────────────────────
        A tick per chapter on the right edge and "04 / 09" in the top bar.
@@ -1175,6 +1075,7 @@
 </script>
 <script defer src="assets/js/micro.js"></script>
 <script defer src="assets/js/lysis-fig.js"></script>
+<script defer src="assets/js/journey-scenes.js"></script>
 <script defer src="assets/js/search.js"></script>
 </body>
 </html>
