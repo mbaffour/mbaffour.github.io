@@ -241,6 +241,22 @@
 
         /* ---- hero ---- */
         header.intro { padding: 96px 0 48px; position: relative; }
+        /* The opening is a picture, dark in both themes, so its text colours are fixed */
+        header.intro[data-scene] { padding: 104px 0 112px; min-height: min(78vh, 720px); display: flex; align-items: center; overflow: hidden; isolation: isolate; color: #fff6e0;
+                                   background: linear-gradient(200deg, #0b1238 0%, #5a2a5c 48%, #e0703a 78%, #2a1430 100%); }
+        .intro .wrap { width: 100%; position: relative; }
+        .intro .scene-still { position: absolute; inset: 0; }
+        .intro .scene-canvas { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; margin: 0; z-index: -2; }
+        .intro::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,6,22,.78) 0%, rgba(8,6,22,.52) 42%, rgba(8,6,22,0) 70%); }
+        .intro h1 { max-width: 13em; } .intro .eyebrow, .intro h1 .accent, .intro .scroll-cue a { color: #f4c430; }
+        .intro .lede { color: #f3e8cf; max-width: 520px; } .intro .scroll-cue { color: #e6d9bb; margin-top: 22px; }
+        .intro-cta:empty { display: none; } .intro-cta { margin-top: 30px; }
+        .snd-play { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; border: 0; cursor: pointer; background: #f4c430; color: #1a1206; font: 600 .84rem var(--font-mono); letter-spacing: .03em; transition: transform .2s, box-shadow .2s; }
+        .snd-play:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(244,196,48,.35); }
+        .snd-wave { display: none; } [aria-pressed="true"] > svg > .snd-wave { display: block; } [aria-pressed="true"] > svg > .snd-off { display: none; }
+        .theme-toggle.snd[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+        @media (max-width: 760px) { header.intro[data-scene] { padding: 56px 0 300px; align-items: flex-start; } .intro::before { background: linear-gradient(180deg, rgba(8,6,22,.72) 0%, rgba(8,6,22,.5) 55%, rgba(8,6,22,0) 76%); } }
+        @media print { .snd, .intro-cta { display: none; } }
         .eyebrow { font-family: var(--font-mono); font-size:.72rem; letter-spacing:.18em;
                    text-transform:uppercase; color: var(--gold); }
         h1 { font-family: var(--font-display); font-size: clamp(2.1rem, 6vw, 3.6rem);
@@ -378,7 +394,8 @@
 </header>
 
 <main id="main">
-<header class="intro">
+<header class="intro" data-scene="voyage">
+    <div class="scene-still" aria-hidden="true"></div>
     <div class="wrap">
         <span class="eyebrow">The long way round</span>
         <h1>From Cape Coast to a <span class="accent">phage that won't let go</span></h1>
@@ -386,7 +403,8 @@
            student again, and a virus that turns one bacterium into three thousand of itself.
            Here's how those connect.</p>
         <div class="kente-rule" aria-hidden="true"></div>
-        <p class="scroll-cue"><span aria-hidden="true">↓</span> Scroll, or <a href="cv-resume/Michael_Baffour_Awuah_CV.html" style="color:var(--gold)">skip to the formal CV</a></p>
+        <div class="intro-cta"></div>
+        <p class="scroll-cue"><span aria-hidden="true">↓</span> Scroll, or <a href="cv-resume/Michael_Baffour_Awuah_CV.html">skip to the formal CV</a></p>
     </div>
 </header>
 
@@ -1075,6 +1093,7 @@
 </script>
 <script defer src="assets/js/micro.js"></script>
 <script defer src="assets/js/lysis-fig.js"></script>
+<script defer src="assets/js/journey-sound.js"></script>
 <script defer src="assets/js/journey-scenes.js"></script>
 <script defer src="assets/js/search.js"></script>
 </body>
