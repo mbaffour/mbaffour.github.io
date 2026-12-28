@@ -716,8 +716,7 @@ function renderTalks() {
    (a pooled AlphaFold 3 screen designer and a tested CLI), which inverted
    what a technical reader saw first. */
 const FLAGSHIPS = ['Protein Structure Viewer', 'Phage Topology Atlas', 'Plaque Toolkit',
-                   'PooledPPI', 'HMM Homologue Finder', 'FigureLab', 'CFU Plot Studio',
-                   'Lysis Curve Plotter', 'HMM Discovery App'];
+                   'PooledPPI', 'HMM Homologue Finder', 'FigureLab'];
 function renderTools(filter = 'flagship') {
     const container = document.getElementById('toolsGrid');
     const filtered = filter === 'flagship'
@@ -744,7 +743,7 @@ function renderTools(filter = 'flagship') {
                     ${t.doi ? `<a href="https://doi.org/${t.doi}" class="proj-link alt" target="_blank" rel="noopener">Zenodo ↗</a>` : ''}
                     ${t.doi ? `<button class="proj-link proj-cite-btn" data-tool="${t.title}" type="button">Cite</button>` : ''}
                 </div>
-                ${t.usedIn && t.usedIn.length ? `
+                ${filter !== 'flagship' && t.usedIn && t.usedIn.length ? `
                 <div class="proj-usedin">
                     <span class="usedin-badge">Used in published research</span>
                     ${t.usedIn.map(u => `

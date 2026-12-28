@@ -69,7 +69,7 @@
       "name": "Can I use your software?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. All nineteen tools are open source and most run in the browser with nothing to install. FigureLab has been cited by name in a lab mate’s published paper."
+        "text": "Yes. All twenty tools are open source and most run in the browser with nothing to install. FigureLab has been cited by name in a lab mate’s published paper."
       }
     },
     {
@@ -263,6 +263,7 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
 }
 
 </style>
+  <link rel="stylesheet" href="assets/css/calm.css">
 </head>
 <body class="stage">
     <!-- Preloader (stage.js). Hidden by CSS after a few seconds if scripts never run. -->
@@ -333,18 +334,15 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
             <img class="capsid-still" src="assets/img/capsid.webp" alt="" width="1200" height="1200" decoding="async">
         </div>
         <div class="stage-hero-copy">
-            <p class="lbl lbl-stage"><span class="live-dot" aria-hidden="true"></span>( Specimen · phage N4 )</p>
             <h1 class="stage-name" id="heroName"><span class="ln"><span>Michael</span></span> <span class="ln"><span>Baffour Awuah</span></span></h1>
             <p class="stage-lede">Phage biologist at Texas&nbsp;A&amp;M. I study how phage&nbsp;N4 decides <em>when to kill its host</em>, and I build the open tools that make the work reproducible.</p>
             <div class="stage-ctas">
                 <a class="pillbtn" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
                 <a class="textlink" href="cv-resume/Michael_Baffour_Awuah_CV.pdf" download>Download CV</a>
             </div>
-            <p class="stage-proof"><span>Co-first-author N4 lysis paper in J Bacteriol</span><span>FigureLab cited in a published paper</span><span>19 open tools</span></p>
+            <p class="stage-proof"><span>Co-first-author N4 lysis paper in J Bacteriol</span><span>FigureLab cited in a published paper</span></p>
         </div>
         <div class="stage-bar">
-            <span class="sb-acts"><span><b>I</b> Adsorption</span><span><b>II</b> Latent period</span><span><b>III</b> Lysis</span></span>
-            <span class="sb-clock">College Station <b id="localClock">--:--</b></span>
             <a class="sb-begin" href="#prologue">Begin infection <span aria-hidden="true">↓</span></a>
         </div>
     </section>
@@ -353,16 +351,7 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
          Underlined phrases carry a small picture; hovering or focusing one shows
          it larger (stage.js). The proof points and availability live here now. -->
     <section class="prologue paper" id="prologue" aria-label="Introduction">
-        <nav class="lx-start" aria-labelledby="lx-start-heading">
-            <div class="lx-starthead"><p>01 / Start here</p><h2 id="lx-start-heading">What brought you here?</h2></div>
-            <div class="lx-startgrid">
-                <a class="lx-path" style="--path:#b94746" href="#publications"><small>01 / Research</small><strong>Read the papers</strong><span>My co-first-author N4 paper, publications, and preprints.</span><span class="lx-more">Publications ↗</span></a>
-                <a class="lx-path" style="--path:#b88616" href="#tools"><small>02 / Software</small><strong>Find a tool</strong><span>Explore FigureLab and open research software.</span><span class="lx-more">Research software ↗</span></a>
-                <a class="lx-path" style="--path:#397c51" href="#contact"><small>03 / Contact</small><strong>Get in touch</strong><span>For research collaborations, roles, or questions about the tools.</span><span class="lx-more">Contact ↗</span></a>
-            </div>
-        </nav>
         <div class="pro-row">
-            <p class="lbl">( Adsorption )</p>
             <p class="pro-text">I&rsquo;m Michael, a phage biologist in the
                 <span class="chip" tabindex="0" data-img="gallery/gallery-cpt-group.webp"><img src="gallery/gallery-cpt-group.webp" alt="" loading="lazy">Ramsey&nbsp;Lab</span>
                 at Texas&nbsp;A&amp;M&rsquo;s Center for Phage Technology. I hunt phages
@@ -372,7 +361,6 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                 and ask one question of phage&nbsp;N4: how does it decide when to lyse its host?</p>
         </div>
         <div class="pro-row">
-            <p class="lbl">( The protocol )</p>
             <p class="pro-text">My co-first-author paper shows N4 lyses through a
                 <span class="chip" tabindex="0" data-img="assets/img/n4-lysis-cell.svg"><img src="assets/img/n4-lysis-cell.svg" alt="" loading="lazy">SAR endolysin&ndash;holin system</span>,
                 and my thesis found a new regulator of that decision. Along the way I built
@@ -381,12 +369,9 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                 <a class="chip chip-link" href="#figurelab-quote">FigureLab</a>,
                 is now cited in a lab mate&rsquo;s published paper.</p>
         </div>
-        <p class="pro-hint" aria-hidden="true">( Hover the underlined words )</p>
-
         <!-- Outcomes, not seniority: "5th-year PhD" as the lead metric frames
              him as a student-in-progress, which is the exact read the page must avoid. -->
         <div class="programme">
-            <p class="lbl">( Programme notes )</p>
             <div class="hero-stats">
                 <div class="hero-stat">
                     <div class="hero-stat-value">1</div>
@@ -408,11 +393,6 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                     <div class="hero-stat-label">Enrollments · 9 courses</div>
                 </div>
             </div>
-            <nav class="hero-proof" aria-label="Key evidence">
-                <a class="proof-chip" href="#publications"><span class="proof-kicker">Co-first-author paper</span> J Bacteriol · 2026</a>
-                <a class="proof-chip" href="#figurelab-quote"><span class="proof-kicker">FigureLab</span> used in published research</a>
-                <a class="proof-chip" href="#recognition"><span class="proof-kicker">Patterson Fellowship</span> Texas A&amp;M · 2025</a>
-            </nav>
             <p class="hero-availability">
                 <span class="open-pulse" aria-hidden="true"></span>
                 Defending in 2027 and available for <strong>2027 starts</strong>. First choice:
@@ -421,14 +401,15 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                 <strong>AI for science</strong> and <strong>scientific software</strong>.
                 <a href="#contact">Get in touch</a>.
             </p>
-            <div class="now-badge" id="nowBadge" aria-label="Current status">
-                <span class="now-icon now-dot" id="nowIcon" aria-hidden="true"></span>
-                <span class="now-text">
-                    <span class="now-label">Currently</span>
-                    <span class="now-body" id="nowBody">Co-first-author N4 lysis paper out in the Journal of Bacteriology · building open tools for phage biology.</span>
-                </span>
-            </div>
         </div>
+        <nav class="lx-start" aria-labelledby="lx-start-heading">
+            <h2 id="lx-start-heading">What brought you here?</h2>
+            <div class="lx-startgrid">
+                <a class="lx-path" href="#publications"><strong>Read the papers</strong><span>My co-first-author N4 paper, publications, and preprints.</span></a>
+                <a class="lx-path" href="#tools"><strong>Find a tool</strong><span>Explore FigureLab and open research software.</span></a>
+                <a class="lx-path" href="#contact"><strong>Get in touch</strong><span>For research collaborations, roles, or questions about the tools.</span></a>
+            </div>
+        </nav>
     </section>
     </div>
 
@@ -458,17 +439,10 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
     </section>
 
 <!-- ===== ABOUT ===== -->
-    <!-- THE TAGLINE: the whole site in one sentence. stage.js lights it word by word. -->
-    <section class="tagline paper" id="tagline" aria-labelledby="taglineLabel">
-        <p class="lbl" id="taglineLabel">( In one line )</p>
-        <p class="tagline-text">Every phage faces one decision: <em>when to lyse its host.</em> I find out how N4 times it, and build open tools so any lab can check my answer.</p>
-    </section>
-
     <section class="section fade-in" id="about">
         <div class="section-header">
             <span class="section-label">Who I Am</span>
             <h2 class="section-title">About <span class="highlight">me</span></h2>
-            <p class="section-subtitle">Phage biologist at Texas A&amp;M's Center for Phage Technology, working on how N4 times its lysis and building open tools alongside the bench.</p>
         </div>
         <div class="about-grid">
             <div class="about-photo-area">
@@ -487,7 +461,6 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                     <div><dt>Defence</dt><dd>Expected 2027 · open to postdoc and industry roles</dd></div>
                     <div><dt>Email</dt><dd><a href="mailto:baffour@tamu.edu">baffour@tamu.edu</a></dd></div>
                     <div><dt>Profiles</dt><dd><a href="https://orcid.org/0009-0007-9036-413X" target="_blank" rel="noopener">ORCID</a> · <a href="https://scholar.google.com/citations?user=e5_h_2YAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://github.com/mbaffour" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/mba-101b/" target="_blank" rel="noopener">LinkedIn</a></dd></div>
-                    <div><dt>CV</dt><dd><a href="cv-resume/Michael_Baffour_Awuah_CV.html">HTML</a> · <a href="cv-resume/Michael_Baffour_Awuah_CV.pdf" download>PDF</a></dd></div>
                 </dl>
             </div>
             <div class="about-text">
@@ -522,9 +495,6 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
 
             </div>
         </div>
-    </section>
-
-    <hr class="section-divider">
 
     <!-- ===== THE 30-SECOND VERSION =====
          The launch video in launch-video/ (made for X and Reels from this site's own
@@ -532,12 +502,9 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
          11 MB loads only when a visitor presses play. Its soundtrack is an original
          instrumental (launch-video/source/music/compose.py) with no speech, so it needs
          no captions; the text beside it says what it shows. -->
-    <section class="section fade-in" id="tour">
-        <div class="section-header">
-            <span class="section-label">The 30-Second Version</span>
-            <h2 class="section-title">My research, <span class="highlight">in thirty seconds</span></h2>
-            <p class="section-subtitle">Cut from this site's own screens for X and Instagram Reels.</p>
-        </div>
+        <details class="fold" id="tour">
+            <summary><span class="fold-t">My research, in thirty seconds</span><span class="fold-m">Video</span></summary>
+            <div class="fold-body">
         <div class="tour-grid">
             <figure class="tour-phone">
                 <video controls playsinline preload="none" width="540" height="960"
@@ -560,9 +527,9 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                 </div>
             </div>
         </div>
+            </div>
+        </details>
     </section>
-
-    <hr class="section-divider">
 
     <!-- ===== RESEARCH ===== -->
     <section class="section fade-in" id="research">
@@ -575,12 +542,19 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
         <div class="research-lead">
             <p class="rl-kicker">The headline finding</p>
             <p class="rl-lead">Bacteriophage&nbsp;N4 deliberately delays lysing its host, turning each infected cell into a high-output virus factory that releases <strong>over 3,000 phage per cell</strong>, lysing asynchronously from about three hours post-infection rather than ending early with a fraction of that — the classic observation of Schito's ultrastructural study of N4 development (<a href="https://doi.org/10.1128/JVI.13.1.186-196.1974" target="_blank" rel="noopener">J&nbsp;Virol 1974</a>), at flask scale in a single host. My co-first-author paper in the <em>Journal of Bacteriology</em> shows N4 lyses through a <strong>SAR endolysin–holin system</strong> and maps genomic regions — inside and outside the lysis cassette — involved in holding lysis off. Separately, my thesis work identified a novel regulator of that decision — an <strong>essential</strong> gene whose mutation drives the phage into rapid lysis, which is how we know it gates the timing. That manuscript is in preparation, so the gene itself stays unnamed here. The question isn't <em>when</em> a phage kills; it's <em>whether to give up the cell</em> — and N4 keeps choosing to hold on.</p>
-            <p class="rl-next"><span class="rl-next-k">Where I'm taking it →</span> Reverse-engineering this timing switch into a control knob for high-titer phage production and programmable microbial biofactories, while shipping the open analysis tools that make those experiments reproducible for the whole field.</p>
+            <div class="rl-pair">
+            <div>
+            <p class="rl-kicker">Where I'm taking it</p>
+            <p class="rl-lead">Reverse-engineering this timing switch into a control knob for high-titer phage production and programmable microbial biofactories, while shipping the open analysis tools that make those experiments reproducible for the whole field.</p>
+            </div>
+            <div>
             <!-- Same type size and ink as the ambition above it. A caveat set in
                  smaller, dimmer text reads as a disclaimer; at equal weight it
                  reads as judgement, which is what it is. -->
-            <p class="rl-kicker rl-kicker-2">What I have not done</p>
+            <p class="rl-kicker">What I have not done</p>
             <p class="rl-lead rl-last">To be plain about the distance: this is mechanism, in a model <em>E.&nbsp;coli</em> phage, at flask scale. Turning a timing knob into a therapeutic preparation also takes host-range, manufacturing, purity and regulatory work I have not done — which is exactly the kind of group I want to join.</p>
+            </div>
+            </div>
             <p class="rl-link"><a href="#playground">Try the interactive lysis playground&nbsp;↓</a> — tune the parameters and watch the curve respond.</p>
         </div>
 
@@ -604,6 +578,48 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
           </figcaption>
         </figure>
 
+        <!-- The techniques were spread across four cards, a collapsed CV block and
+             page 2 of the PDF. A hiring manager screening for "can he run my
+             assays?" should not have to assemble that himself. Every clause here
+             already appears on the CV — this is consolidation, not new claims. -->
+        <div class="bench-card">
+            <div class="bench-head">
+                <span class="bench-kicker">At the bench</span>
+                <h3>What I run without supervision</h3>
+            </div>
+            <div class="bench-cols">
+                <div class="bench-col">
+                    <h4>Phage &amp; microbiology</h4>
+                    <p>Isolation from environmental samples; plaque assays, titering, host-range
+                       profiling and lysis-phenotype scoring;
+                       lysis-timing experiments. BSL2 culture, 8+ years.</p>
+                </div>
+                <div class="bench-col">
+                    <h4>Molecular &amp; genomics</h4>
+                    <p>DNA/RNA extraction, restriction analysis, PCR and cloning; CRISPR-based
+                       deletion and complementation; genome sequencing, assembly, annotation and
+                       public deposition (GenBank&nbsp;PX021331 · BioProject&nbsp;PRJNA222858 ·
+                       SRA&nbsp;SRR34773693); RNA-seq with DESeq2.</p>
+                </div>
+                <div class="bench-col">
+                    <h4>Protein &amp; analytical</h4>
+                    <p>Protein expression; BCA total-protein and LPS/endotoxin quantification in
+                       phage lysates by LAL assay — the specification any phage preparation has
+                       to clear before it goes near an animal or a patient; GFP/mCherry reporter
+                       constructs for real-time monitoring of lysis-protein expression.</p>
+                </div>
+                <div class="bench-col">
+                    <h4>Clinical microbiology, before phage</h4>
+                    <p>Antimicrobial susceptibility testing and MIC panels on drug-resistant
+                       clinical isolates at WACCBIP, and diagnostic bench work at the Noguchi
+                       Memorial Institute for Medical Research — the other side of the
+                       resistance problem I now work on.</p>
+                </div>
+            </div>
+        </div>
+        <details class="fold">
+            <summary><span class="fold-t">Four lines of work</span><span class="fold-m">Lysis · engineering · computation · discovery</span></summary>
+            <div class="fold-body">
         <div class="research-grid">
             <div class="research-card">
                 <span class="research-icon" aria-hidden="true">
@@ -672,45 +688,11 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
             </div>
         </div>
 
-        <!-- The techniques were spread across four cards, a collapsed CV block and
-             page 2 of the PDF. A hiring manager screening for "can he run my
-             assays?" should not have to assemble that himself. Every clause here
-             already appears on the CV — this is consolidation, not new claims. -->
-        <div class="bench-card">
-            <div class="bench-head">
-                <span class="bench-kicker">At the bench</span>
-                <h3>What I run without supervision</h3>
             </div>
-            <div class="bench-cols">
-                <div class="bench-col">
-                    <h4>Phage &amp; microbiology</h4>
-                    <p>Isolation from environmental samples; plaque assays, titering, host-range
-                       profiling and lysis-phenotype scoring;
-                       lysis-timing experiments. BSL2 culture, 8+ years.</p>
-                </div>
-                <div class="bench-col">
-                    <h4>Molecular &amp; genomics</h4>
-                    <p>DNA/RNA extraction, restriction analysis, PCR and cloning; CRISPR-based
-                       deletion and complementation; genome sequencing, assembly, annotation and
-                       public deposition (GenBank&nbsp;PX021331 · BioProject&nbsp;PRJNA222858 ·
-                       SRA&nbsp;SRR34773693); RNA-seq with DESeq2.</p>
-                </div>
-                <div class="bench-col">
-                    <h4>Protein &amp; analytical</h4>
-                    <p>Protein expression; BCA total-protein and LPS/endotoxin quantification in
-                       phage lysates by LAL assay — the specification any phage preparation has
-                       to clear before it goes near an animal or a patient; GFP/mCherry reporter
-                       constructs for real-time monitoring of lysis-protein expression.</p>
-                </div>
-                <div class="bench-col">
-                    <h4>Clinical microbiology, before phage</h4>
-                    <p>Antimicrobial susceptibility testing and MIC panels on drug-resistant
-                       clinical isolates at WACCBIP, and diagnostic bench work at the Noguchi
-                       Memorial Institute for Medical Research — the other side of the
-                       resistance problem I now work on.</p>
-                </div>
-            </div>
-        </div>
+        </details>
+        <details class="fold">
+            <summary><span class="fold-t">Two bench methods, step by step</span><span class="fold-m">Animated</span></summary>
+            <div class="fold-body">
         <!-- Two of the bench methods above, as animated figures. Drawn by
              assets/js/post-anim.js, the same script the blog posts use. -->
         <div class="pa-show pa-home" aria-label="Bench methods, animated">
@@ -734,74 +716,25 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                 </figure>
             </div>
         </div>
+            </div>
+        </details>
     </section>
-
-    <hr class="section-divider">
 
     <!-- ===== PUBLICATIONS ===== -->
     <section class="section fade-in" id="publications">
         <div class="section-header">
             <span class="section-label">Papers &amp; Preprints</span>
             <h2 class="section-title"><span class="highlight">Publications</span></h2>
-            <p class="section-subtitle">Two journal articles, including my co-first-author paper on N4 lysis. Talks and posters are listed separately below.</p>
+            <p class="section-subtitle">Two journal articles, including my co-first-author paper on N4 lysis. </p>
         </div>
-        <ol class="pub-latest" aria-label="Latest">
-            <li><time datetime="2026-11">Nov 2026</time>
-                <span>Co-first-author N4 lysis paper published in <em>J Bacteriol</em> ·
-                <a href="https://doi.org/10.1128/jb.00538-25" target="_blank" rel="noopener">doi:10.1128/jb.00538-25</a> ·
-                <a href="blog/n4-lysis-paper.html">blog post</a></span></li>
-            <li><time datetime="2026-05-29">May 2026</time>
-                <span><em>Serwaa</em> genome announcement published in <em>Microbiol Resour Announc</em> ·
-                <a href="https://doi.org/10.1128/mra.01222-25" target="_blank" rel="noopener">doi:10.1128/mra.01222-25</a></span></li>
-            <li><time datetime="2025-11-12">Nov 2025</time>
-                <span>Co-first-author preprint posted on bioRxiv ·
-                <a href="https://doi.org/10.1101/2025.11.12.688109" target="_blank" rel="noopener">doi:10.1101/2025.11.12.688109</a></span></li>
-            <li><time datetime="2025-08">Aug 2025</time>
-                <span>Thomas L. Patterson Graduate Student Fellowship ·
-                <a href="#recognition">details ↓</a></span></li>
-        </ol>
-
         <div class="pub-list" id="pubList"></div>
-    </section>
-
-    <hr class="section-divider">
-
-    <!-- ===== TALKS & POSTERS ===== -->
-    <section class="section fade-in" id="talks">
-        <div class="section-header">
-            <span class="section-label">Conferences &amp; Symposia</span>
-            <h2 class="section-title">Talks &amp; <span class="highlight">posters</span></h2>
-            <p class="section-subtitle">Oral presentations and posters on N4 lysis inhibition. <span class="ledger-counts" id="talkCounts"></span></p>
-        </div>
+        <!-- Talks and posters: rendered by renderTalks() in main.js -->
+        <details class="fold" id="talks">
+            <summary><span class="fold-t">Talks &amp; posters</span><span class="fold-m"><span id="talkCounts"></span></span></summary>
+            <div class="fold-body">
         <div class="talk-ledger" id="talkList"></div>
-    </section>
-
-    <hr class="section-divider">
-
-    <!-- ===== ACT II: the tools =====
-         The cards gather into a stack and fan out into a ring as you scroll
-         (stage.js; the stage is sticky inside a tall section). Without it, they sit in a grid. -->
-    <section class="act-ring paper" id="act-tools" aria-labelledby="actToolsTitle">
-        <div class="ring-stage">
-            <ul class="ring" aria-label="Tool write-ups">
-                <li class="ring-card"><a href="blog/plaque-toolkit.html"><img src="assets/og/plaque-toolkit.jpg" alt="" loading="lazy" width="1200" height="630"><span class="rc-no">No.&nbsp;01</span><span class="rc-name">Plaque Toolkit</span></a></li>
-                <li class="ring-card"><a href="blog/protein-structure-viewer.html"><img src="assets/og/protein-structure-viewer.jpg" alt="" loading="lazy" width="1200" height="630"><span class="rc-no">No.&nbsp;02</span><span class="rc-name">Protein Structure Viewer</span></a></li>
-                <li class="ring-card"><a href="blog/hmm-homologue-finder.html"><img src="assets/og/hmm-homologue-finder.jpg" alt="" loading="lazy" width="1200" height="630"><span class="rc-no">No.&nbsp;03</span><span class="rc-name">HMM Homologue Finder</span></a></li>
-                <li class="ring-card"><a href="blog/cfu-calculator.html"><img src="assets/og/cfu-calculator.jpg" alt="" loading="lazy" width="1200" height="630"><span class="rc-no">No.&nbsp;04</span><span class="rc-name">CFU Calculator</span></a></li>
-                <li class="ring-card"><a href="blog/pfu-calculator.html"><img src="assets/og/pfu-calculator.jpg" alt="" loading="lazy" width="1200" height="630"><span class="rc-no">No.&nbsp;05</span><span class="rc-name">PFU Calculator</span></a></li>
-                <li class="ring-card"><a href="blog/cellmorphr.html"><img src="assets/og/cellmorphr.jpg" alt="" loading="lazy" width="1200" height="630"><span class="rc-no">No.&nbsp;06</span><span class="rc-name">CellMorphR</span></a></li>
-                <li class="ring-card"><a href="blog/cfu-plot-studio.html"><img src="assets/og/cfu-plot-studio.jpg" alt="" loading="lazy" width="1200" height="630"><span class="rc-no">No.&nbsp;07</span><span class="rc-name">CFU Plot Studio</span></a></li>
-                <li class="ring-card"><a href="blog/genomics-kitchen.html"><img src="assets/og/genomics-kitchen.jpg" alt="" loading="lazy" width="1200" height="630"><span class="rc-no">No.&nbsp;08</span><span class="rc-name">Genomics Kitchen</span></a></li>
-                <li class="ring-card"><a href="blog/gibson-assembly-calculator.html"><img src="assets/og/gibson-assembly-calculator.jpg" alt="" loading="lazy" width="1200" height="630"><span class="rc-no">No.&nbsp;09</span><span class="rc-name">Gibson Assembly Calculator</span></a></li>
-                <li class="ring-card"><a href="blog/hmm-discovery-app.html"><img src="assets/og/hmm-discovery-app.jpg" alt="" loading="lazy" width="1200" height="630"><span class="rc-no">No.&nbsp;10</span><span class="rc-name">HMM Discovery App</span></a></li>
-                <li class="ring-card"><a href="blog/watermark-remover.html"><img src="assets/og/watermark-remover.jpg" alt="" loading="lazy" width="1200" height="630"><span class="rc-no">No.&nbsp;11</span><span class="rc-name">Watermark Remover</span></a></li>
-            </ul>
-            <div class="ring-center">
-                <p class="lbl">( Act II &mdash; The tools )</p>
-                <h2 class="ring-title" id="actToolsTitle">Nineteen <em>open tools</em>, each built because an experiment needed it.</h2>
-                <a class="pillbtn pillbtn-dark" href="#tools">See all nineteen <span aria-hidden="true">↓</span></a>
             </div>
-        </div>
+        </details>
     </section>
 
     <!-- ===== TOOLS ===== -->
@@ -809,7 +742,7 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
         <div class="section-header">
             <span class="section-label">Open Source &middot; Reproducible Phage Biology</span>
             <h2 class="section-title">Research <span class="highlight">software</span></h2>
-            <p class="section-subtitle">Every tool here came out of an N4 experiment I needed to finish: lysis curves, plaque scoring, figure assembly, sequence prep. I shared them because other labs hit the same walls. They run in the browser, keep your data private and reproduce by default. The heavier ones are not browser toys: HMM Homologue Finder ships as a command line tool with a pinned environment (HMMER&nbsp;3.4, MAFFT, IQ-TREE) and golden file regression tests, so a result from last year still reproduces today. Nine are shown below; <strong>20 in total</strong>, the rest small utilities that do one job and stay out of the way.</p>
+            <p class="section-subtitle">Every tool here came out of an N4 experiment I needed to finish. I shared them because other labs hit the same walls. Most run in the browser and keep your data private.</p>
         </div>
         <!-- The strongest fact in this section leads it: a lab mate used the
              software in work that got published. The hero's FigureLab chip
@@ -825,25 +758,14 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                 Microbiol Resour Announc 2026;15(8):e00457-26.
                 <a href="https://doi.org/10.1128/mra.00457-26" target="_blank" rel="noopener">doi&nbsp;↗</a>
                 <span class="quote-zenodo">FigureLab is archived on Zenodo
-                (<a href="https://doi.org/10.5281/zenodo.21269456" target="_blank" rel="noopener">10.5281/zenodo.21269456&nbsp;↗</a>)
-                and every card below has a <em>Cite</em> button.</span>
+                (<a href="https://doi.org/10.5281/zenodo.21269456" target="_blank" rel="noopener">10.5281/zenodo.21269456&nbsp;↗</a>).</span>
             </figcaption>
         </figure>
-        <!-- Stated as practice, not as confession. The claim that carries it is
-             the verification, not the disclosure. -->
-        <aside class="build-note">
-            <span class="build-note-kicker">How these get built</span>
-            <p>AI in the loop, deliberately, for the tool code — the way I would expect anyone
-               building software alongside a full experimental schedule to work now. The
-               decisions that determine whether the output is right stay mine: the problem, the
-               method, the data model, what happens at the edges, and what <em>correct</em>
-               means for a phage experiment. AI speeds up the typing, not the judgement.
-               What makes the result trustworthy is the checking:
-               HMM&nbsp;Homologue&nbsp;Finder carries golden-file regression tests so last
-               year's answer still reproduces today, every tool is validated against
-               experiments whose answers I already knew, and FigureLab was used in a lab mate&rsquo;s
-               published paper before I would call it finished.</p>
-        </aside>
+        <div class="pub-filters" id="toolFilters"></div>
+        <div class="card-grid" id="toolsGrid"></div>
+        <details class="fold">
+            <summary><span class="fold-t">See four of them work</span><span class="fold-m">Animated</span></summary>
+            <div class="fold-body">
         <!-- What four of the tools do, animated (assets/js/post-anim.js). -->
         <div class="pa-show pa-home" aria-label="Tools, animated">
             <div class="pa-show-head">
@@ -880,25 +802,28 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                 </figure>
             </div>
         </div>
-        <div class="pub-filters" id="toolFilters"></div>
-        <div class="card-grid" id="toolsGrid"></div>
-    </section>
-
-    <hr class="section-divider">
-
-    <!-- ===== ACT III: the bench ===== each step lights as it reaches the middle of the screen -->
-    <section class="act-steps paper" id="act-bench" aria-labelledby="actBenchTitle">
-        <div class="steps-head">
-            <p class="lbl">( Act III &mdash; The bench )</p>
-            <h2 class="steps-title" id="actBenchTitle">Whether it&rsquo;s a new phage or a new tool, the protocol stays the same.</h2>
-        </div>
-        <ol class="steps">
-            <li class="step"><span class="step-n">01</span><span class="step-w">Isolate</span><span class="step-d">Phages from environmental samples, purified, sequenced and imaged on the TEM.</span></li>
-            <li class="step"><span class="step-n">02</span><span class="step-w">Characterise</span><span class="step-d">Host range, plaque morphology, one-step growth and lysis curves, full genomes.</span></li>
-            <li class="step"><span class="step-n">03</span><span class="step-w">Perturb</span><span class="step-d">Knockouts, complementation and expression, to find which genes set the timer.</span></li>
-            <li class="step"><span class="step-n">04</span><span class="step-w">Measure</span><span class="step-d">Software that reads plates, curves and cells the same way every time.</span></li>
-            <li class="step"><span class="step-n">05</span><span class="step-w">Share</span><span class="step-d">Open tools, deposited sequences and published papers anyone can check.</span></li>
-        </ol>
+            </div>
+        </details>
+        <details class="fold">
+            <summary><span class="fold-t">How these get built</span><span class="fold-m">AI in the loop, checked at the bench</span></summary>
+            <div class="fold-body">
+        <!-- Stated as practice, not as confession. The claim that carries it is
+             the verification, not the disclosure. -->
+        <aside class="build-note">
+            <p>AI in the loop, deliberately, for the tool code — the way I would expect anyone
+               building software alongside a full experimental schedule to work now. The
+               decisions that determine whether the output is right stay mine: the problem, the
+               method, the data model, what happens at the edges, and what <em>correct</em>
+               means for a phage experiment. AI speeds up the typing, not the judgement.
+               What makes the result trustworthy is the checking:
+               HMM&nbsp;Homologue&nbsp;Finder carries golden-file regression tests so last
+               year's answer still reproduces today, every tool is validated against
+               experiments whose answers I already knew, and FigureLab was used in a lab mate&rsquo;s
+               published paper before I would call it finished.</p>
+            <p>The heavier ones are not browser toys: HMM Homologue Finder ships as a command line tool with a pinned environment (HMMER&nbsp;3.4, MAFFT, IQ-TREE) and golden file regression tests.</p>
+        </aside>
+            </div>
+        </details>
     </section>
 
     <!-- ===== TEACHING & MENTORING ===== -->
@@ -909,9 +834,9 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
             <p class="section-subtitle">Nine courses taught across two universities, and eleven undergraduate researchers trained at the bench.</p>
         </div>
 
-        <div class="teach-grid">
-            <div class="teach-block">
-                <h3 class="teach-heading">Courses taught</h3>
+        <details class="fold">
+            <summary><span class="fold-t">Courses taught</span><span class="fold-m">9 courses · 700+ enrollments</span></summary>
+            <div class="fold-body">
                 <div class="teach-table-wrap" tabindex="0" role="region" aria-label="Courses taught (scrolls sideways on small screens)">
                     <table class="teach-table">
                         <caption class="sr-only">Courses taught, with enrolment, term and institution</caption>
@@ -933,9 +858,10 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                 </div>
                 <p class="teach-note">Microteaching mentor for incoming teaching assistants, Department of Biology, Texas A&amp;M (annually, 2023&ndash;2026).</p>
             </div>
-
-            <div class="teach-block">
-                <h3 class="teach-heading">Undergraduate researchers mentored</h3>
+        </details>
+        <details class="fold">
+            <summary><span class="fold-t">Undergraduate researchers mentored</span><span class="fold-m">11 trainees</span></summary>
+            <div class="fold-body">
                 <ul class="mentee-list">
                     <li><span class="mentee-name">Annie Koh</span><span class="mentee-proj">Characterization of three <em>E. coli</em> 4s phages</span><span class="mentee-where">Texas A&amp;M</span></li>
                     <li><span class="mentee-name">Philip Lotaire</span><span class="mentee-proj">N4 lysis inhibition, host specificity &amp; receptor discovery</span><span class="mentee-where">Texas A&amp;M</span></li>
@@ -951,17 +877,14 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                 </ul>
                 <p class="teach-note">Judge, Texas Junior Science &amp; Humanities Symposium (Jan 2025 &amp; Oct 2026) &middot; Judge, SACNAS Diversity in Science Symposium (Apr 2024).</p>
             </div>
-        </div>
+        </details>
     </section>
-
-    <hr class="section-divider">
 
     <!-- ===== RECOGNITION & SERVICE ===== -->
     <section class="section fade-in" id="recognition">
         <div class="section-header">
             <span class="section-label">Awards · Service · Mentoring</span>
             <h2 class="section-title">Recognition <span class="highlight">&amp; service</span></h2>
-            <p class="section-subtitle">Awards, outreach, judging, and the trainees I've had the privilege of working alongside.</p>
         </div>
         <!-- Featured award: Patterson Fellowship -->
         <div class="rec-hero">
@@ -970,13 +893,15 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                 <span class="rec-hero-tag">August 2025 · Fellowship</span>
             </div>
             <div class="rec-hero-body">
-                <span class="rec-hero-icon">🏆</span>
                 <h3 class="rec-hero-title">Thomas L. Patterson Graduate Student Fellowship</h3>
                 <p>Awarded by the Center for Phage Technology at Texas A&amp;M — established by Dr. Steffanie Strathdee and Dr. Thomas Patterson following CPT's landmark involvement in phage therapy in the US.</p>
                 <a class="rec-link" href="https://cpt.tamu.edu/michael-awuah-awarded-2025-thomas-l-patterson-graduate-student-fellowship/" target="_blank" rel="noopener">Read announcement ↗</a>
             </div>
         </div>
 
+        <details class="fold">
+            <summary><span class="fold-t">Awards, outreach and judging</span><span class="fold-m">2022 to 2026</span></summary>
+            <div class="fold-body">
         <div class="rec-grid">
             <div class="rec-card talks" style="--accent: var(--gold);">
                 <span class="rec-icon">🎤</span>
@@ -1023,9 +948,9 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                 <p>Darwin Day demos, Phage Princess &amp; Phage Pirate cardboard outreach, K–12 visits, and microteaching mentorship for new TAs in the TAMU Biology department.</p>
             </div>
         </div>
+            </div>
+        </details>
     </section>
-
-    <hr class="section-divider">
 
     <!-- ===== INTERACTIVE LYSIS PLAYGROUND ===== -->
     <section class="section fade-in" id="playground">
@@ -1102,6 +1027,9 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
             </div>
         </div>
     
+        <details class="fold" id="other-tools">
+            <summary><span class="fold-t">Other things I've built</span><span class="fold-m">A phage arcade game and side projects</span></summary>
+            <div class="fold-body">
         <!-- The newest side builds, rendered from the shared `builds` array in
              builds-data.js so this and builds.html cannot drift apart. Capped
              at three: the full grid is what crowded these off the homepage in
@@ -1123,12 +1051,11 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
             </span>
         </a>
 
-        <h3 class="pg-builds-title">Other tools I've built</h3>
         <div class="card-grid" id="homeBuildsGrid"></div>
         <p class="pg-more-note">Every side build — including <strong>TailFiber</strong>, the phage arcade game — lives on the <a href="builds.html">other tools page</a>.</p>
-</section>
-
-    <hr class="section-divider">
+            </div>
+        </details>
+    </section>
 
     <!-- ===== BLOG / WEEKLY NOTES ===== -->
     <section class="section fade-in" id="blog">
@@ -1137,11 +1064,8 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
             <h2 class="section-title">Blog &amp; <span class="highlight">notes</span></h2>
             <p class="section-subtitle">Notes on phage biology, lab life, and building tools.</p>
         </div>
-        <div class="pub-filters" id="blogFilters"></div>
         <div class="blog-list" id="blogList"></div>
     </section>
-
-    <hr class="section-divider">
 
     <!-- ===== LIFE IN THE LAB GALLERY ===== -->
     <section class="section fade-in" id="gallery">
@@ -1154,29 +1078,6 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
         <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
-    <hr class="section-divider">
-
-    <!-- ===== OFF THE PITCH (teaser; the piece lives on beyond.html) ===== -->
-    <section class="section fade-in" id="beyond">
-        <div class="section-header">
-            <span class="section-label">Off the Clock</span>
-            <h2 class="section-title">Off the <span class="highlight">pitch</span></h2>
-            <p class="section-subtitle">I play soccer. Badly, enthusiastically, and most weeks, which turns out to be the same way I do science.</p>
-        </div>
-        <div class="beyond-teaser">
-            <a class="beyond-card" href="beyond.html">
-                <span class="beyond-art beyond-art-pitch" aria-hidden="true"><span>4-3-3</span></span>
-                <span class="beyond-text">
-                    <span class="beyond-kicker">The starting XI</span>
-                    <span class="beyond-title">Every skill this PhD runs on, lined up in a 4-3-3</span>
-                    <span class="beyond-body">Ghanaian football, pickup games in College Station, and why the habits transfer: you play the pass that's on, you spend most of the match without the ball, and the players worth having track back when the experiment fails. Click a shirt to read the scouting report.</span>
-                    <span class="beyond-cta">Read it →</span>
-                </span>
-            </a>
-        </div>
-    </section>
-
-
     <!-- ===== QUESTIONS: what recruiters and collaborators ask first.
          Plain question and answer, mirrored as FAQPage data in the head. ===== -->
     <section class="section fade-in" id="faq">
@@ -1185,40 +1086,16 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
             <h2 class="section-title">Before you <span class="highlight">write</span></h2>
             <p class="section-subtitle">The things people usually ask first, answered from the rest of this page.</p>
         </div>
-        <dl class="faq">
-            <div class="faq-row">
-                <dt>When can you start?</dt>
-                <dd>I defend my PhD in 2027 and am available for positions that start that year.</dd>
-            </div>
-            <div class="faq-row">
-                <dt>What kind of role are you looking for?</dt>
-                <dd>A postdoc in phage or bacterial molecular genetics is my first choice. I am also open to biotech R&amp;D, translational research, AI for science and scientific software.</dd>
-            </div>
-            <div class="faq-row">
-                <dt>What has your research found so far?</dt>
-                <dd>My co-first-author paper shows that phage N4 lyses its host through a SAR endolysin and holin system, and my thesis identified a new regulator of when that lysis happens. The paper is <a href="#publications">in the <em>Journal of Bacteriology</em></a>.</dd>
-            </div>
-            <div class="faq-row">
-                <dt>Which lab methods do you bring?</dt>
-                <dd>Phage isolation from environmental samples, purification, sequencing and TEM imaging; host range, plaque morphology, one step growth and lysis curves; and CRISPR based deletion, complementation and expression to find the genes that set lysis timing.</dd>
-            </div>
-            <div class="faq-row">
-                <dt>Can I use your software?</dt>
-                <dd>Yes. All <a href="#tools">nineteen tools</a> are open source and most run in the browser with nothing to install. FigureLab has been cited by name in a lab mate&rsquo;s published paper.</dd>
-            </div>
-            <div class="faq-row">
-                <dt>How do you use AI?</dt>
-                <dd>In the software, and I say so plainly. The experiments, the analysis and the interpretation behind my papers are mine, and no tool ships until it reproduces a result I already trust from my own bench.</dd>
-            </div>
-            <div class="faq-row">
-                <dt>Do you teach and mentor?</dt>
-                <dd>Yes. I have taught nine courses across two universities, with more than 700 enrollments, and trained eleven undergraduate researchers at the bench. <a href="#teaching">Teaching and mentoring</a> has the detail.</dd>
-            </div>
-            <div class="faq-row">
-                <dt>What is the best way to reach you?</dt>
-                <dd>Email <a href="mailto:baffour@tamu.edu">baffour@tamu.edu</a> for anything academic, or <a href="mailto:mbaffour890@gmail.com">mbaffour890@gmail.com</a>. The <a href="cv-resume/Michael_Baffour_Awuah_CV.pdf" download>full CV</a> is a PDF.</dd>
-            </div>
-        </dl>
+        <div class="faq-list">
+        <details class="fold"><summary><span class="fold-t">When can you start?</span></summary><div class="fold-body"><p>I defend my PhD in 2027 and am available for positions that start that year.</p></div></details>
+        <details class="fold"><summary><span class="fold-t">What kind of role are you looking for?</span></summary><div class="fold-body"><p>A postdoc in phage or bacterial molecular genetics is my first choice. I am also open to biotech R&amp;D, translational research, AI for science and scientific software.</p></div></details>
+        <details class="fold"><summary><span class="fold-t">What has your research found so far?</span></summary><div class="fold-body"><p>My co-first-author paper shows that phage N4 lyses its host through a SAR endolysin and holin system, and my thesis identified a new regulator of when that lysis happens. The paper is <a href="#publications">in the <em>Journal of Bacteriology</em></a>.</p></div></details>
+        <details class="fold"><summary><span class="fold-t">Which lab methods do you bring?</span></summary><div class="fold-body"><p>Phage isolation from environmental samples, purification, sequencing and TEM imaging; host range, plaque morphology, one step growth and lysis curves; and CRISPR based deletion, complementation and expression to find the genes that set lysis timing.</p></div></details>
+        <details class="fold"><summary><span class="fold-t">Can I use your software?</span></summary><div class="fold-body"><p>Yes. All <a href="#tools">twenty tools</a> are open source and most run in the browser with nothing to install. FigureLab has been cited by name in a lab mate&rsquo;s published paper.</p></div></details>
+        <details class="fold"><summary><span class="fold-t">How do you use AI?</span></summary><div class="fold-body"><p>In the software, and I say so plainly. The experiments, the analysis and the interpretation behind my papers are mine, and no tool ships until it reproduces a result I already trust from my own bench.</p></div></details>
+        <details class="fold"><summary><span class="fold-t">Do you teach and mentor?</span></summary><div class="fold-body"><p>Yes. I have taught nine courses across two universities, with more than 700 enrollments, and trained eleven undergraduate researchers at the bench. <a href="#teaching">Teaching and mentoring</a> has the detail.</p></div></details>
+        <details class="fold"><summary><span class="fold-t">What is the best way to reach you?</span></summary><div class="fold-body"><p>Email <a href="mailto:baffour@tamu.edu">baffour@tamu.edu</a> for anything academic, or <a href="mailto:mbaffour890@gmail.com">mbaffour890@gmail.com</a>. The <a href="cv-resume/Michael_Baffour_Awuah_CV.pdf" download>full CV</a> is a PDF.</p></div></details>
+        </div>
     </section>
 
     <!-- ===== CONTACT ===== -->
@@ -1309,9 +1186,6 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
                 </a>
             </div>
 
-            <p class="contact-foot">
-                Press <kbd>⌘K</kbd> to jump anywhere on the site, or just send me a phage joke.
-            </p>
         </div>
     </section>
 
@@ -1330,27 +1204,14 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
     <!-- ===== FOOTER ===== -->
     <footer>
         <div class="footer-creds">
-            <a href="https://scholar.google.com/citations?user=e5_h_2YAAAAJ&hl=en" target="_blank" rel="noopener">Google&nbsp;Scholar</a>
-            <a href="https://orcid.org/0009-0007-9036-413X" target="_blank" rel="noopener">ORCID&nbsp;0009-0007-9036-413X</a>
-            <a href="https://github.com/mbaffour" target="_blank" rel="noopener">GitHub</a>
             <a href="cv-resume/Michael_Baffour_Awuah_CV.pdf" download>CV&nbsp;(PDF)</a>
+            <a href="journey.html">The journey</a>
             <a href="blog/">Blog</a>
             <a href="builds.html">Other tools</a>
             <a href="beyond.html">Off the pitch</a>
             <a href="feed.xml">RSS</a>
         </div>
-        <p>&copy; 2026 Michael Baffour Awuah · All rights reserved.</p>
-        <p>Built in a phage lab, mostly after hours.</p>
-        <div class="footer-dna" aria-hidden="true">
-            <span style="color:var(--gold)">A</span><span style="color:var(--green-text)">T</span><span style="color:var(--red-text)">C</span><span style="color:var(--ink)">G</span>
-            ·
-            <span style="color:var(--green-text)">T</span><span style="color:var(--gold)">A</span><span style="color:var(--ink)">G</span><span style="color:var(--red-text)">C</span>
-            ·
-            <span style="color:var(--red-text)">G</span><span style="color:var(--ink)">C</span><span style="color:var(--gold)">T</span><span style="color:var(--green-text)">A</span>
-            ·
-            <span style="color:var(--ink)">C</span><span style="color:var(--red-text)">G</span><span style="color:var(--green-text)">A</span><span style="color:var(--gold)">T</span>
-        </div>
-        <p class="footer-credit">Press <kbd>⌘K</kbd> anywhere to search.</p>
+        <p>&copy; 2026 Michael Baffour Awuah · Built in a phage lab, mostly after hours.</p>
     </footer>
 
     <!-- ===== JAVASCRIPT ===== -->

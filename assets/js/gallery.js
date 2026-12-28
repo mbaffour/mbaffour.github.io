@@ -136,10 +136,16 @@ const TAG_CATEGORY = {
 function catFor(g) { return TAG_CATEGORY[g.tag] || 'other'; }
 function plainText(s) { return (s || '').replace(/<[^>]*>/g, ''); }
 
+/* The homepage opens on six photos in an even grid; the button below them
+   brings in the rest, with the filters. The fellowship photo is left out of the
+   six because Recognition already shows it. */
+const GALLERY_FIRST = 6;
 function renderGallery(filter = 'all') {
     const grid = document.getElementById('galleryGrid');
     if (!grid) return;
-    const items = filter === 'all' ? gallery : gallery.filter(g => catFor(g) === filter);
+    const short = filter === 'first';
+    grid.classList.toggle('is-short', short);
+    const items = short ? gallery.filter(g => !/patterson-ceremony/.test(g.src)).slice(0, GALLERY_FIRST) : filter === 'all' ? gallery : gallery.filter(g => catFor(g) === filter);
     grid.innerHTML = items.map(g => {
         const idx = gallery.indexOf(g);
         return `
@@ -177,7 +183,23 @@ function renderGallery(filter = 'all') {
         </button>
     `).join('');
 })();
-renderGallery();
+renderGallery('first');
+(function() {
+    const filters = document.getElementById('galleryFilters');
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'blog-more';
+    more.textContent = `All ${gallery.length} photos ↓`;
+    filters.hidden = true;
+    more.addEventListener('click', () => {
+        filters.hidden = false;
+        more.remove();
+        renderGallery('all');
+        const first = filters.querySelector('.filter-btn');
+        if (first) first.focus({ preventScroll: true });
+    });
+    document.getElementById('galleryGrid').after(more);
+})();
 wireFilter('galleryFilters', renderGallery);
 
 /* Lightbox */

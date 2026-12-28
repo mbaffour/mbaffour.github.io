@@ -44,7 +44,7 @@
         ['Lysis curve playground', 'Tune infection parameters and watch the curve', '#playground'],
         ['Publications', 'Preprint and papers', '#publications'],
         ['Talks and posters', 'Conference talks and posters', '#talks'],
-        ['Research software', 'All 19 open tools', '#tools'],
+        ['Research software', 'All 20 open tools', '#tools'],
         ['Teaching and mentoring', '700+ enrollments across 9 courses', '#teaching'],
         ['Recognition and service', 'Fellowships, awards, outreach', '#recognition'],
         ['About', 'Who I am', '#about'],

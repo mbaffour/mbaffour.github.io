@@ -208,3 +208,25 @@ window.addEventListener('scroll', updateScrollUI, { passive: true });
 updateScrollUI();
 toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 updateScrollUI();
+
+/* ==============================================================
+   FOLDS: a link to something inside a closed <details> opens it first
+   (menu, search and hash links; runs before the smooth scroll in stage.js)
+=============================================================== */
+(function () {
+    function reveal(hash) {
+        var el = hash && hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+        for (var n = el; n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true;
+        return el;
+    }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a) reveal(a.getAttribute('href'));
+    }, true);
+    function fromUrl() {
+        var el = reveal(location.hash);
+        if (el && el.closest('details')) el.scrollIntoView();
+    }
+    window.addEventListener('hashchange', fromUrl);
+    fromUrl();
+})();
