@@ -85,6 +85,7 @@ body.stage .pub-entry, body.stage .pub-entry:hover, body.stage .pub-entry.featur
 .section-quote blockquote { font: italic 400 clamp(1.3rem, 2.4vw, 1.8rem)/1.4 var(--serif); }
 #tools .card-grid > .proj-card, #tools .card-grid > .proj-card.featured { box-shadow: none; border-color: var(--border); }
 #tools .proj-featured-star, #tools .proj-thumb-label, #tools .proj-tags { display: none; }
+#tools > .pa-show { margin-top: 0; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
 .build-note p { max-width: var(--measure); }
 .build-note p + p { margin-top: 1rem; }
 
