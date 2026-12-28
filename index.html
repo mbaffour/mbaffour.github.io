@@ -291,9 +291,9 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
         </a>
         <nav class="quick-pill" aria-label="Quick navigation">
             <a class="pill-btn quick-wide" href="#research">Research</a>
-            <a class="pill-btn" href="#publications">Papers</a>
+            <a class="pill-btn quick-wide" href="#publications">Papers</a>
             <a class="pill-btn" href="#tools"><span class="quick-wide">Software</span><span class="quick-tight">Tools</span></a>
-            <a class="pill-btn quick-wide" href="#contact">Contact</a>
+            <a class="pill-btn" href="#contact">Message</a>
         </nav>
         <button class="pill-btn nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
             <span class="pill-lines" aria-hidden="true"><i></i><i></i></span><span class="pill-word">Menu</span>
@@ -337,7 +337,7 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
             <h1 class="stage-name" id="heroName"><span class="ln"><span>Michael</span></span> <span class="ln"><span>Baffour Awuah</span></span></h1>
             <p class="stage-lede">Phage biologist at Texas&nbsp;A&amp;M. I study how phage&nbsp;N4 decides <em>when to kill its host</em>, and I build the open tools that make the work reproducible.</p>
             <div class="stage-ctas">
-                <a class="pillbtn" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
+                <a class="pillbtn" href="#contact">Message me <span aria-hidden="true">→</span></a>
                 <a class="textlink" href="cv-resume/Michael_Baffour_Awuah_CV.pdf" download>Download CV</a>
             </div>
             <p class="stage-proof"><span>Co-first-author N4 lysis paper in J Bacteriol</span><span>FigureLab cited in a published paper</span></p>
@@ -1103,14 +1103,38 @@ body.stage .pill-btn,body.stage .pill-mark{min-height:44px}
         <div class="section-header">
             <span class="section-label">Lysis</span>
             <h2 class="section-title">Let&rsquo;s work <span class="highlight">together</span>.</h2>
-            <p class="section-subtitle">Collaboration, phage research, scientific software, or just talking shop: I'd love to hear from you.</p>
+            <p class="section-subtitle">A role, a collaboration, a question about a tool, or just a phage joke. Leave a message and I will reply by email.</p>
         </div>
 
         <div class="contact-wrap">
             <!-- Floating phages in the background -->
             <canvas class="contact-canvas" id="contactCanvas" aria-hidden="true"></canvas>
 
-            <!-- Primary email CTA: two addresses -->
+            <!-- Leave a message. Nothing is sent to a server: ui.js turns the form into
+                 an email in the visitor's own mail app, or in Gmail, or copies it. -->
+            <form class="msg" id="msgForm" action="mailto:baffour@tamu.edu" method="post" enctype="text/plain">
+                <div class="msg-row">
+                    <label class="msg-field"><span>Your name</span>
+                        <input type="text" name="name" id="msgName" autocomplete="name" maxlength="80"></label>
+                    <label class="msg-field"><span>What it is about</span>
+                        <select name="topic" id="msgTopic">
+                            <option>A role or postdoc</option>
+                            <option>Research collaboration</option>
+                            <option>One of your tools</option>
+                            <option>Something else</option>
+                        </select></label>
+                </div>
+                <label class="msg-field"><span>Your message</span>
+                    <textarea name="message" id="msgText" rows="5" maxlength="1500" required></textarea></label>
+                <div class="msg-actions">
+                    <button type="submit" class="pillbtn">Send with my email app <span aria-hidden="true">→</span></button>
+                    <button type="button" class="msg-alt" id="msgGmail">Send with Gmail</button>
+                    <button type="button" class="msg-alt" id="msgCopy">Copy message</button>
+                </div>
+                <p class="msg-status" id="msgStatus" role="status" aria-live="polite">Your message opens as an email, ready for you to send. This site stores nothing.</p>
+            </form>
+
+            <!-- Or write directly: two addresses -->
             <div class="contact-emails" id="contactEmail">
                 <span class="contact-primary-icon"><svg class="btn-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>
                 <div class="contact-emails-stack">

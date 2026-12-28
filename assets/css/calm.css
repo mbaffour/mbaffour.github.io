@@ -114,10 +114,23 @@ body.stage #contact { margin-top: 0; padding: clamp(6rem, 14vh, 9rem) max(24px, 
 body.stage main > #contact > :not(canvas) { max-width: var(--col); }
 body.stage #contact .section-label, .contact-emails .contact-primary-icon, .orbit-icon { display: none; }
 body.stage #contact .section-title { font-size: clamp(2.8rem, 7vw, 6rem); }
+.msg { display: grid; gap: 1.4rem; max-width: 46rem; margin: 0 0 3.5rem; position: relative; }
+.msg-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.msg-field { display: grid; gap: .5rem; font-size: .95rem; color: var(--ink); }
+.msg :is(input, select, textarea) { width: 100%; padding: .8rem .9rem; font: 400 1rem/1.5 var(--font-body); color: var(--ink); background: var(--wine-2);
+    border: 1px solid rgba(246, 236, 218, .5); border-radius: var(--radius-sm); }
+.msg :is(input, select) { height: 3.1rem; }
+.msg textarea { resize: vertical; min-height: 9rem; }
+.msg :is(input, select, textarea):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.msg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; }
+.msg .pillbtn { border: 0; cursor: pointer; min-height: 48px; background: var(--k-gold); color: #120b08; }
+.msg-alt { min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: 500 .95rem/1.4 var(--font-body); color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+.msg-alt:hover { color: var(--gold); }
+.msg-alt:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.msg-status { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--ink-2); }
 .contact-emails { display: block; border: 0; background: none; box-shadow: none; padding: 0; position: relative; }
 .contact-email-row, .contact-email-row.primary, .contact-email-row:hover { border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; background: none; padding: 1.1rem 0; }
 .contact-email-row.primary .contact-email-addr { font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 400; }
-.contact-email-row.primary .contact-email-send { background: var(--gold); color: #120b08; border-color: var(--gold); }
 .contact-open-to { border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; background: none; padding: 1.4rem 0; }
 .contact-orbits { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: .5rem 0 0; }
 .orbit-link, .orbit-link:hover { display: inline-flex; padding: .6rem 0; border: 0; background: none; box-shadow: none; transform: none; }
@@ -138,6 +151,7 @@ body.stage footer p, body.stage footer p:last-of-type { max-width: var(--col); m
 html[data-theme="light"] .playground-canvas-wrap { background: #14100a; }
 
 @media (max-width: 760px) {
+    .msg-row { grid-template-columns: minmax(0, 1fr); }
     .rl-pair, .research-grid, .lx-startgrid { grid-template-columns: minmax(0, 1fr); }
     .gallery-grid.is-short { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .rec-hero { gap: 1.25rem; }

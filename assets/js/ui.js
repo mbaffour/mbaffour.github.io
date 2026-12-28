@@ -230,3 +230,42 @@ updateScrollUI();
     window.addEventListener('hashchange', fromUrl);
     fromUrl();
 })();
+
+/* ==============================================================
+   LEAVE A MESSAGE: the contact form becomes a ready-to-send email.
+   No server and no third party: the visitor sends it themselves.
+=============================================================== */
+(function () {
+    var form = document.getElementById('msgForm');
+    if (!form) return;
+    var TO = 'baffour@tamu.edu';
+    var nameEl = document.getElementById('msgName'), topic = document.getElementById('msgTopic');
+    var text = document.getElementById('msgText'), status = document.getElementById('msgStatus');
+    function compose() {
+        if (!form.reportValidity()) return null;
+        if (!text.value.trim()) { text.focus(); status.textContent = 'Please write a message first.'; return null; }
+        var who = nameEl.value.trim();
+        return { subject: topic.value + (who ? ' (from ' + who + ')' : ''), body: text.value.trim() + (who ? '\n\n' + who : '') };
+    }
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var m = compose();
+        if (!m) return;
+        location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body.replace(/\n/g, '\r\n'));
+        status.textContent = 'Your email app should be open now. Press send there to finish. If nothing opened, use Gmail or copy the message.';
+    });
+    document.getElementById('msgGmail').addEventListener('click', function () {
+        var m = compose();
+        if (!m) return;
+        window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TO) + '&su=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body), '_blank', 'noopener');
+        status.textContent = 'Gmail should be open in a new tab. Press send there to finish.';
+    });
+    document.getElementById('msgCopy').addEventListener('click', function () {
+        var m = compose();
+        if (!m) return;
+        var all = 'To: ' + TO + '\nSubject: ' + m.subject + '\n\n' + m.body;
+        var fail = function () { text.focus(); text.select(); status.textContent = 'Copying was blocked. Your message is selected: copy it, then email ' + TO + '.'; };
+        if (!navigator.clipboard) return fail();
+        navigator.clipboard.writeText(all).then(function () { status.textContent = 'Copied. Paste it anywhere and send it to ' + TO + '.'; }, fail);
+    });
+})();
