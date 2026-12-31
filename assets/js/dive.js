@@ -7,7 +7,8 @@
  *   0.30  progeny assemble, the rod grows  0.44  more phages arrive: lysis inhibition
  *   0.60  pinholes, the rod contracts from the poles into a sphere
  *   0.74  the burst                        0.86  the question, and a way on
- * The focal cell is a pure function of p, so scrolling back plays it backwards.
+ * The focal cell follows p, so scrolling back plays it backwards. The one exception is the
+ * burst: lysis is explosive, so once the scroll reaches it, it goes off in real time.
  * The culture around it drifts with time, so the field stays alive when you stop.
  * Reduced motion: no pinning; every caption is shown with one still frame.
  */
@@ -104,7 +105,7 @@
     }
 
     /* ---------- one frame ---------- */
-    function draw(p, t) {
+    function draw(p, t, boom) {
         ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
         ctx.fillStyle = '#050402'; ctx.fillRect(0, 0, W, H);
         var cx = W / 2, cy = H / 2;
@@ -137,7 +138,7 @@
         });
 
         // the focal cell
-        var elong = ease(seg(p, 0.30, 0.60)), round = ease(seg(p, 0.64, 0.74)), bu = seg(p, 0.74, 0.86);
+        var elong = ease(seg(p, 0.30, 0.60)), round = ease(seg(p, 0.64, 0.74)), bu = boom == null ? seg(p, 0.74, 0.86) : boom;
         var A = -0.32 + Math.sin(t * 0.25) * 0.025, s = U * Z;
         var h = (160 * (1 + 0.32 * elong) / 2) * (1 - round) * s, rr = 36 * (1 + 0.32 * round) * s;
         var ox = cx + Math.sin(t * 0.2) * 6 * U, oy = cy + Math.cos(t * 0.17) * 5 * U;
@@ -262,11 +263,11 @@
     }
 
     /* ---------- captions, clock, progress ---------- */
-    var CLOCK = [[0.08, 0], [0.18, 2], [0.30, 20], [0.44, 60], [0.60, 150], [0.74, 176], [0.86, 182], [1, 185]];
+    var CLOCK = [[0.08, 0], [0.18, 2], [0.30, 20], [0.44, 60], [0.60, 175], [0.74, 180]];
     function minutes(p) {
         if (p <= CLOCK[0][0]) return 0;
         for (var k = 1; k < CLOCK.length; k++) if (p <= CLOCK[k][0]) return lerp(CLOCK[k - 1][1], CLOCK[k][1], (p - CLOCK[k - 1][0]) / (CLOCK[k][0] - CLOCK[k - 1][0]));
-        return 185;
+        return 180;   // the burst takes no time on this clock
     }
     var lastBeat = -1;
     function chrome(p) {
@@ -289,7 +290,7 @@
         window.addEventListener('resize', function () { size(); draw(0.66, 0); });
         return;
     }
-    var pS = 0, running = false, t0 = performance.now();
+    var pS = 0, was = 0, boom = 0, BURST = 1300, running = false, t0 = performance.now();
     function progress() {
         var b = sec.getBoundingClientRect(), span = b.height - window.innerHeight;
         return span > 0 ? clamp(-b.top / span) : 0;
@@ -297,15 +298,17 @@
     function frame(now) {
         if (!running) return;
         var p = progress();
-        pS += (p - pS) * 0.14;
+        var dt = Math.min(now - (was || now - 16), 250); was = now;
+        pS += (p - pS) * (1 - Math.exp(-dt / 110));   // by the clock, so slow devices keep up
         if (Math.abs(p - pS) < 0.0005) pS = p;
-        draw(pS, (now - t0) / 1000);
+        boom = clamp(boom + (pS >= 0.74 ? dt / BURST : -dt / 300));
+        draw(pS, (now - t0) / 1000, boom);
         chrome(pS);
         requestAnimationFrame(frame);
     }
     new IntersectionObserver(function (es) {
         var on = es[0].isIntersecting && !document.hidden;
-        if (on && !running) { running = true; pS = progress(); requestAnimationFrame(frame); }
+        if (on && !running) { running = true; was = 0; pS = progress(); boom = pS >= 0.86 ? 1 : 0; requestAnimationFrame(frame); }
         else if (!on) running = false;
     }).observe(sec);
     document.addEventListener('visibilitychange', function () { if (document.hidden) running = false; });
